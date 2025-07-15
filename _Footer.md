@@ -6,6 +6,6 @@
   &nbsp;&nbsp;
   &nbsp;&nbsp;
   <a href="https://revolut.me/krmdznl" target="_blank" rel="noopener">
-    <img src="https://img.shields.io/badge/Support%20My%20Projects-Donate%20via%20Revolut-orange?style=for-the-badge" alt="Support via Revolut" height="20" />
+    <img src="https://img.shields.io/badge/Support%20My%20Projects-Donate%20via%20Revolut-orange?style=for-the-badge" alt="Support via Revolut" height="50" />
   </a>
 </p>
