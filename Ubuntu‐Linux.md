@@ -28,11 +28,13 @@ sudo apt-get install -y boot-repair && boot-repair
 bcdedit /set {bootmgr} displaybootmenu yes
 ```
 
-# Dualboot Time Problem
+## Dualboot Time Problem
 ```bash
 timedatectl set-local-rtc 1 --adjust-system-clock
 timedatectl
 ```
+
+---
 
 # Golang
 ## Install Golang
@@ -79,6 +81,8 @@ sudo update-alternatives --set go /usr/local/go/bin/go
 go version
 ```
 
+---
+
 # Docker
 ## 1. Update APT and Install Prerequisites
 ```bash
@@ -117,6 +121,8 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 ```bash
 sudo docker run hello-world
 ```
+
+---
 
 # MongoDB
 ## 1. Perform System Update and Install Prerequisites
