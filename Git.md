@@ -190,3 +190,21 @@ git stash list      # view stashed entries
 git stash pop       # reapply and remove the stash
 git stash clear     # clear all stashed entries
 ```
+
+---
+
+## GITIGNORE
+```bash
+# Generic
+*.env
+*.csv
+*.txt
+
+# Ignore Virtual Environment
+myEnv/
+
+# Ignore Python bytecode and cache
+.py_checkpoints/
+.py_cache/
+__pycache__/
+```
