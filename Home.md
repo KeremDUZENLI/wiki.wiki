@@ -1,7 +1,6 @@
 ## [Coding Tweaks](Coding)
 ## [Docker Tweaks](Docker)
 ## [Git Codes](Git)
-## [Linux – Arch Installation](OS‐Linux‐Arch)
-## [Linux – Ubuntu Tips](OS‐Linux‐Ubuntu)
-## [Windows Tweaks](OS‐Windows)
-
+## [Linux – Arch Installation](OS_Linux_Arch) 
+## [Linux – Ubuntu Tips](OS_Linux_Ubuntu) 
+## [Windows Tweaks](OS_Windows)
