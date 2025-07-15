@@ -1,6 +1,10 @@
 <table width="100%" align="center">
   <tr style="vertical-align: middle;">
-    <td style="text-align: left;">kerem.duzen@inf.unideb.hu</td>
+    <td style="text-align: left;">
+      <a href="mailto:kerem.duzen@inf.unideb.hu" style="text-decoration: none; color: inherit;">
+        📧 kerem.duzen@inf.unideb.hu
+      </a>
+    </td>
     <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td style="text-align: center;">
       <a href="https://keremduzenli.wordpress.com/" target="_blank" rel="noopener">
