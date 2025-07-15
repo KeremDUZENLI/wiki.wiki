@@ -4,7 +4,7 @@ This wiki contains guides for Linux-Arch, Linux-Ubuntu, and Windows configuratio
 
 ## Contents
 
-- [Linux – Arch Installation](Linux–Arch)
-- [Linux – Ubuntu Tips](Linux–Ubuntu)
-- [Windows Tweaks & Dual‑Boot](Windows)
+- [Linux – Arch Installation](Linux-Arch)
+- [Linux – Ubuntu Tips](Linux-Ubuntu)
+- [Windows Tweaks](Windows)
 
