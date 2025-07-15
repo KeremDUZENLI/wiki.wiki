@@ -1,7 +1,3 @@
-# Windows Customization and Configuration Guide
-
----
-
 ## 🔁 Dual Boot Management
 
 To manage boot entries (requires **Administrator Command Prompt**):
