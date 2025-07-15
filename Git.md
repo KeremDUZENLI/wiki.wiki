@@ -1,5 +1,4 @@
 ## GIT CONFIGURATION
-
 ### Global Configuration
 ```bash
 git config --global user.name "UserNAME"
@@ -26,7 +25,6 @@ Command Plate > GitLab: Add Account to VS Code
 ---
 
 ## SSH KEY MANAGEMENT
-
 ### Creating an RSA Key for GitHub
 ```bash
 ssh-keygen -t rsa -b 4096 -C "...@gmail.com"
