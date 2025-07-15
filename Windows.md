@@ -16,8 +16,6 @@ bcdedit /delete {identifier}
 
 ## 🌐 Change Display Language in Windows 10
 
-### Step-by-Step Instructions
-
 1. **Via GUI:**
 
    * Go to:
@@ -94,13 +92,4 @@ Run the following in **Administrator Command Prompt**:
 
 ```cmd
 powercfg -h off
-```
-
----
-
-**Note:** Always back up your registry and system before making advanced changes.
-
-```
-
-You can now save this as `windows_customization_guide.md`. Let me know if you want a downloadable `.md` file or conversion to PDF.
 ```
