@@ -1,4 +1,4 @@
-<table align="center" border="0" cellspacing="0" cellpadding="0" width="100%">
+<table align="center" width="100%">
   <tr style="vertical-align: middle;">
     <td style="text-align: left;">kerem.duzen@inf.unideb.hu</td>
     <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
