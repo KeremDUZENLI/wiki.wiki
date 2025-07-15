@@ -1,4 +1,4 @@
-<table>
+<table align="center">
   <tr style="vertical-align: middle;">
     <td>kerem.duzen@inf.unideb.hu</td>
     <td>&nbsp;&nbsp;&nbsp;&nbsp;</td> <!-- spacer -->
