@@ -2,9 +2,11 @@
   <a href="mailto:kerem.duzen@inf.unideb.hu">📧 kerem.duzen@inf.unideb.hu</a>
   &nbsp;&nbsp;
   &nbsp;&nbsp;
+  &nbsp;&nbsp;
   <a href="https://keremduzenli.wordpress.com/" target="_blank" rel="noopener">
     <img src="https://raw.githubusercontent.com/KeremDUZENLI/0/main/logo.png" alt="My Logo" height="50" />
   </a>
+  &nbsp;&nbsp;
   &nbsp;&nbsp;
   &nbsp;&nbsp;
   <a href="https://revolut.me/krmdznl" target="_blank" rel="noopener">
