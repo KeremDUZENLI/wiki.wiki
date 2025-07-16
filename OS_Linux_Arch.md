@@ -37,52 +37,28 @@ sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
 wipefs --all /dev/sdX      # Removes RAID/LVM signatures
 ```
 
-<div style="display:flex; gap:1rem; align-items:flex-start;">
-  <div style="width:50%">
-    <strong><i>parted (MBR)</i></strong>
-    <pre>
+##### parted (MBR|GPT)
+```bash
 parted /dev/sdX --align optimal
-> mklabel msdos
-> mkpart primary ext4 1MiB 513MiB
+> mklabel msdos|gpt
+> mkpart primary ext4|fat32 1MiB 513MiB
 > set 1 boot on
-> mkpart primary linux-swap 513MiB 2561MiB
+> mkpart primary linux-swap 513MiB 2561MiB  # Optional
 > mkpart primary ext4 2561MiB 100%
 > quit
-&nbsp;
+
 parted /dev/sdY --align optimal
-> mklabel msdos
+> mklabel msdos|gpt
 > mkpart primary ntfs 1MiB 100%
 > quit
-    </pre>
-  </div>
+```
 
-  <div style="width:50%">
-    <strong><i>parted (GPT)</i></strong>
-    <pre>
-parted /dev/sdX --align optimal
-> mklabel gpt
-> mkpart primary fat32 1MiB 513MiB
-> set 1 boot on
-> mkpart primary ext4 513MiB 100%
-> quit
-&nbsp;
-parted /dev/sdY --align optimal
-> mklabel gpt
-> mkpart primary ntfs 1MiB 100%
-> quit
-    </pre>
-  </div>
-</div>
-
-
-<div style="display:flex; gap:1rem; align-items:flex-start;">
-  <div style="width:50%">
-    <strong><i>fdisk (MBR) | gdisk (GPT)</i></strong>
-    <pre>
+##### fdisk(MBR) | gdisk(GPT)
+```bash
 fdisk /dev/sdX
 > p (print partition table)
 > o (mbr) | g (gpt)
-&nbsp;
+
 -----/mnt/boot-----
 > n (new partition)
 > Partition number: 1
@@ -90,7 +66,7 @@ fdisk /dev/sdX
 > Last sector: +512M
 > t (type)
 > 83 (Linux)
-&nbsp;
+
 -----/mnt-----
 > n (new partition)
 > Partition number: 2
@@ -98,147 +74,134 @@ fdisk /dev/sdX
 > Last sector:
 > t (type)
 > 83 (Linux)
-&nbsp;
------swap-----
+
+-----swap-----  # Optional
 > n (new partition)
 > Partition number: 3
 > First sector:
 > Last sector: +2G
 > t (type)
 > 82 (Linux swap)
-&nbsp;
+
 > w
-&nbsp;
-&nbsp;
+
+
 fdisk /dev/sdY
 > p (print partition table)
 > o (mbr) | g (gpt)
-&nbsp;
------/mnt/CommonDisk-----
+
+-----/mnt/SharedDisk-----
 > n (new partition)
 > Partition number: 1
 > First sector:
 > Last sector:
 > t (type)
 > 07 (NTFS)
-&nbsp;
-> w
-    </pre>
-  </div>
 
-  <div style="width:50%">
-    <strong><i>Encryption (optional)</i></strong>
-    <pre>
+> w
+```
+
+##### Encryption (optional)
+```bash
 fdisk /dev/sdX
 > p (print partition table)
 > g (gpt)
-&nbsp;
+
 -----/boot/EFI-----
 > n (new partition)
 > Partition number: 1
 > First sector:
 > Last sector: +1G
-&nbsp;
+
 -----/mnt/boot-----
 > n (new partition)
 > Partition number: 2
 > First sector:
 > Last sector: +1G
-&nbsp;
+
 -----/mnt (volgroup0)-----
 > n (new partition)
 > Partition number: 3
 > First sector:
 > Last sector:
-&nbsp;
+
 > t (type)
 > 44 (Linux LVM)
-&nbsp;
+
 > w
-    </pre>
-  </div>
-</div>
+```
 
 
 ## 1.10 Format the partitions
-<div style="display:flex; gap:1rem; align-items:flex-start;">
-  <div style="width:50%">
-    <strong><i>format partitions</i></strong>
-    <pre>
+```bash
 mkfs.fat -F32 /dev/sdX1
 mkfs.ext4 /dev/sdX2
 mkswap /dev/sdX3
-&nbsp;
-mkfs.ntfs -f /dev/sdY1
-    </pre>
-  </div>
 
-  <div style="width:50%">
-    <strong><i>encryption (optional)</i></strong>
-    <pre>
+mkfs.ntfs -f /dev/sdY1
+```
+
+##### Encryption (optional)
+```bash
 mkfs.fat -F32 /dev/sdX1
 mkfs.ext4 /dev/sdX2
 cryptsetup luksFormat /dev/sdX3
-&nbsp;
+
 cryptsetup open --type luks /dev/sdX3 lvm
 pvcreate /dev/mapper/lvm
 vgcreate volgroup0 /dev/mapper/lvm
 lvcreate -L 30GB volgroup0 -n lv_root
 lvcreate -L 100%FREE volgroup0 -n lv_home
-&nbsp;
+
 vgdisplay | lvdisplay
-&nbsp;
+
 modprobe dm_mod
 vgscan
 vgchange -ay
-&nbsp;
+
 mkfs.ext4 /dev/volgroup0/lv_root
 mkfs.ext4 /dev/volgroup0/lv_home
-    </pre>
-  </div>
-</div>
+```
 
 
 ## 1.11 Mount the file systems
-<div style="display:flex; gap:1rem; align-items:flex-start;">
-  <div style="width:50%">
-    <strong><i>mount disks</i></strong>
-    <pre>
+```bash
 mount /dev/sdX2 /mnt
 mount --mkdir /dev/sdX1 /mnt/boot
 swapon /dev/sdX3
-&nbsp;
-mount --mkdir /dev/sdY1 /mnt/CommonDisk
-    </pre>
-  </div>
 
-  <div style="width:50%">
-    <strong><i>encryption (optional)</i></strong>
-    <pre>
+mount --mkdir -t ntfs3 /dev/sdY1 /mnt/SharedDisk
+
+!Note: To see all mounted parts use "findmnt"
+```
+
+##### Encryption (optional)
+```bash
 mount /dev/volgroup0/lv_root /mnt
 mount --mkdir /dev/volgroup0/lv_home /mnt/home
+
 mount --mkdir /dev/sdX2 /mnt/boot
-    </pre>
-  </div>
-</div>
+```
 
 # 2 Installation
 ## 2.1 Select the mirrors
 ```bash
-reflector --country Hungary,Austria --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+reflector --country Hungary,Austria,Germany --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+
 less /etc/pacman.d/mirrorlist
 ```
 
 ## 2.2 Install essential packages
 ```bash
-pacstrap -K /mnt base linux linux-firmware nano
+pacstrap -K /mnt base linux linux-firmware networkmanager nano
 ```
 
 # 3 Configure the system
 ## 3.1 Fstab
 ```bash
 genfstab -U -p /mnt >> /mnt/etc/fstab
-cat /mnt/etc/fstab
+nano /mnt/etc/fstab
+> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime  0  0
 ```
 
 ## 3.2 Chroot
@@ -261,20 +224,31 @@ locale-gen
 
 nano /etc/locale.conf
 > LANG=en_GB.UTF-8
-> LC_TIME=tr_TR.UTF-8
 > LC_NUMERIC=tr_TR.UTF-8
+> LC_TIME=tr_TR.UTF-8
 
 nano /etc/vconsole.conf
 > KEYMAP=tr_q
 > FONT=lat2-16
 > FONT_MAP=8859-9
+
+export LANG=en_GB.UTF-8
+export LC_NUMERIC=tr_TR.UTF-8
+export LC_TIME=tr_TR.UTF-8
+
+locale
+
+source /etc/profile.d/locale.sh
+sudo localectl set-keymap tr
+sudo localectl set-x11-keymap tr
+localectl status
 ```
 
 ## 3.5 Network configuration
 ```bash
 echo HostName > /etc/hostname
 
-cat /etc/hosts
+nano /etc/hosts
 > 127.0.0.1   localhost
 > ::1         localhost
 > 127.0.1.1   HostName.localdomain HostName
@@ -285,21 +259,43 @@ systemctl enable NetworkManager
 ## 3.6 Initramfs
 ##### Packages
 ```bash
-pacman -S networkmanager linux-headers dosfstools mtools sudo lvm2 os-prober base-devel openssh
+pacman -S linux-headers dosfstools mtools sudo git base-devel openssh os-prober lvm2
 ```
 
 ##### Graphic Driver
 ```bash
 lspci | grep -E "VGA|3D"
-pacman -S mesa           	    # OpenGL/Vulkan for Intel & AMD
-pacman -S intel-media-driver  	# VA‑API for Intel GPUs
+pacman -S mesa                  # OpenGL/Vulkan for Intel & AMD
+pacman -S intel-media-driver    # VA‑API for Intel GPUs
 pacman -S libva-mesa-driver   	# VA‑API for AMD GPUs
 pacman -S nvidia nvidia-utils 	# NVIDIA proprietary drivers
+
+# For old Intel drivers
+pacman -S xf86-video-intel
+
+# For old NVIDIA drivers
+nano /etc/pacman.conf
+> [multilib]
+> Include = /etc/pacman.d/mirrorlist
+pacman -Sy
+pacman -S lib32-zlib lib32-libglvnd
+
+cd ~
+git clone https://aur.archlinux.org/nvidia-470xx-dkms.git
+cd nvidia-470xx-dkms
+makepkg -si
+
+cd ~
+git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
+cd lib32-nvidia-470xx-utils
+makepkg -si
+
+nvidia-xconfig
 ```
 
 ##### Audio Driver
 ```bash
-pacman -S pipewire pipewire-alsa pipewire-pulse alsa-utils
+pacman -S pipewire pipewire-pulse wireplumber alsa-utils
 ```
 
 ##### Swapfile
@@ -314,11 +310,13 @@ nano /etc/fstab
 
 ##### ZRAM
 ```bash
-pacman -S systemd-zram-generator
+pacman -S zram-generator
 nano /etc/systemd/zram-generator.conf
 > [zram0]
 > zram-size = ram / 2
 > compression-algorithm = zstd
+> swap-priority = 100
+> fs-type = swap
 ```
 
 ##### Encryption (optional)
@@ -331,9 +329,10 @@ mkinitcpio -P linux
 ##### Init
 ```bash
 systemctl enable sshd
-systemctl enable pipewire.service
-systemctl enable pipewire-pulse.service
-systemctl enable alsa-restore.service
+systemctl enable pipewire.socket
+systemctl enable pipewire-pulse.socket
+systemctl enable wireplumber.service
+systemctl enable nvidia-persistenced
 systemctl daemon-reexec
 mkinitcpio -P
 ```
@@ -341,15 +340,18 @@ mkinitcpio -P
 ## 3.7 Root password
 ```bash
 passwd
-useradd -m -g users -G wheel <UserName>
-passwd <UserName>
+useradd -m -g users -G wheel UserName
+passwd UserName
+
+EDITOR=nano visudo
+> %wheel ALL=(ALL:ALL) ALL
 ```
 
 ## 3.8 Boot loader
 ##### GRUB (MBR)
 ```bash
 pacman -S grub
-grub-install --target=i386-pc /dev/sda --recheck
+grub-install --target=i386-pc --boot-directory=/mnt/boot /dev/sdX --recheck
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
@@ -380,8 +382,18 @@ pacman -S syslinux
 mkdir -p /boot/syslinux
 cp -r /usr/lib/syslinux/bios/*.c32 /boot/syslinux
 extlinux --install /boot/syslinux
-nano /boot/syslinux/syslinux.cfg
 dd bs=440 count=1 conv=notrunc if=/usr/lib/syslinux/bios/mbr.bin of=/dev/sda
+nano /boot/syslinux/syslinux.cfg
+> UI menu.c32
+> PROMPT 0
+> TIMEOUT 30
+> DEFAULT arch
+
+> LABEL arch
+>     MENU LABEL Arch Linux
+>     LINUX /vmlinuz-linux
+>     INITRD /initramfs-linux.img
+>     APPEND root=UUID=XXXX-XXXX rw
 ```
 
 ##### systemd-boot (GPT)
@@ -399,26 +411,59 @@ nano /boot/loader/entries/arch.conf
 > title   Arch Linux
 > linux   /vmlinuz-linux
 > initrd  /initramfs-linux.img
-> options root=PARTUUID=<uuid> rw
+> options root=PARTUUID=YYYY-YYYY rw
+
+!Note: To see UUID and PARTUUID use "blkid /dev/sdX2"
 ```
 
 ## 3.9 GUI
+```bash
+pacman -S xorg xorg-xrandr
+```
+
 ##### GNOME
 ```bash
-pacman -S gnome gdm
+pacman -S gnome 
+pacman -S gdm
 systemctl enable gdm
 ```
 
 ##### Xfce
 ```bash
-pacman -S xfce4 lightdm lightdm-gtk-greeter
+pacman -S xfce4 
+pacman -S lightdm lightdm-gtk-greeter
 systemctl enable lightdm
 ```
 
 ##### LXQt
 ```bash
-pacman -S lxqt breeze-icons pcmanfm-qt qterminal lxqt-sudo sddm sddm-qt5-greeter
+pacman -S lxqt lxqt-session breeze-icons
+pacman -S sddm
 systemctl enable sddm
+```
+
+```bash
+sudo pacman -S pcmanfm-qt       # Handles desktop wallpaper & icons
+sudo pacman -S gvfs             # File system integration (removable drives)
+sudo pacman -S picom            # Lightweight compositor (for smooth rendering)
+sudo pacman -S xdg-user-dirs    # Auto-creates standard folders like Desktop
+
+sudo pacman -S thunar-volman    # Automatic mounting of removable media
+sudo pacman -S lxqt-qtplugin    # Better integration for Qt apps
+
+pcmanfm-qt --desktop &
+picom --vsync --config /dev/null &
+```
+
+##### !Remove
+```bash
+sudo pacman -Rns lxqt lxqt-session breeze-icons
+```
+
+```bash
+sudo systemctl disable sddm
+sudo pacman -Rns sddm
+pacman -Qs sddm
 ```
 
 # 4 Reboot
@@ -430,5 +475,26 @@ reboot
 
 # 5 Post-installation
 ```bash
+swapon --show
+zramctl
+free -h
 
+speaker-test -t wav -c 2 -l 1
+```
+
+```bash
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
+```bash
+yay -Syu
+yay -S neofetch
+yay -S google-chrome
+```
+
+```bash
+pacman -S fastfetch
+pacman -S chromium
 ```
