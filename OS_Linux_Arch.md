@@ -449,10 +449,10 @@ pacman -Qs sddm
 ```bash
 su - UserName
 
+systemctl —-user enable nvidia-persistenced
 systemctl —-user enable pipewire.socket
 systemctl —-user enable pipewire-pulse.socket
 systemctl —-user enable wireplumber.service
-systemctl —-user enable nvidia-persistenced
 
 localectl set-keymap --no-convert trq
 localectl set-x11-keymap tr qwerty
