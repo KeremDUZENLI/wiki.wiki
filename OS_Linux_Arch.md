@@ -434,6 +434,46 @@ pacman -S thunar-volman    # Automatic mounting of removable media
 pacman -S lxqt-qtplugin    # Better integration for Qt apps
 ```
 
+```bash
+picom --diagnostics
+killall picom
+sudo nano /etc/xdg/picom.conf
+
+# Use xrender backend (lighter than glx)
+backend = "xrender";
+
+# Disable fading effects (reduce CPU/GPU load)
+fading = false;
+
+# Disable shadows to save resources
+shadow = false;
+
+# Disable transparency for minimal processing
+inactive-opacity = 1.0;
+active-opacity = 1.0;
+frame-opacity = 1.0;
+
+# Disable vsync to save some CPU (may cause tearing)
+vsync = false;
+
+# No opacity rules
+opacity-rule = [];
+
+# No blur
+blur-background = false;
+
+# No experimental features
+detect-client-opacity = false;
+
+# Don't paint shadows on dock or panels
+shadow-ignore-shaped = true;
+
+# Disable other optional features
+detect-rounded-corners = false;
+
+picom &
+```
+
 ##### !Remove
 ```bash
 sudo pacman -Rns lxqt lxqt-session breeze-icons
