@@ -218,29 +218,20 @@ hwclock --systohc
 ## 3.4 Localization
 ```bash
 nano /etc/locale.gen
-> en_GB.UTF-8 UTF-8
-> tr_TR.UTF-8 UTF-8
+> en_US.UTF-8 UTF-8
 locale-gen
 
 nano /etc/locale.conf
-> LANG=en_GB.UTF-8
-> LC_NUMERIC=tr_TR.UTF-8
-> LC_TIME=tr_TR.UTF-8
+> LANG=en_US.UTF-8
 
 nano /etc/vconsole.conf
 > KEYMAP=tr_q
 > FONT=lat2-16
 > FONT_MAP=8859-9
 
-export LANG=en_GB.UTF-8
-export LC_NUMERIC=tr_TR.UTF-8
-export LC_TIME=tr_TR.UTF-8
-
+localectl set-keymap --no-convert tr_q
+localectl set-x11-keymap tr qwerty
 locale
-
-source /etc/profile.d/locale.sh
-sudo localectl set-keymap tr
-sudo localectl set-x11-keymap tr
 localectl status
 ```
 
