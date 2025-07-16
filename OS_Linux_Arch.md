@@ -228,11 +228,6 @@ nano /etc/vconsole.conf
 > KEYMAP=tr_q
 > FONT=lat2-16
 > FONT_MAP=8859-9
-
-localectl set-keymap --no-convert tr_q
-localectl set-x11-keymap tr qwerty
-locale
-localectl status
 ```
 
 ## 3.5 Network configuration
@@ -320,10 +315,6 @@ mkinitcpio -P linux
 ##### Init
 ```bash
 systemctl enable sshd
-systemctl enable pipewire.socket
-systemctl enable pipewire-pulse.socket
-systemctl enable wireplumber.service
-systemctl enable nvidia-persistenced
 systemctl daemon-reexec
 mkinitcpio -P
 ```
@@ -434,16 +425,13 @@ systemctl enable sddm
 ```
 
 ```bash
-sudo pacman -S pcmanfm-qt       # Handles desktop wallpaper & icons
-sudo pacman -S gvfs             # File system integration (removable drives)
-sudo pacman -S picom            # Lightweight compositor (for smooth rendering)
-sudo pacman -S xdg-user-dirs    # Auto-creates standard folders like Desktop
+pacman -S pcmanfm-qt       # Handles desktop wallpaper & icons
+pacman -S gvfs             # File system integration (removable drives)
+pacman -S picom            # Lightweight compositor (for smooth rendering)
+pacman -S xdg-user-dirs    # Auto-creates standard folders like Desktop
 
-sudo pacman -S thunar-volman    # Automatic mounting of removable media
-sudo pacman -S lxqt-qtplugin    # Better integration for Qt apps
-
-pcmanfm-qt --desktop &
-picom --vsync --config /dev/null &
+pacman -S thunar-volman    # Automatic mounting of removable media
+pacman -S lxqt-qtplugin    # Better integration for Qt apps
 ```
 
 ##### !Remove
@@ -455,6 +443,23 @@ sudo pacman -Rns lxqt lxqt-session breeze-icons
 sudo systemctl disable sddm
 sudo pacman -Rns sddm
 pacman -Qs sddm
+```
+
+## 3.10 ctl settings
+```bash
+su - UserName
+
+systemctl —-user enable pipewire.socket
+systemctl —-user enable pipewire-pulse.socket
+systemctl —-user enable wireplumber.service
+systemctl —-user enable nvidia-persistenced
+
+localectl set-keymap --no-convert trq
+localectl set-x11-keymap tr qwerty
+locale
+localectl status
+
+mkinitcpio -P
 ```
 
 # 4 Reboot
