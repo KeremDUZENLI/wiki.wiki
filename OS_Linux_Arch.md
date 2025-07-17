@@ -27,6 +27,7 @@ ping -c 3 archlinux.org
 ## 1.8 Update the system clock
 ```bash
 timedatectl set-timezone Europe/Budapest
+timedatectl set-ntp true
 ```
 
 ## 1.9 Partition the disks
@@ -134,7 +135,7 @@ fdisk /dev/sdX
 
 ## 1.10 Format the partitions
 ```bash
-mkfs.fat -F32 /dev/sdX1
+mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1
 mkfs.ext4 /dev/sdX2
 mkswap /dev/sdX3
 
@@ -167,12 +168,10 @@ mkfs.ext4 /dev/volgroup0/lv_home
 ## 1.11 Mount the file systems
 ```bash
 mount /dev/sdX2 /mnt
-mount --mkdir /dev/sdX1 /mnt/boot
+mount --mkdir /dev/sdX1 /mnt/boot | mount --mkdir /dev/sdX1 /mnt/boot/efi
 swapon /dev/sdX3
 
 mount --mkdir -t ntfs3 /dev/sdY1 /mnt/SharedDisk
-
-!Note: To see all mounted parts use "findmnt"
 ```
 
 ##### Encryption (optional)
@@ -193,7 +192,7 @@ less /etc/pacman.d/mirrorlist
 
 ## 2.2 Install essential packages
 ```bash
-pacstrap -K /mnt base linux linux-firmware networkmanager nano
+pacstrap -K /mnt base base-devel linux linux-firmware networkmanager dosfstools mtools nano
 ```
 
 # 3 Configure the system
@@ -201,7 +200,7 @@ pacstrap -K /mnt base linux linux-firmware networkmanager nano
 ```bash
 genfstab -U -p /mnt >> /mnt/etc/fstab
 nano /mnt/etc/fstab
-> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime  0  0
+> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
 ```
 
 ## 3.2 Chroot
@@ -225,7 +224,7 @@ nano /etc/locale.conf
 > LANG=en_US.UTF-8
 
 nano /etc/vconsole.conf
-> KEYMAP=tr_q
+> KEYMAP=trq
 > FONT=lat2-16
 > FONT_MAP=8859-9
 ```
@@ -242,13 +241,18 @@ nano /etc/hosts
 systemctl enable NetworkManager
 ```
 
-## 3.6 Initramfs
-##### Packages
+## 3.6 Packages
 ```bash
-pacman -S linux-headers dosfstools mtools sudo git base-devel openssh os-prober lvm2
+pacman -S linux-headers sudo git openssh os-prober lvm2
 ```
 
-##### Graphic Driver
+##### CPU
+```bash
+pacman -S intel-ucode   # Intel
+pacman -S amd-ucode     # AMD
+```
+
+##### GPU
 ```bash
 lspci | grep -E "VGA|3D"
 pacman -S mesa                  # OpenGL/Vulkan for Intel & AMD
@@ -279,44 +283,9 @@ makepkg -si
 nvidia-xconfig
 ```
 
-##### Audio Driver
+##### AUDIO
 ```bash
 pacman -S pipewire pipewire-pulse wireplumber alsa-utils
-```
-
-##### Swapfile
-```bash
-fallocate -l 2G /swapfile
-chmod 600 /swapfile
-mkswap /swapfile
-swapon /swapfile
-nano /etc/fstab
-> /swapfile none swap defaults 0 0
-```
-
-##### ZRAM
-```bash
-pacman -S zram-generator
-nano /etc/systemd/zram-generator.conf
-> [zram0]
-> zram-size = ram / 2
-> compression-algorithm = zstd
-> swap-priority = 100
-> fs-type = swap
-```
-
-##### Encryption (optional)
-```bash
-nano /etc/mkinitcpio.conf
-> HOOKS=(... block encrypt lvm2 filesystems ...)
-mkinitcpio -P linux
-```
-
-##### Init
-```bash
-systemctl enable sshd
-systemctl daemon-reexec
-mkinitcpio -P
 ```
 
 ## 3.7 Root password
@@ -378,7 +347,7 @@ nano /boot/syslinux/syslinux.cfg
 >     APPEND root=UUID=XXXX-XXXX rw
 ```
 
-##### systemd-boot (GPT)
+##### Systemd-boot (GPT)
 ```bash
 bootctl install
 
@@ -437,100 +406,165 @@ pacman -S lxqt-qtplugin    # Better integration for Qt apps
 ```bash
 picom --diagnostics
 killall picom
-sudo nano /etc/xdg/picom.conf
 
-# Use xrender backend (lighter than glx)
-backend = "xrender";
+nano /etc/xdg/picom.conf
+> backend = "xrender";
 
-# Disable fading effects (reduce CPU/GPU load)
-fading = false;
+> vsync = false;
+> fading = false;
+> blur-background = false;
 
-# Disable shadows to save resources
-shadow = false;
+> shadow = false;
+> shadow-ignore-shaped = true;
 
-# Disable transparency for minimal processing
-inactive-opacity = 1.0;
-active-opacity = 1.0;
-frame-opacity = 1.0;
+> opacity-rule = [];
+> frame-opacity = 1.0;
+> active-opacity = 1.0;
+> inactive-opacity = 1.0;
 
-# Disable vsync to save some CPU (may cause tearing)
-vsync = false;
-
-# No opacity rules
-opacity-rule = [];
-
-# No blur
-blur-background = false;
-
-# No experimental features
-detect-client-opacity = false;
-
-# Don't paint shadows on dock or panels
-shadow-ignore-shaped = true;
-
-# Disable other optional features
-detect-rounded-corners = false;
+> detect-client-opacity = false;
+> detect-rounded-corners = false;
 
 picom &
 ```
 
-##### !Remove
+## 3.10 Swap
+
+| Total RAM | Swap Strategy    | Primary Swap       | Fallback Swap  | Compression | Swappiness |
+| --------- | ---------------- | ------------------ | -------------- | ----------- | ---------- |
+| ≤ 4 GB    | zram  + swapfile | zram = %50-75 RAM  | swapfile = 4GB | lz4         | 60         |
+| 4-8 GB    | zswap + swapfile | swapfile = 4GB-8GB | —              | lz4         | 10         |
+| > 8 GB    | zswap + swapfile | swapfile = 8GB     | —              | lz4         | 10         |
+
+##### zram
 ```bash
-sudo pacman -Rns lxqt lxqt-session breeze-icons
+pacman -S zram-generator
+nano /etc/systemd/zram-generator.conf
+> [zram0]
+> zram-size = ram
+> compression-algorithm = lz4   # lz4 (less CPU) | zstd (high compress)
+> swap-priority = 100
+> fs-type = swap
+
+!Note: zswap.enabled=0
 ```
 
+##### zswap
 ```bash
-sudo systemctl disable sddm
-sudo pacman -Rns sddm
-pacman -Qs sddm
+# GRUB
+nano /etc/default/grub
+> GRUB_CMDLINE_LINUX_DEFAULT="zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20"
+grub-mkconfig -o /boot/grub/grub.cfg
+
+# Syslinux
+nano /boot/syslinux/syslinux.cfg
+>      APPEND root=UUID=XXXX-XXXX rw zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20
+
+# Systemd-boot
+nano /boot/loader/entries/arch.conf
+> options root=PARTUUID=YYYY-YYYY rw zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20
 ```
 
-## 3.10 ctl settings
+##### swapfile
+```bash
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+nano /etc/fstab
+> /swapfile none swap defaults 0 0
+```
+
+##### swappiness
+```bash
+nano /etc/sysctl.d/99-swappiness.conf
+> vm.swappiness=10
+```
+
+## 3.11 Initramfs
+```bash
+systemctl enable sshd
+systemctl daemon-reexec
+```
+
 ```bash
 su - UserName
 
-systemctl —-user enable nvidia-persistenced
-systemctl —-user enable pipewire.socket
-systemctl —-user enable pipewire-pulse.socket
-systemctl —-user enable wireplumber.service
+systemctl --user enable nvidia-persistenced
+systemctl --user enable pipewire.socket
+systemctl --user enable pipewire-pulse.socket
+systemctl --user enable wireplumber.service
+```
 
+```bash
 localectl set-keymap --no-convert trq
-localectl set-x11-keymap tr qwerty
-locale
+localectl set-x11-keymap --no-convert tr qwerty
 localectl status
+locale
+```
 
+```bash
 mkinitcpio -P
+```
+
+##### Encryption (optional)
+```bash
+nano /etc/mkinitcpio.conf
+> HOOKS=(base udev autodetect modconf block encrypt lvm2 filesystems keyboard fsck)
+mkinitcpio -P linux
 ```
 
 # 4 Reboot
 ```bash
 exit
-umount -a
+umount -R /mnt
 reboot
 ```
 
 # 5 Post-installation
+##### Verify
 ```bash
-swapon --show
-zramctl
-free -h
+lsblk -f        # Verify mounts
+findmnt         # Check mount tree
+
+swapon --show   # Show swap
+free -h         # RAM + swap
+zramctl         # ZRAM status
+
+timedatectl status
+systemctl status NetworkManager
 
 speaker-test -t wav -c 2 -l 1
 ```
 
+##### yay install
 ```bash
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
 ```
 
+##### yay packages
 ```bash
 yay -Syu
 yay -S neofetch
 yay -S google-chrome
 ```
 
+##### pacman packages
 ```bash
 pacman -S fastfetch
 pacman -S chromium
+```
+
+##### pacman packages remove
+```bash
+sudo pacman -Rns lxqt lxqt-session breeze-icons
+pacman -Qs lxqt
+```
+
+```bash
+sudo systemctl disable sddm
+sudo pacman -Rns sddm
+pacman -Qs sddm
 ```
