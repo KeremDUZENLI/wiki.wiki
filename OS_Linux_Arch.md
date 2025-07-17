@@ -255,32 +255,15 @@ pacman -S amd-ucode     # AMD
 ##### GPU
 ```bash
 lspci | grep -E "VGA|3D"
+
 pacman -S mesa                  # OpenGL/Vulkan for Intel & AMD
+
 pacman -S intel-media-driver    # VA‑API for Intel GPUs
+pacman -S xf86-video-intel      # Intel drivers
+
 pacman -S libva-mesa-driver   	# VA‑API for AMD GPUs
+
 pacman -S nvidia nvidia-utils 	# NVIDIA proprietary drivers
-
-# For old Intel drivers
-pacman -S xf86-video-intel
-
-# For old NVIDIA drivers
-nano /etc/pacman.conf
-> [multilib]
-> Include = /etc/pacman.d/mirrorlist
-pacman -Sy
-pacman -S lib32-zlib lib32-libglvnd
-
-cd ~
-git clone https://aur.archlinux.org/nvidia-470xx-utils.git
-cd nvidia-470xx-utils
-makepkg -si
-
-cd ~
-git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
-cd lib32-nvidia-470xx-utils
-makepkg -si
-
-nvidia-xconfig
 ```
 
 ##### AUDIO
@@ -395,18 +378,15 @@ systemctl enable sddm
 
 ```bash
 pacman -S pcmanfm-qt       # Handles desktop wallpaper & icons
+pacman -S xdg-user-dirs    # Auto-creates standard folders like Desktop
+pacman -S lxqt-qtplugin    # Better integration for Qt apps
+
 pacman -S gvfs             # File system integration (removable drives)
 pacman -S picom            # Lightweight compositor (for smooth rendering)
-pacman -S xdg-user-dirs    # Auto-creates standard folders like Desktop
-
 pacman -S thunar-volman    # Automatic mounting of removable media
-pacman -S lxqt-qtplugin    # Better integration for Qt apps
 ```
 
 ```bash
-picom --diagnostics
-killall picom
-
 nano /etc/xdg/picom.conf
 > backend = "xrender";
 
@@ -424,8 +404,6 @@ nano /etc/xdg/picom.conf
 
 > detect-client-opacity = false;
 > detect-rounded-corners = false;
-
-picom &
 ```
 
 ## 3.10 Swap
@@ -467,7 +445,7 @@ nano /boot/loader/entries/arch.conf
 
 ##### swapfile
 ```bash
-fallocate -l 2G /swapfile
+fallocate -l 8G /swapfile
 chmod 600 /swapfile
 mkswap /swapfile
 swapon /swapfile
@@ -479,9 +457,19 @@ nano /etc/fstab
 ```bash
 nano /etc/sysctl.d/99-swappiness.conf
 > vm.swappiness=10
+sysctl --system
+
+cat /proc/sys/vm/swappiness
 ```
 
 ## 3.11 Initramfs
+```bash
+localectl set-keymap --no-convert trq
+localectl set-x11-keymap --no-convert tr qwerty
+localectl status
+locale
+```
+
 ```bash
 systemctl enable sshd
 systemctl daemon-reexec
@@ -497,13 +485,29 @@ systemctl --user enable wireplumber.service
 ```
 
 ```bash
-localectl set-keymap --no-convert trq
-localectl set-x11-keymap --no-convert tr qwerty
-localectl status
-locale
+# For old NVIDIA drivers
+nano /etc/pacman.conf
+> [multilib]
+> Include = /etc/pacman.d/mirrorlist
+pacman -Sy
+pacman -S lib32-zlib lib32-libglvnd
+
+cd ~
+git clone https://aur.archlinux.org/nvidia-470xx-utils.git
+cd nvidia-470xx-utils
+makepkg -si
+
+cd ~
+git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
+cd lib32-nvidia-470xx-utils
+makepkg -si
+
+sudo nvidia-xconfig
 ```
 
 ```bash
+su - root
+
 mkinitcpio -P
 ```
 
@@ -517,7 +521,7 @@ mkinitcpio -P linux
 # 4 Reboot
 ```bash
 exit
-umount -R /mnt
+umount -l /mnt
 reboot
 ```
 
@@ -535,6 +539,17 @@ timedatectl status
 systemctl status NetworkManager
 
 speaker-test -t wav -c 2 -l 1
+```
+
+##### Desktop
+```bash
+picom --diagnostics
+killall picom
+
+nano /etc/xdg/picom.conf
+> ...
+
+picom &
 ```
 
 ##### yay install
