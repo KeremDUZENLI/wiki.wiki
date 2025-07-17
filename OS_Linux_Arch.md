@@ -27,7 +27,6 @@ ping -c 3 archlinux.org
 ## 1.8 Update the system clock
 ```bash
 timedatectl set-timezone Europe/Budapest
-timedatectl set-ntp true
 ```
 
 ## 1.9 Partition the disks
@@ -464,20 +463,15 @@ cat /proc/sys/vm/swappiness
 
 ## 3.11 Initramfs
 ```bash
-localectl set-keymap --no-convert trq
-localectl set-x11-keymap --no-convert tr qwerty
-localectl status
-locale
-```
-
-```bash
 systemctl enable sshd
 systemctl daemon-reexec
 ```
 
 ```bash
 su - UserName
+```
 
+```bash
 systemctl --user enable nvidia-persistenced
 systemctl --user enable pipewire.socket
 systemctl --user enable pipewire-pulse.socket
@@ -506,9 +500,17 @@ sudo nvidia-xconfig
 ```
 
 ```bash
-su - root
+timedatectl set-ntp true
 
-mkinitcpio -P
+localectl set-keymap --no-convert trq
+localectl set-x11-keymap --no-convert tr qwerty
+
+localectl status
+locale
+```
+
+```bash
+sudo mkinitcpio -P
 ```
 
 ##### Encryption (optional)
