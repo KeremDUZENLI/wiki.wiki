@@ -271,8 +271,8 @@ pacman -Sy
 pacman -S lib32-zlib lib32-libglvnd
 
 cd ~
-git clone https://aur.archlinux.org/nvidia-470xx-dkms.git
-cd nvidia-470xx-dkms
+git clone https://aur.archlinux.org/nvidia-470xx-utils.git
+cd nvidia-470xx-utils
 makepkg -si
 
 cd ~
