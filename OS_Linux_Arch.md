@@ -472,10 +472,10 @@ su - UserName
 ```
 
 ```bash
-systemctl --user enable nvidia-persistenced
-systemctl --user enable pipewire.socket
-systemctl --user enable pipewire-pulse.socket
-systemctl --user enable wireplumber.service
+sudo systemctl --user enable nvidia-persistenced
+sudo systemctl --user enable pipewire.socket
+sudo systemctl --user enable pipewire-pulse.socket
+sudo systemctl --user enable wireplumber.service
 ```
 
 ```bash
@@ -501,12 +501,8 @@ sudo nvidia-xconfig
 
 ```bash
 timedatectl set-ntp true
-
 localectl set-keymap --no-convert trq
 localectl set-x11-keymap --no-convert tr qwerty
-
-localectl status
-locale
 ```
 
 ```bash
@@ -538,6 +534,8 @@ free -h         # RAM + swap
 zramctl         # ZRAM status
 
 timedatectl status
+localectl status
+locale
 systemctl status NetworkManager
 
 speaker-test -t wav -c 2 -l 1
