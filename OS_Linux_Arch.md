@@ -541,6 +541,12 @@ systemctl status NetworkManager
 speaker-test -t wav -c 2 -l 1
 ```
 
+##### Emoji Fonts
+```bash
+sudo pacman -Syu noto-fonts-emoji
+fc-cache -fv
+```
+
 ##### Desktop
 ```bash
 picom --diagnostics
