@@ -10,7 +10,7 @@ picom --diagnostics
 killall picom
 
 nano /etc/xdg/picom.conf
-```
+""
 backend = "xrender";
 
 vsync = false;
@@ -26,8 +26,8 @@ active-opacity = 1.0;
 inactive-opacity = 1.0;
 
 detect-client-opacity = false;
-detect-rounded-corners = false;
-```
+detect-rounded-corners = false; 
+""
 
 picom &
 ```
