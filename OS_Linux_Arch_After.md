@@ -1,9 +1,11 @@
+## Fonts
 ##### Emoji Fonts
 ```bash
 sudo pacman -Syu noto-fonts-emoji
 fc-cache -fv
 ```
 
+## LXQT
 ##### LXQt Config
 ```bash
 picom --diagnostics
@@ -120,4 +122,26 @@ sudo nano /etc/xdg/openbox/rc.xml
 '
 
 openbox --reconfigure
+```
+
+## Screen Brightness
+##### External Monitors
+```bash
+sudo pacman -S ddcutil
+sudo ddcutil detect
+sudo ddcutil --bus=<bus-number> setvcp 10 50
+```
+
+##### Internal Monitors
+```bash
+sudo pacman -S brightnessctl
+brightnessctl --list
+brightnessctl -d <device-name> set 50%
+```
+
+##### Software Based Method
+```bash
+xrandr --listmonitors
+xrandr --output HDMI-0 --brightness 0.7
+xrandr --output VGA-0 --brightness 0.7
 ```
