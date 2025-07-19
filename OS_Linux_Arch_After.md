@@ -39,7 +39,6 @@ picom &
 sudo nano /etc/xdg/openbox/rc.xml
 '
 <keyboard>
-
   <!-- Define the key to quit chain mode -->
   <chainQuitKey>Escape</chainQuitKey>
 
@@ -109,8 +108,17 @@ sudo nano /etc/xdg/openbox/rc.xml
     </action>
   </keybind>
 
-  <!-- Fullscreen tiling: Win + KP_5 -->
+  <!-- Centered window: Win + KP_5 -->
   <keybind key="W-KP_5">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>20%</x><y>20%</y><width>60%</width><height>60%</height>
+    </action>
+  </keybind>
+
+  <!-- Fullscreen window: Win + KP_0 -->
+  <keybind key="W-KP_0">
     <action name="UnmaximizeFull"/>
     <action name="Raise"/>
     <action name="MoveResizeTo">
