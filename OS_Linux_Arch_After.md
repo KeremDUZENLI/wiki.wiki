@@ -1,3 +1,19 @@
+## Functionality
+```bash
+sudo pacman -S copyq
+
+1. Preferences > LXQt Settings > Session Settings > Autostart
+2. Add and set:
+Name: CopyQ
+Command: copyq
+
+1. Preferences > LXQt Settings > Shortcut Keys
+2. Add Action
+Name: Open CopyQ
+Command: copyq toggle
+Shortcut: Super+V (a.k.a. Windows + V)
+```
+
 ## Fonts
 ##### Emoji Fonts
 ```bash
