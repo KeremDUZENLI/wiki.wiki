@@ -132,19 +132,6 @@ sudo nano /etc/xdg/openbox/rc.xml
 openbox --reconfigure
 ```
 
-##### File Manager
-```bash
-sudo pacman -S thunar
-xdg-mime default thunar.desktop inode/directory
-nano ~/.config/lxqt/session.conf
-'
-[General]
-file_manager=thunar
-'
-
-reboot
-```
-
 ## Screen Brightness
 ##### External Monitors
 ```bash
