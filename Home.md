@@ -2,6 +2,6 @@
 ## [Docker Tweaks](Docker)
 ## [Git Codes](Git)
 ## [Linux – Arch Installation](OS_Linux_Arch) 
-## [Linux – Arch Configurations](OS_Linux_Arch_After)
+## [Linux – Arch Configuration](OS_Linux_Arch_After)
 ## [Linux – Ubuntu Tips](OS_Linux_Ubuntu) 
 ## [Windows Tweaks](OS_Windows)
