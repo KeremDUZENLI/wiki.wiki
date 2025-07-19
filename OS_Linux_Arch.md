@@ -541,23 +541,6 @@ systemctl status NetworkManager
 speaker-test -t wav -c 2 -l 1
 ```
 
-##### Emoji Fonts
-```bash
-sudo pacman -Syu noto-fonts-emoji
-fc-cache -fv
-```
-
-##### Desktop
-```bash
-picom --diagnostics
-killall picom
-
-nano /etc/xdg/picom.conf
-> ...
-
-picom &
-```
-
 ##### yay install
 ```bash
 git clone https://aur.archlinux.org/yay.git
@@ -578,7 +561,7 @@ pacman -S fastfetch
 pacman -S chromium
 ```
 
-##### pacman packages remove
+##### !pacman packages remove
 ```bash
 sudo pacman -Rns lxqt lxqt-session breeze-icons
 pacman -Qs lxqt
