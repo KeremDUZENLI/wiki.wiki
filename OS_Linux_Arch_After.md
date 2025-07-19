@@ -35,7 +35,89 @@ picom &
 ##### LXQt Windows Tiling
 ```bash
 sudo nano /etc/xdg/openbox/rc.xml
+'
+<keyboard>
 
+  <!-- Define the key to quit chain mode -->
+  <chainQuitKey>Escape</chainQuitKey>
 
+  <!-- Half-screen tiling: Win + KP_4 / KP_6 / KP_8 / KP_2 -->
+  <keybind key="W-KP_4">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>0</y><width>50%</width><height>100%</height>
+    </action>
+  </keybind>
 
+  <keybind key="W-KP_6">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>50%</x><y>0</y><width>50%</width><height>100%</height>
+    </action>
+  </keybind>
+
+  <keybind key="W-KP_8">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>0</y><width>100%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <keybind key="W-KP_2">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>50%</y><width>100%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <!-- Quarter-screen tiling: Win + KP_7 / KP_9 / KP_1 / KP_3 -->
+  <keybind key="W-KP_7">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>0</y><width>50%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <keybind key="W-KP_9">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>50%</x><y>0</y><width>50%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <keybind key="W-KP_1">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>50%</y><width>50%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <keybind key="W-KP_3">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>50%</x><y>50%</y><width>50%</width><height>50%</height>
+    </action>
+  </keybind>
+
+  <!-- Fullscreen tiling: Win + KP_5 -->
+  <keybind key="W-KP_5">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>0</x><y>0</y><width>100%</width><height>100%</height>
+    </action>
+  </keybind>
+
+</keyboard>
+'
+
+openbox --reconfigure
 ```
