@@ -385,26 +385,6 @@ pacman -S picom            # Lightweight compositor (for smooth rendering)
 pacman -S thunar-volman    # Automatic mounting of removable media
 ```
 
-```bash
-nano /etc/xdg/picom.conf
-> backend = "xrender";
-
-> vsync = false;
-> fading = false;
-> blur-background = false;
-
-> shadow = false;
-> shadow-ignore-shaped = true;
-
-> opacity-rule = [];
-> frame-opacity = 1.0;
-> active-opacity = 1.0;
-> inactive-opacity = 1.0;
-
-> detect-client-opacity = false;
-> detect-rounded-corners = false;
-```
-
 ## 3.10 Swap
 
 | Total RAM | Swap Strategy    | Primary Swap       | Fallback Swap  | Compression | Swappiness |
