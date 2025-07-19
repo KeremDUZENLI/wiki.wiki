@@ -382,7 +382,6 @@ pacman -S lxqt-qtplugin    # Better integration for Qt apps
 
 pacman -S gvfs             # File system integration (removable drives)
 pacman -S picom            # Lightweight compositor (for smooth rendering)
-pacman -S thunar-volman    # Automatic mounting of removable media
 ```
 
 ## 3.10 Swap
