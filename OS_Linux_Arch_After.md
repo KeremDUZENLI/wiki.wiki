@@ -9,7 +9,7 @@ fc-cache -fv
 picom --diagnostics
 killall picom
 
-nano /etc/xdg/picom.conf
+sudo nano /etc/xdg/picom.conf
 '
 backend = "xrender";
 
