@@ -11,7 +11,7 @@ Command: copyq
 2. Add Action
 Name: Open CopyQ
 Command: copyq toggle
-Shortcut: Super+V (a.k.a. Windows + V)
+Shortcut: Windows + V
 ```
 
 ## Fonts
