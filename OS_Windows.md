@@ -1,5 +1,5 @@
-## 🔁 Dual Boot
-##### Boot Management
+# 🔁 Dual Boot
+## Boot Management
 CMD (admin)
 ```cmd
 bcdedit /export c:\bcdbackup
@@ -7,7 +7,7 @@ bcdedit /v
 bcdedit /delete {identifier}
 ````
 
-##### Time Sync
+## Time Sync
 regedit
 ```
 HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
@@ -17,8 +17,8 @@ Set value: 1
 
 ---
 
-## Windows 11
-##### Classic Right-Click Menu
+# Windows 11
+## Classic Right-Click Menu
 regedit
 ```
 1. HKEY_CURRENT_USER\SOFTWARE\CLASSES\CLSID
@@ -31,13 +31,13 @@ regedit
 5. Double-click the default value in `InprocServer32`, and **leave it blank**.
 6. Close Registry Editor and **restart** the system.
 
-##### Turn Off Hibernate
+## Turn Off Hibernate
 CMD (admin):
 ```cmd
 powercfg -h off
 ```
 
-##### Free up disk
+## Free up disk
 1. Disk Cleanup
 2. PowerShell (admin)
 ```cmd
