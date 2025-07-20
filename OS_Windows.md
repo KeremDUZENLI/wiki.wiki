@@ -30,6 +30,7 @@ regedit
 `InprocServer32`
 5. Double-click the default value in `InprocServer32`, and **leave it blank**.
 6. Close Registry Editor and **restart** the system.
+```
 
 ## Turn Off Hibernate
 CMD (admin):
