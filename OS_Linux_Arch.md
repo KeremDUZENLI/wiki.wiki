@@ -539,7 +539,7 @@ reboot
 ```
 
 # 5 Post-installation
-##### Verify
+##### test
 ```bash
 lsblk -f        # Verify mounts
 findmnt         # Check mount tree
