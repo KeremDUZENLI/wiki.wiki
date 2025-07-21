@@ -7,14 +7,6 @@ bcdedit /v
 bcdedit /delete {identifier}
 ````
 
-## Time Sync
-regedit
-```
-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
-New DWORD (32-bit): RealTimeIsUniversal
-Set value: 1
-```
-
 ## Boot Volume Extend
 ```cmd
 diskpart
@@ -28,6 +20,14 @@ exit
 bcdboot C:\Windows /s B: /f UEFI
 
 chkdsk C: /f  # After boot
+```
+
+## Time Sync
+regedit
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
+New DWORD (32-bit): RealTimeIsUniversal
+Set value: 1
 ```
 
 ---
