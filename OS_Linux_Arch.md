@@ -432,7 +432,7 @@ nano /etc/fstab
 > /swapfile none swap defaults 0 0
 ```
 
-##### swappiness
+##### swappiness (optional)
 ```bash
 nano /etc/sysctl.d/99-swappiness.conf
 > vm.swappiness=10
