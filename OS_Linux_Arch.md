@@ -205,6 +205,11 @@ nano /mnt/etc/fstab
 > UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
 ```
 
+```bash
+sudo pacman -S arch-install-scripts        # desktop env
+sudo genfstab -U / | sudo tee /etc/fstab   # re-generate
+```
+
 ## 3.2 Chroot
 ```bash
 arch-chroot /mnt
