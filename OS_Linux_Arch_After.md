@@ -30,6 +30,17 @@ fc-cache -fv
 xrdb -merge ~/.Xresources
 ```
 
+##### Lock screen
+```bash
+sudo pacman -S xscreensaver
+xscreensaver -no-splash &
+xscreensaver-command -lock
+
+Shortcut:    windows + l
+Description: Lock Screen
+Command:     xscreensaver-command -lock
+```
+
 ##### Visualisation
 ```bash
 picom --diagnostics
