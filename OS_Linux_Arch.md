@@ -515,6 +515,9 @@ sudo nvidia-xconfig
 sudo timedatectl set-ntp true
 sudo localectl set-keymap --no-convert trq
 sudo localectl set-x11-keymap --no-convert tr qwerty
+
+locale
+localectl status
 ```
 
 ```bash
