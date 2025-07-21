@@ -35,6 +35,8 @@ lsblk -f
 
 sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
 wipefs --all /dev/sdX      # Removes RAID/LVM signatures
+
+dd if=/dev/zero of=/dev/sdX bs=1M status=progress oflag=sync  # Clean All
 ```
 
 ##### parted (MBR|GPT)
@@ -131,11 +133,10 @@ fdisk /dev/sdX
 > w
 ```
 
-
 ## 1.10 Format the partitions
 ```bash
-mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1
-mkfs.ext4 /dev/sdX2
+mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
+mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format
 mkswap /dev/sdX3
 
 mkfs.ntfs -f /dev/sdY1
