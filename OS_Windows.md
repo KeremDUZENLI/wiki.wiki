@@ -92,6 +92,7 @@ Thunderbird → Settings → General → System Integration
 ```
 1. Close Thunderbird completely
 2. Navigate to your Thunderbird profile folder
-> `%APPDATA%\Thunderbird\Profiles\<your‑profile>\` | `~/.thunderbird/<your‑profile>/`
+> %APPDATA%\Thunderbird\Profiles\<your‑profile>\ | ~/.thunderbird/<your‑profile>/
 3. Open prefs.js
 > user_pref("mail.accountmanager.accounts", "account1,account2,account3")
+```
