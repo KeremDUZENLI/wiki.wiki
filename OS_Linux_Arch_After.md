@@ -23,6 +23,13 @@ fc-cache -fv
 ```
 
 ## LXQT
+##### Scaling
+```bash
+~/.Xresources
+> Xft.dpi: 144
+xrdb -merge ~/.Xresources
+```
+
 ##### Visualisation
 ```bash
 picom --diagnostics
