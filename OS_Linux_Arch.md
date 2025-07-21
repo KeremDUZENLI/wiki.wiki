@@ -321,7 +321,7 @@ nano /boot/loader/loader.conf
 ```
 
 ```bash
-# bootctl entries
+# bootctl boot list
 mkdir -p /boot/loader/entries
 
 nano /boot/loader/entries/arch.conf
@@ -336,17 +336,17 @@ nano /boot/loader/entries/windows.conf
 ```
 
 ```bash
-# efibootmanager
+# efibootmanager boot list (optional)
+pacman -S efibootmgr
 efibootmgr -v
 
 efibootmgr --create --disk /dev/nvme0n1 --part 1 --label "Arch Linux" --loader '\EFI\systemd\systemd-bootx64.efi'
 efibootmgr --create --disk /dev/nvme0n1 --part 1 --label "Windows Boot Manager" --loader '\EFI\Microsoft\Boot\bootmgfw.efi'
 
 efibootmgr --bootorder 0000,0001
-```
 
-```bash
-# !efibootmanager delete entry
+
+# !efibootmanager boot list delete
 efibootmgr --bootnum 0001 --delete-bootnum
 efibootmgr --bootnum 0002 --delete-bootnum
 ```
