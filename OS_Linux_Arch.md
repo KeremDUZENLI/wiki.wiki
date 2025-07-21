@@ -198,7 +198,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware networkmanager dosfstools 
 # 3 Configure the system
 ## 3.1 Fstab
 ```bash
-parted /dev/sdX1 set 1 boot on
+parted /dev/sdX1 set 1 boot on  # If not done yet
 
 genfstab -U -p /mnt >> /mnt/etc/fstab
 nano /mnt/etc/fstab
@@ -284,6 +284,73 @@ EDITOR=nano visudo
 ```
 
 ## 3.8 Boot loader
+##### Syslinux (MBR)
+```bash
+pacman -S syslinux
+mkdir -p /boot/syslinux
+cp -r /usr/lib/syslinux/bios/*.c32 /boot/syslinux
+extlinux --install /boot/syslinux
+dd bs=440 count=1 conv=notrunc if=/usr/lib/syslinux/bios/mbr.bin of=/dev/sda
+nano /boot/syslinux/syslinux.cfg
+> UI menu.c32
+> PROMPT 0
+> TIMEOUT 30
+> DEFAULT arch
+
+> LABEL arch
+>     MENU LABEL Arch Linux
+>     LINUX /vmlinuz-linux
+>     INITRD /initramfs-linux.img
+>     APPEND root=UUID=XXXX-XXXX rw
+```
+
+##### Systemd-boot (GPT)
+```bash
+# bootctl
+bootctl install
+bootctl --version
+bootctl list
+```
+
+```bash
+# bootctl config
+nano /boot/loader/loader.conf
+> default arch
+> timeout 3
+> editor no
+```
+
+```bash
+# bootctl entries
+mkdir -p /boot/loader/entries
+
+nano /boot/loader/entries/arch.conf
+> title   Arch Linux
+> linux   /vmlinuz-linux
+> initrd  /initramfs-linux.img
+> options root=PARTUUID=YYYY-YYYY rw   # PARTUUID "blkid /dev/sdX2"
+
+nano /boot/loader/entries/windows.conf
+> title   Windows 11
+> loader  /EFI/Microsoft/Boot/bootmgfw.efi
+```
+
+```bash
+# efibootmanager
+efibootmgr -v
+
+efibootmgr --create --disk /dev/nvme0n1 --part 1 --label "Arch Linux" --loader '\EFI\systemd\systemd-bootx64.efi'
+efibootmgr --create --disk /dev/nvme0n1 --part 1 --label "Windows Boot Manager" --loader '\EFI\Microsoft\Boot\bootmgfw.efi'
+
+efibootmgr --bootorder 0000,0001
+```
+
+```bash
+# !efibootmanager delete entry
+efibootmgr --bootnum 0001 --delete-bootnum
+efibootmgr --bootnum 0002 --delete-bootnum
+```
+
 ##### GRUB (MBR)
 ```bash
 pacman -S grub
@@ -310,46 +377,6 @@ mount --mkdir /dev/sdXp1 /boot/EFI
 grub-install --target=x86_64-efi --bootloader-id=grub_uefi --recheck
 cp /usr/share/locale/en\@quot/LC_MESSAGES/grub.mo /boot/grub/locale/en.mo
 grub-mkconfig -o /boot/grub/grub.cfg
-```
-
-##### Syslinux (MBR)
-```bash
-pacman -S syslinux
-mkdir -p /boot/syslinux
-cp -r /usr/lib/syslinux/bios/*.c32 /boot/syslinux
-extlinux --install /boot/syslinux
-dd bs=440 count=1 conv=notrunc if=/usr/lib/syslinux/bios/mbr.bin of=/dev/sda
-nano /boot/syslinux/syslinux.cfg
-> UI menu.c32
-> PROMPT 0
-> TIMEOUT 30
-> DEFAULT arch
-
-> LABEL arch
->     MENU LABEL Arch Linux
->     LINUX /vmlinuz-linux
->     INITRD /initramfs-linux.img
->     APPEND root=UUID=XXXX-XXXX rw
-```
-
-##### Systemd-boot (GPT)
-```bash
-bootctl install
-
-nano /boot/loader/loader.conf
-> default arch
-> timeout 3
-> editor no
-
-mkdir -p /boot/loader/entries
-
-nano /boot/loader/entries/arch.conf
-> title   Arch Linux
-> linux   /vmlinuz-linux
-> initrd  /initramfs-linux.img
-> options root=PARTUUID=YYYY-YYYY rw
-
-!Note: To see UUID and PARTUUID use "blkid /dev/sdX2"
 ```
 
 ## 3.9 GUI
