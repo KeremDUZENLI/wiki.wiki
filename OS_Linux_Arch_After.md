@@ -10,7 +10,7 @@ Preferences > LXQt Settings > Session Settings > Autostart
 Preferences > LXQt Settings > Shortcut Keys
 > Shortcut:    Windows + V
 > Description: CopyQ
-> Command:     Open CopyQ
+> Command:     copyq toggle
 ```
 
 ## Fonts
