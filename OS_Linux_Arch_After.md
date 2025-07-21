@@ -156,13 +156,6 @@ sudo nano /etc/xdg/openbox/rc.xml
     </action>
   </keybind>
 
-  <!-- Applications -->
-  <keybind key="Super_L">
-    <action name="Execute">
-      <command>lxqt-runner</command>
-    </action>
-  </keybind>
-
 </keyboard>
 ```
 openbox --reconfigure
