@@ -85,18 +85,13 @@ Simple Startup Minimizer
 ```
 
 ```
-Thunderbird → Settings → General
-Under System Integration, check
+Thunderbird → Settings → General → System Integration
 > 'When Thunderbird is minimized, move it to the tray'
 ```
 
 ```
 1. Close Thunderbird completely
 2. Navigate to your Thunderbird profile folder
-On Windows:
-'%APPDATA%\Thunderbird\Profiles\<your‑profile>\'
-On Linux:
-'~/.thunderbird/<your‑profile>/'
-
+> `%APPDATA%\Thunderbird\Profiles\<your‑profile>\` | `~/.thunderbird/<your‑profile>/`
 3. Open prefs.js
 > user_pref("mail.accountmanager.accounts", "account1,account2,account3")
