@@ -3,16 +3,14 @@
 ```bash
 sudo pacman -S copyq
 
-1. Preferences > LXQt Settings > Session Settings > Autostart
-2. Add and set:
-Name: CopyQ
-Command: copyq
+Preferences > LXQt Settings > Session Settings > Autostart
+> Name: CopyQ
+> Command: copyq
 
-1. Preferences > LXQt Settings > Shortcut Keys
-2. Add Action
-Name: Open CopyQ
-Command: copyq toggle
-Shortcut: Windows + V
+Preferences > LXQt Settings > Shortcut Keys
+> Shortcut:    Windows + V
+> Description: CopyQ
+> Command:     Open CopyQ
 ```
 
 ## Fonts
@@ -36,9 +34,10 @@ sudo pacman -S xscreensaver
 xscreensaver -no-splash &
 xscreensaver-command -lock
 
-Shortcut:    windows + l
-Description: Lock Screen
-Command:     xscreensaver-command -lock
+Preferences > LXQt Settings > Shortcut Keys
+> Shortcut:    windows + l
+> Description: Lock Screen
+> Command:     xscreensaver-command -lock
 ```
 
 ##### Visualisation
