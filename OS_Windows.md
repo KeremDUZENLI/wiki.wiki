@@ -8,8 +8,8 @@ bcdedit /delete {identifier}
 ````
 
 ## Boot Volume Extend
-```cmd
 diskpart
+```cmd
 list vol
 select vol X  # Boot volume
 assign letter=B
