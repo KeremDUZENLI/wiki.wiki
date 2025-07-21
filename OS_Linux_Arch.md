@@ -328,7 +328,7 @@ nano /boot/loader/entries/arch.conf
 > title   Arch Linux
 > linux   /vmlinuz-linux
 > initrd  /initramfs-linux.img
-> options root=PARTUUID=YYYY-YYYY rw   # PARTUUID "blkid /dev/sdX2"
+> options root=PARTUUID=YYYY-YYYY rw   # 'blkid /dev/sdX2' (PARTUUID)
 
 nano /boot/loader/entries/windows.conf
 > title   Windows 11
