@@ -266,7 +266,7 @@ pacman -S xf86-video-intel      # Intel drivers
 
 pacman -S libva-mesa-driver   	# VA‑API for AMD GPUs
 
-pacman -S nvidia nvidia-utils 	# NVIDIA proprietary drivers
+pacman -S nvidia nvidia-utils nvidia-settings 	# NVIDIA proprietary drivers
 nvidia-xconfig
 systemctl enable nvidia-persistenced
 ```
@@ -553,6 +553,7 @@ localectl status                  # keyboard layout
 timedatectl status                # date/time
 systemctl status NetworkManager   # internet
 
+nvidia-settings                   # gpu
 speaker-test -t wav -c 2 -l 1     # speakers
 ```
 
