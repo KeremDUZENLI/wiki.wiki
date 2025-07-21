@@ -1,4 +1,5 @@
 ## Functionality
+##### Windows + V
 ```bash
 sudo pacman -S copyq
 
