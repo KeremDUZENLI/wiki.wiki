@@ -63,3 +63,19 @@ powercfg -h off
 ```cmd
 Set-WindowsReservedStorageState -State disabled
 ```
+
+# Boot Volume Extend
+```cmd
+diskpart
+list vol
+select vol X  # Boot volume
+assign letter=B
+select vol Y  # Windows volume
+assign letter=C
+exit
+
+bcdboot C:\Windows /s B: /f UEFI
+```
+```cmd
+chkdsk C: /f
+```
