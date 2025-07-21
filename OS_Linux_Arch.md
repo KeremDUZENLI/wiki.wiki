@@ -480,9 +480,9 @@ sudo nvidia-xconfig
 ```
 
 ```bash
-timedatectl set-ntp true
-localectl set-keymap --no-convert trq
-localectl set-x11-keymap --no-convert tr qwerty
+sudo timedatectl set-ntp true
+sudo localectl set-keymap --no-convert trq
+sudo localectl set-x11-keymap --no-convert tr qwerty
 ```
 
 ```bash
