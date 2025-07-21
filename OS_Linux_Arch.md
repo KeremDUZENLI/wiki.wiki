@@ -246,6 +246,7 @@ systemctl enable NetworkManager
 ## 3.6 Packages
 ```bash
 pacman -S linux-headers sudo git openssh os-prober lvm2
+systemctl enable sshd
 ```
 
 ##### CPU
@@ -266,11 +267,43 @@ pacman -S xf86-video-intel      # Intel drivers
 pacman -S libva-mesa-driver   	# VA‑API for AMD GPUs
 
 pacman -S nvidia nvidia-utils 	# NVIDIA proprietary drivers
+nvidia-xconfig
+systemctl enable nvidia-persistenced
+```
+
+```bash
+# For old NVIDIA drivers
+su - UserName
+
+nano /etc/pacman.conf
+> [multilib]
+> Include = /etc/pacman.d/mirrorlist
+pacman -Sy
+pacman -S lib32-zlib lib32-libglvnd
+
+cd ~
+git clone https://aur.archlinux.org/nvidia-470xx-utils.git
+cd nvidia-470xx-utils
+makepkg -si
+
+cd ~
+git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
+cd lib32-nvidia-470xx-utils
+makepkg -si
+
+sudo nvidia-xconfig
+systemctl enable nvidia-persistenced
+
+su - root
 ```
 
 ##### AUDIO
 ```bash
 pacman -S pipewire pipewire-pulse wireplumber alsa-utils
+
+sudo systemctl --user enable pipewire.socket
+sudo systemctl --user enable pipewire-pulse.socket
+sudo systemctl --user enable wireplumber.service
 ```
 
 ## 3.7 Root password
@@ -472,44 +505,12 @@ sysctl --system
 cat /proc/sys/vm/swappiness
 ```
 
-## 3.11 Initramfs
+##### activate
 ```bash
-systemctl enable sshd
-systemctl enable nvidia-persistenced
 systemctl daemon-reexec
 ```
 
-```bash
-su - UserName
-```
-
-```bash
-sudo systemctl --user enable pipewire.socket
-sudo systemctl --user enable pipewire-pulse.socket
-sudo systemctl --user enable wireplumber.service
-```
-
-```bash
-# For old NVIDIA drivers
-nano /etc/pacman.conf
-> [multilib]
-> Include = /etc/pacman.d/mirrorlist
-pacman -Sy
-pacman -S lib32-zlib lib32-libglvnd
-
-cd ~
-git clone https://aur.archlinux.org/nvidia-470xx-utils.git
-cd nvidia-470xx-utils
-makepkg -si
-
-cd ~
-git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
-cd lib32-nvidia-470xx-utils
-makepkg -si
-
-sudo nvidia-xconfig
-```
-
+## 3.11 Initramfs
 ```bash
 sudo timedatectl set-ntp true
 sudo localectl set-keymap --no-convert trq
