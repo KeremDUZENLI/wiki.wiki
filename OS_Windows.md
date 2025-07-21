@@ -86,7 +86,7 @@ Simple Startup Minimizer
 
 ```
 Thunderbird → Settings → General → System Integration
-> 'When Thunderbird is minimized, move it to the tray'
+> When Thunderbird is minimized, move it to the tray
 ```
 
 ```
