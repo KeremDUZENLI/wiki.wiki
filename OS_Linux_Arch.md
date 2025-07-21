@@ -318,6 +318,7 @@ nano /boot/loader/loader.conf
 > default arch
 > timeout 3
 > editor no
+> console-mode 2   # 0-5
 ```
 
 ```bash
