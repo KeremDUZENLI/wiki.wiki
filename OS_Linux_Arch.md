@@ -338,6 +338,7 @@ nano /boot/loader/entries/windows.conf
 ```bash
 # efibootmanager boot list (optional)
 pacman -S efibootmgr
+
 efibootmgr -v
 
 efibootmgr --create --disk /dev/nvme0n1 --part 1 --label "Arch Linux" --loader '\EFI\systemd\systemd-bootx64.efi'
