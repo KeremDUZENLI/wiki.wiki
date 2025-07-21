@@ -1,12 +1,4 @@
 # Dual Boot
-## Boot Management
-cmd (admin)
-```cmd
-bcdedit /export c:\bcdbackup
-bcdedit /v
-bcdedit /delete {identifier}
-````
-
 ## Boot Volume Extend
 ```cmd
 diskpart
@@ -21,6 +13,14 @@ bcdboot C:\Windows /s B: /f UEFI
 
 chkdsk C: /f  # After boot
 ```
+
+## Boot Management
+cmd (admin)
+```cmd
+bcdedit /export c:\bcdbackup
+bcdedit /v
+bcdedit /delete {identifier}
+````
 
 ## Time Sync
 regedit
