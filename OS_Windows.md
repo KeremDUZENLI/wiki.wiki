@@ -1,4 +1,4 @@
-# 🔁 Dual Boot
+# Dual Boot
 ## Boot Management
 cmd (admin)
 ```cmd
@@ -64,7 +64,7 @@ powercfg -h off
 Set-WindowsReservedStorageState -State disabled
 ```
 
-# Boot Volume Extend
+## Boot Volume Extend
 ```cmd
 diskpart
 list vol
