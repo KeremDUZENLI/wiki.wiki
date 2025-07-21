@@ -1,4 +1,4 @@
-## 🔧 DOCKER IMAGE
+## DOCKER IMAGE
 ```bash
 # Build Docker image with tag
 docker build -t my-go-app .
@@ -24,7 +24,7 @@ docker image rm <IMAGE_ID> -f
 
 ---
 
-## 📦 DOCKER CONTAINER
+## DOCKER CONTAINER
 
 ```bash
 # List running containers
@@ -51,7 +51,7 @@ docker rm -f <Container_ID>
 
 ---
 
-## 🖥️ DOCKER TERMINAL
+## DOCKER TERMINAL
 
 ```bash
 # Access terminal of a running container
@@ -60,7 +60,7 @@ docker exec -it <Container_ID> /bin/bash
 
 ---
 
-## 🔐 DOCKER PUBLIC KEY (GPG & pass)
+## DOCKER PUBLIC KEY (GPG & pass)
 
 ```bash
 # Generate a GPG key
