@@ -198,6 +198,8 @@ pacstrap -K /mnt base base-devel linux linux-firmware networkmanager dosfstools 
 # 3 Configure the system
 ## 3.1 Fstab
 ```bash
+parted /dev/sdX1 set 1 boot on
+
 genfstab -U -p /mnt >> /mnt/etc/fstab
 nano /mnt/etc/fstab
 > UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
@@ -452,10 +454,11 @@ su - UserName
 ```
 
 ```bash
-sudo systemctl --user enable nvidia-persistenced
 sudo systemctl --user enable pipewire.socket
 sudo systemctl --user enable pipewire-pulse.socket
 sudo systemctl --user enable wireplumber.service
+
+sudo systemctl --user enable nvidia-persistenced
 ```
 
 ```bash
