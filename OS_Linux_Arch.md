@@ -548,12 +548,12 @@ swapon --show   # Show swap
 free -h         # RAM + swap
 zramctl         # ZRAM status
 
-timedatectl status
-localectl status
-locale
-systemctl status NetworkManager
+locale                            # language
+localectl status                  # keyboard layout
+timedatectl status                # date/time
+systemctl status NetworkManager   # internet
 
-speaker-test -t wav -c 2 -l 1
+speaker-test -t wav -c 2 -l 1     # speakers
 ```
 
 ##### yay install
