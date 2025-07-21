@@ -63,13 +63,11 @@ inactive-opacity = 1.0;
 detect-client-opacity = false;
 detect-rounded-corners = false; 
 ```
-
 picom &
 
 ##### Windows Tiling
-```bash
 sudo nano /etc/xdg/openbox/rc.xml
-'
+```bash
 <keyboard>
   <!-- Define the key to quit chain mode -->
   <chainQuitKey>Escape</chainQuitKey>
@@ -159,10 +157,8 @@ sudo nano /etc/xdg/openbox/rc.xml
   </keybind>
 
 </keyboard>
-'
-
-openbox --reconfigure
 ```
+openbox --reconfigure
 
 ## Screen Brightness
 ##### External Monitors
