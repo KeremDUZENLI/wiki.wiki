@@ -475,6 +475,7 @@ cat /proc/sys/vm/swappiness
 ## 3.11 Initramfs
 ```bash
 systemctl enable sshd
+systemctl enable nvidia-persistenced
 systemctl daemon-reexec
 ```
 
@@ -486,8 +487,6 @@ su - UserName
 sudo systemctl --user enable pipewire.socket
 sudo systemctl --user enable pipewire-pulse.socket
 sudo systemctl --user enable wireplumber.service
-
-sudo systemctl --user enable nvidia-persistenced
 ```
 
 ```bash
