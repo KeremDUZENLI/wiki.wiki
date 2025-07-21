@@ -41,12 +41,11 @@ Preferences > LXQt Settings > Shortcut Keys
 ```
 
 ##### Visualisation
-```bash
 picom --diagnostics
 killall picom
 
 sudo nano /etc/xdg/picom.conf
-'
+```bash
 backend = "xrender";
 
 vsync = false;
@@ -63,10 +62,9 @@ inactive-opacity = 1.0;
 
 detect-client-opacity = false;
 detect-rounded-corners = false; 
-'
+```
 
 picom &
-```
 
 ##### Windows Tiling
 ```bash
