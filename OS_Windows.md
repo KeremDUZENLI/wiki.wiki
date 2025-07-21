@@ -15,6 +15,21 @@ New DWORD (32-bit): RealTimeIsUniversal
 Set value: 1
 ```
 
+## Boot Volume Extend
+```cmd
+diskpart
+list vol
+select vol X  # Boot volume
+assign letter=B
+select vol Y  # Windows volume
+assign letter=C
+exit
+
+bcdboot C:\Windows /s B: /f UEFI
+
+chkdsk C: /f  # After boot
+```
+
 ---
 
 # Windows 11
@@ -62,20 +77,4 @@ powercfg -h off
 2. PowerShell (admin)
 ```cmd
 Set-WindowsReservedStorageState -State disabled
-```
-
-## Boot Volume Extend
-```cmd
-diskpart
-list vol
-select vol X  # Boot volume
-assign letter=B
-select vol Y  # Windows volume
-assign letter=C
-exit
-
-bcdboot C:\Windows /s B: /f UEFI
-```
-```cmd
-chkdsk C: /f
 ```
