@@ -1,3 +1,25 @@
+## Functionality
+##### Touchpad Scroll Speed
+sudo nano /etc/X11/xorg.conf.d/touchpad.conf
+```
+Section "InputClass"
+  Identifier "slow touchpad scrolling"
+  MatchIsTouchpad "on"
+  MatchDevicePath "/dev/input/event*"
+  Driver "libinput"
+  Option "ScrollPixelDistance" "50"
+EndSection
+```
+
+##### Numlock On Always
+sudo pacman -S numlockx
+
+sudo nano /etc/sddm.conf
+```
+[General]
+Numlock=on
+```
+
 ## Shortcuts
 ##### Meta + V
 ```
