@@ -28,8 +28,7 @@ Command Plate > GitLab: Add Account to VS Code
 ### Creating an RSA Key for GitHub
 ```bash
 ssh-keygen -t rsa -b 4096 -C "...@gmail.com"
-cd ~/.ssh/
-cat id_rsa.pub
+cat ~/.ssh/id_rsa.pub
 ```
 
 ### Creating an ED25519 Key for GitLab
