@@ -192,7 +192,7 @@ less /etc/pacman.d/mirrorlist
 
 ## 2.2 Install essential packages
 ```bash
-pacstrap -K /mnt base base-devel linux linux-firmware networkmanager dosfstools mtools nano
+pacstrap -K /mnt base base-devel linux linux-firmware networkmanager network-manager-applet dosfstools mtools nano
 ```
 
 # 3 Configure the system
