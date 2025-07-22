@@ -1,5 +1,5 @@
-## Functionality
-##### Windows + V
+## Shortcuts
+##### Meta + V
 ```bash
 sudo pacman -S copyq
 
@@ -8,9 +8,17 @@ Preferences > LXQt Settings > Session Settings > Autostart
 > Command: copyq
 
 Preferences > LXQt Settings > Shortcut Keys
-> Shortcut:    Windows + V
+> Shortcut:    Meta + V
 > Description: CopyQ
 > Command:     copyq toggle
+```
+
+##### Shift + Meta + S
+```bash
+Preferences > LXQt Settings > Shortcut Keys
+> Shortcut:    Shift + Meta + S
+> Description: Screenshot
+> Command:     screengrab --region
 ```
 
 ## Fonts
