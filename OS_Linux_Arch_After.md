@@ -1,6 +1,6 @@
 ## Shortcuts
 ##### Meta + V
-```bash
+```
 sudo pacman -S copyq
 
 Preferences > LXQt Settings > Session Settings > Autostart
@@ -13,8 +13,16 @@ Preferences > LXQt Settings > Shortcut Keys
 > Command:     copyq toggle
 ```
 
+##### Meta + S
+```
+Preferences > LXQt Settings > Shortcut Keys
+> Shortcut:    Meta + S
+> Description: Launcher
+> Command:     lxqt-runner
+```
+
 ##### Shift + Meta + S
-```bash
+```
 Preferences > LXQt Settings > Shortcut Keys
 > Shortcut:    Shift + Meta + S
 > Description: Screenshot
@@ -161,13 +169,6 @@ sudo nano /etc/xdg/openbox/rc.xml
     <action name="Raise"/>
     <action name="MoveResizeTo">
       <x>0</x><y>0</y><width>100%</width><height>100%</height>
-    </action>
-  </keybind>
-
-  <!-- Application Launcher -->
-  <keybind key="W-S">
-    <action name="Execute">
-      <command>lxqt-runner</command>
     </action>
   </keybind>
 
