@@ -98,6 +98,12 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ```
 
 ## LXQT
+##### SDDM
+sudo nano /usr/share/sddm/scripts/Xsetup
+```bash
+setxkbmap tr
+```
+
 ##### Scaling
 ```bash
 ~/.Xresources
