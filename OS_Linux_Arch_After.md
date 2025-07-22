@@ -1,3 +1,10 @@
+## Fonts
+##### Emoji Fonts
+```bash
+sudo pacman -Syu noto-fonts-emoji
+fc-cache -fv
+```
+
 ## Functionality
 ##### Touchpad Scroll Speed
 sudo nano /etc/X11/xorg.conf.d/touchpad.conf
@@ -13,14 +20,62 @@ EndSection
 
 ##### Numlock On Always
 sudo pacman -S numlockx
-
 sudo nano /etc/sddm.conf
 ```
 [General]
 Numlock=on
 ```
 
+## Screen Brightness
+##### External Monitors
+```bash
+sudo pacman -S ddcutil
+sudo ddcutil detect
+sudo ddcutil --bus=<bus-number> setvcp 10 50
+```
+
+##### Internal Monitors
+```bash
+sudo pacman -S brightnessctl
+brightnessctl --list
+brightnessctl -d <device-name> set 50%
+```
+
+##### Software Based Method
+```bash
+xrandr --listmonitors
+xrandr --output HDMI-0 --brightness 0.7
+xrandr --output VGA-0 --brightness 0.7
+```
+
 ## Shortcuts
+Preferences > LXQt Settings > Shortcut Keys
+
+##### Meta + F
+```
+> Shortcut:    Meta + F
+> Description: File Manager
+> Command:     pcmanfm-qt
+```
+
+##### Meta + S
+```
+> Shortcut:    Meta + S
+> Description: Launcher
+> Command:     lxqt-runner
+```
+
+##### Lock screen
+```
+sudo pacman -S xscreensaver
+xscreensaver -no-splash &
+```
+```
+> Shortcut:    windows + l
+> Description: Lock Screen
+> Command:     xscreensaver-command -lock
+```
+
 ##### Meta + V
 ```
 sudo pacman -S copyq
@@ -28,34 +83,18 @@ sudo pacman -S copyq
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: CopyQ
 > Command: copyq
-
-Preferences > LXQt Settings > Shortcut Keys
+```
+```
 > Shortcut:    Meta + V
 > Description: CopyQ
 > Command:     copyq toggle
 ```
 
-##### Meta + S
-```
-Preferences > LXQt Settings > Shortcut Keys
-> Shortcut:    Meta + S
-> Description: Launcher
-> Command:     lxqt-runner
-```
-
 ##### Shift + Meta + S
 ```
-Preferences > LXQt Settings > Shortcut Keys
 > Shortcut:    Shift + Meta + S
 > Description: Screenshot
 > Command:     screengrab --region
-```
-
-## Fonts
-##### Emoji Fonts
-```bash
-sudo pacman -Syu noto-fonts-emoji
-fc-cache -fv
 ```
 
 ## LXQT
@@ -64,18 +103,6 @@ fc-cache -fv
 ~/.Xresources
 > Xft.dpi: 144
 xrdb -merge ~/.Xresources
-```
-
-##### Lock screen
-```bash
-sudo pacman -S xscreensaver
-xscreensaver -no-splash &
-xscreensaver-command -lock
-
-Preferences > LXQt Settings > Shortcut Keys
-> Shortcut:    windows + l
-> Description: Lock Screen
-> Command:     xscreensaver-command -lock
 ```
 
 ##### Visualisation
@@ -197,25 +224,3 @@ sudo nano /etc/xdg/openbox/rc.xml
 </keyboard>
 ```
 openbox --reconfigure
-
-## Screen Brightness
-##### External Monitors
-```bash
-sudo pacman -S ddcutil
-sudo ddcutil detect
-sudo ddcutil --bus=<bus-number> setvcp 10 50
-```
-
-##### Internal Monitors
-```bash
-sudo pacman -S brightnessctl
-brightnessctl --list
-brightnessctl -d <device-name> set 50%
-```
-
-##### Software Based Method
-```bash
-xrandr --listmonitors
-xrandr --output HDMI-0 --brightness 0.7
-xrandr --output VGA-0 --brightness 0.7
-```
