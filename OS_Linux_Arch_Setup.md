@@ -27,7 +27,7 @@ nano ~/.local/share/file-manager/actions/open-folder-vscode.desktop
 ```bash
 [Desktop Entry]
 Type=Action
-Name=Open Folder in VS Code
+Name=Open with VSCode
 Icon=code
 Profiles=on_folders;
 
