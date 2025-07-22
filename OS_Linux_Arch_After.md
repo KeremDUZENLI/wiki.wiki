@@ -105,11 +105,11 @@ setxkbmap tr
 ```
 
 ##### Scaling
+sudo nano ~/.Xresources
 ```bash
-~/.Xresources
 > Xft.dpi: 144
-xrdb -merge ~/.Xresources
 ```
+xrdb -merge ~/.Xresources
 
 ##### Visualisation
 picom --diagnostics
