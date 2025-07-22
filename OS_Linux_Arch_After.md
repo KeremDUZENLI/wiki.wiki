@@ -107,7 +107,7 @@ setxkbmap tr
 ##### Scaling
 sudo nano ~/.Xresources
 ```bash
-> Xft.dpi: 144
+Xft.dpi: 144
 ```
 xrdb -merge ~/.Xresources
 
