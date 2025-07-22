@@ -290,11 +290,13 @@ cd ~
 git clone https://aur.archlinux.org/nvidia-470xx-utils.git
 cd nvidia-470xx-utils
 makepkg -si
+rm -rf ~/nvidia-470xx-utils
 
 cd ~
 git clone https://aur.archlinux.org/lib32-nvidia-470xx-utils.git
 cd lib32-nvidia-470xx-utils
 makepkg -si
+rm -rf ~/lib32-nvidia-470xx-utils
 
 sudo nvidia-xconfig
 systemctl enable nvidia-persistenced
@@ -567,6 +569,7 @@ speaker-test -t wav -c 2 -l 1     # speakers
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
+rm -rf ~/yay
 ```
 
 ##### !packages remove
