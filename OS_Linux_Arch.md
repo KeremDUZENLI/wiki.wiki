@@ -569,20 +569,7 @@ cd yay
 makepkg -si
 ```
 
-##### yay packages
-```bash
-yay -Syu
-yay -S neofetch
-yay -S google-chrome
-```
-
-##### pacman packages
-```bash
-pacman -S fastfetch
-pacman -S chromium
-```
-
-##### !pacman packages remove
+##### !packages remove
 ```bash
 sudo pacman -Rns lxqt lxqt-session breeze-icons
 pacman -Qs lxqt
