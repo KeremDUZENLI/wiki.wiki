@@ -14,12 +14,17 @@ yay -S neofetch
 yay -S google-chrome
 ```
 
-##### VSCode 
+##### VSCode
+```bash
 yay -S visual-studio-code-bin
+```
 
+```bash
 mkdir -p ~/.local/share/file-manager/actions
 nano ~/.local/share/file-manager/actions/open-folder-vscode.desktop
 ```
+
+```bash
 [Desktop Entry]
 Type=Action
 Name=Open Folder in VS Code
