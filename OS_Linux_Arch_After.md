@@ -167,7 +167,7 @@ sudo nano /etc/xdg/openbox/rc.xml
   <!-- Application Launcher -->
   <keybind key="W-S">
     <action name="Execute">
-      <command>lxqt-runner</command> <!-- or `xdg_menu` if available -->
+      <command>lxqt-runner</command>
     </action>
   </keybind>
 
