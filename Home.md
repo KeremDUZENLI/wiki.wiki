@@ -3,5 +3,6 @@
 ## [Git Codes](Git)
 ## [Linux – Arch Installation](OS_Linux_Arch) 
 ## [Linux – Arch Configuration](OS_Linux_Arch_After)
+## [Linux – Arch Setup Programs](OS_Linux_Arch_Setup)
 ## [Linux – Ubuntu Tips](OS_Linux_Ubuntu) 
 ## [Windows Tweaks](OS_Windows)
