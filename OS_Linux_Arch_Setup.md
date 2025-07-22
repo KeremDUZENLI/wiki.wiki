@@ -14,6 +14,7 @@ yay -S neofetch
 yay -S google-chrome
 yay -S github-desktop-bin
 yay -S visual-studio-code-bin
+yay -S onedrive-abraunegg      # ldc | liblphobos | No
 ```
 
 ##### Open with VSCode
@@ -32,4 +33,20 @@ Profiles=on_folders;
 [X-Action-Profile on_folders]
 MimeTypes=inode/directory;
 Exec=code %f
+```
+
+##### OneDrive Config
+```
+nano ~/.config/onedrive/sync_list
+> /FOLDER1/*
+> /FOLDER2/*
+
+nano ~/.config/onedrive/config
+> sync_dir = "/SharedDisk/ONEDRIVE"
+
+systemctl --user disable onedrive   # disable auto-sync
+
+onedrive --resync --synchronize     # when config modified
+onedrive --synchronize              # start onedrive
+onedrive --synchronize --verbose    # start onedrive in verbose
 ```
