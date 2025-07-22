@@ -12,13 +12,11 @@ pacman -S go           # go version
 ```bash
 yay -S neofetch
 yay -S google-chrome
-```
-
-##### VSCode
-```bash
+yay -S github-desktop-bin
 yay -S visual-studio-code-bin
 ```
 
+##### Open with VSCode
 ```bash
 mkdir -p ~/.local/share/file-manager/actions
 nano ~/.local/share/file-manager/actions/open-folder-vscode.desktop
