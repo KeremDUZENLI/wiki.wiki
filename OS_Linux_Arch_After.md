@@ -58,14 +58,7 @@ Preferences > LXQt Settings > Shortcut Keys
 > Command:     pcmanfm-qt
 ```
 
-##### Meta + S
-```
-> Shortcut:    Meta + S
-> Description: Launcher
-> Command:     lxqt-runner
-```
-
-##### Lock screen
+##### Meta + L
 ```
 sudo pacman -S xscreensaver
 xscreensaver -no-splash &
@@ -74,6 +67,13 @@ xscreensaver -no-splash &
 > Shortcut:    windows + l
 > Description: Lock Screen
 > Command:     xscreensaver-command -lock
+```
+
+##### Meta + S
+```
+> Shortcut:    Meta + S
+> Description: Launcher
+> Command:     lxqt-runner
 ```
 
 ##### Meta + V
