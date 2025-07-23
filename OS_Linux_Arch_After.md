@@ -102,6 +102,8 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ##### SDDM
 sudo nano /usr/share/sddm/scripts/Xsetup
 ```bash
+#!/bin/sh
+# Xsetup - run as root before the login dialog appears
 setxkbmap tr
 ```
 
