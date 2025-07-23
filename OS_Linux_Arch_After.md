@@ -66,7 +66,7 @@ sudo pacman -S i3lock
 ```
 > Shortcut:    windows + l
 > Description: Lock Screen
-> Command:     i3lock
+> Command:     i3lock --color=000000
 ```
 
 ##### Meta + S
