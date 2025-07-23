@@ -45,8 +45,8 @@ brightnessctl -d <device-name> set 50%
 ##### Software Based Method
 ```bash
 xrandr --listmonitors
-xrandr --output HDMI-0 --brightness 0.7
-xrandr --output VGA-0 --brightness 0.7
+xrandr --output HDMI-0 --brightness 1.0
+xrandr --output VGA-0 --brightness 1.0
 ```
 
 ## Shortcuts
