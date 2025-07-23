@@ -61,13 +61,12 @@ Preferences > LXQt Settings > Shortcut Keys
 
 ##### Meta + L
 ```
-sudo pacman -S xscreensaver
-xscreensaver -no-splash &
+sudo pacman -S i3lock
 ```
 ```
 > Shortcut:    windows + l
 > Description: Lock Screen
-> Command:     xscreensaver-command -lock
+> Command:     i3lock
 ```
 
 ##### Meta + S
