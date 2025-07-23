@@ -42,7 +42,7 @@ nano ~/.config/onedrive/sync_list
 > /FOLDER2/*
 
 nano ~/.config/onedrive/config
-> sync_dir = "/SharedDisk/ONEDRIVE"
+> sync_dir = "/SharedDisk/OneDrive"
 
 systemctl --user disable onedrive   # disable auto-sync
 
