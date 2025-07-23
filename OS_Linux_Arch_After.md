@@ -20,6 +20,7 @@ EndSection
 
 ##### Numlock On Always
 sudo pacman -S numlockx
+
 sudo nano /etc/sddm.conf
 ```
 [General]
