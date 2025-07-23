@@ -50,3 +50,19 @@ onedrive --resync --synchronize     # when config modified
 onedrive --synchronize              # start onedrive
 onedrive --synchronize --verbose    # start onedrive in verbose
 ```
+
+##### GoogleDrive Config
+pacman -S rclone   # google drive
+n) New remote
+name> gdrive
+Storage> 22        # Google Drive
+client_id> https://console.cloud.google.com/
+client_secret> 
+scope> 1           # Full
+service_account_file>
+Edit advanced config? n
+Use web browser to automatically authenticate? y
+Configure this as a Shared Drive (Team Drive)? n
+Keep this "gdrive" remote? y
+e/n/d/r/c/s/q> q
+rclone sync gdrive:/ ~/SharedDisk/GoogleDrive --progress
