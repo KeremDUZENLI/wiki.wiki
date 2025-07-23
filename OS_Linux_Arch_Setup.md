@@ -52,6 +52,7 @@ onedrive --synchronize --verbose    # start onedrive in verbose
 ```
 
 ##### GoogleDrive Config
+```
 pacman -S rclone   # google drive
 n) New remote
 name> gdrive
@@ -66,3 +67,4 @@ Configure this as a Shared Drive (Team Drive)? n
 Keep this "gdrive" remote? y
 e/n/d/r/c/s/q> q
 rclone sync gdrive:/ ~/SharedDisk/GoogleDrive --progress
+```
