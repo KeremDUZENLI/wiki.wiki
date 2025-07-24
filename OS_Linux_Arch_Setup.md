@@ -68,3 +68,13 @@ Keep this "gdrive" remote? y
 e/n/d/r/c/s/q> q
 rclone sync gdrive:/ ~/SharedDisk/GoogleDrive --progress
 ```
+
+```bash
+yay -S google-drive-ocamlfuse
+
+google-drive-ocamlfuse \
+-id YOUR_CLIENT_ID.apps.googleusercontent.com \
+-secret YOUR_CLIENT_SECRET
+
+google-drive-ocamlfuse ~/GoogleDrive
+```
