@@ -15,8 +15,8 @@ yay -S google-chrome
 yay -S github-desktop-bin
 ```
 
-## Special Setups
-##### VSCode
+# Special Setups
+## VSCode
 ```bash
 yay -S visual-studio-code-bin
 ```
@@ -36,7 +36,7 @@ MimeTypes=inode/directory;
 Exec=code %f
 ```
 
-##### OneDrive Config
+## OneDrive
 ```bash
 yay -S onedrive-abraunegg      # ldc | liblphobos | No
 ```
@@ -56,10 +56,12 @@ onedrive --synchronize              # start onedrive
 onedrive --synchronize --verbose    # start onedrive in verbose
 ```
 
-##### GoogleDrive Config
+## GoogleDrive
+##### pacman
 ```bash
 pacman -S rclone
-
+```
+```bash
 n) New remote
 name>                  gdrive
 Storage>               22
@@ -73,15 +75,20 @@ service_account_file>
 > Keep this "gdrive" remote? y
 
 e/n/d/r/c/s/q> q
-
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress
 ```
 ```bash
-yay -S google-drive-ocamlfuse
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress
+```
 
+##### yay
+```bash
+yay -S google-drive-ocamlfuse
+```
+```bash
 google-drive-ocamlfuse \
 -id YOUR_CLIENT_ID.apps.googleusercontent.com \
 -secret YOUR_CLIENT_SECRET
-
+```
+```bash
 google-drive-ocamlfuse ~/GoogleDrive
 ```
