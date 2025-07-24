@@ -575,7 +575,7 @@ nvidia-settings                   # gpu
 speaker-test -t wav -c 2 -l 1     # speakers
 ```
 
-##### yay install
+##### yay
 ```bash
 git clone https://aur.archlinux.org/yay.git
 cd yay
