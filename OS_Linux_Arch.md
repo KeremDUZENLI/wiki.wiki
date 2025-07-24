@@ -1,4 +1,15 @@
 # 1 Pre-installation
+## 1 Ram Test
+```bash
+pacman -S lshw dmidecode       # ram info
+sudo lshw -class memory        # slot, size, speed, vendor
+sudo dmidecode --type memory   # more detail
+
+yay -S mbw                     # ram speed test
+mbw -n 5 512                   # MiB: 512   Copy: 9000 MiB
+```
+
+
 ## 1.5 Set the console keyboard layout and font
 ```bash
 loadkeys trq
