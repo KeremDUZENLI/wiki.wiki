@@ -236,10 +236,16 @@ hwclock --systohc
 ```bash
 nano /etc/locale.gen
 > en_US.UTF-8 UTF-8
+> tr_TR.UTF-8 UTF-8
 locale-gen
 
 nano /etc/locale.conf
 > LANG=en_US.UTF-8
+> LC_NUMERIC=tr_TR.UTF-8
+> LC_TIME=tr_TR.UTF-8
+> LC_MONETARY=tr_TR.UTF-8
+> LC_PAPER=tr_TR.UTF-8
+> LC_MEASUREMENT=tr_TR.UTF-8
 
 nano /etc/vconsole.conf
 > KEYMAP=trq
