@@ -77,8 +77,8 @@ service_account_file>
 e/n/d/r/c/s/q> q
 ```
 ```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress   # Download from Google Drive
-rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress   # Upload local changes
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # Download from Google Drive
+rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # Upload local changes
 
 rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
 
