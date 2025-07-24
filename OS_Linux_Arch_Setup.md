@@ -13,16 +13,17 @@ pacman -S go           # go version
 yay -S neofetch
 yay -S google-chrome
 yay -S github-desktop-bin
-yay -S visual-studio-code-bin
-yay -S onedrive-abraunegg      # ldc | liblphobos | No
 ```
 
-##### Open with VSCode
+## Special Setups
+##### VSCode
+```bash
+yay -S visual-studio-code-bin
+```
 ```bash
 mkdir -p ~/.local/share/file-manager/actions
 nano ~/.local/share/file-manager/actions/open-folder-vscode.desktop
 ```
-
 ```bash
 [Desktop Entry]
 Type=Action
@@ -36,14 +37,18 @@ Exec=code %f
 ```
 
 ##### OneDrive Config
+```bash
+yay -S onedrive-abraunegg      # ldc | liblphobos | No
 ```
+```bash
 nano ~/.config/onedrive/sync_list
 > /FOLDER1/*
 > /FOLDER2/*
 
 nano ~/.config/onedrive/config
 > sync_dir = "/SharedDisk/OneDrive"
-
+```
+```bash
 systemctl --user disable onedrive   # disable auto-sync
 
 onedrive --resync --synchronize     # when config modified
@@ -52,8 +57,9 @@ onedrive --synchronize --verbose    # start onedrive in verbose
 ```
 
 ##### GoogleDrive Config
-```
-pacman -S rclone   # google drive
+```bash
+pacman -S rclone
+
 n) New remote
 name>                  gdrive
 Storage>               22
@@ -68,9 +74,8 @@ service_account_file>
 
 e/n/d/r/c/s/q> q
 
-rclone sync gdrive:/ ~/SharedDisk/GoogleDrive --progress
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress
 ```
-
 ```bash
 yay -S google-drive-ocamlfuse
 
