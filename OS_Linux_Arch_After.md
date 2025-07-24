@@ -1,3 +1,15 @@
+## System
+##### Installed Packages (chronological)
+```bash
+grep '\[ALPM\] installed' /var/log/pacman.log \
+  | awk '{ print $1, $2, $(NF-1) }' \
+  | while read date time pkg; do
+      if pacman -Qq "$pkg" &>/dev/null; then
+        echo "$date $time   $pkg"
+      fi
+    done
+```
+
 ## Fonts
 ##### Emoji Fonts
 ```bash
