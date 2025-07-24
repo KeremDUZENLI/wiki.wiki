@@ -51,9 +51,9 @@ nano ~/.config/onedrive/config
 ```bash
 systemctl --user disable onedrive   # disable auto-sync
 
-onedrive --resync --synchronize     # when config modified
-onedrive --synchronize              # start onedrive
-onedrive --synchronize --verbose    # start onedrive in verbose
+onedrive --resync --synchronize     # config modification
+
+onedrive --synchronize --verbose    # sync
 ```
 
 ## GoogleDrive
@@ -77,7 +77,12 @@ service_account_file>
 e/n/d/r/c/s/q> q
 ```
 ```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress   # Download from Google Drive
+rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress   # Upload local changes
+
+rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
+
+rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress            # sync
 ```
 
 ##### yay
