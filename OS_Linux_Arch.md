@@ -582,15 +582,3 @@ cd yay
 makepkg -si
 rm -rf ~/yay
 ```
-
-##### !packages remove
-```bash
-sudo pacman -Rns lxqt lxqt-session breeze-icons
-pacman -Qs lxqt
-```
-
-```bash
-sudo systemctl disable sddm
-sudo pacman -Rns sddm
-pacman -Qs sddm
-```
