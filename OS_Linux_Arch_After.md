@@ -1,38 +1,3 @@
-## System
-##### Installed Packages
-```bash
-pacman -Q           # all packages
-pacman -Qdt         # not using
-pacman -Q | wc -l   # total number
-```
-
-##### Installed Packages (chronological)
-```bash
-grep '\[ALPM\] installed' /var/log/pacman.log \
-  | awk '{ print $1, $2, $(NF-1) }' \
-  | while read date time pkg; do
-      if pacman -Qq "$pkg" &>/dev/null; then
-        echo "$date $time   $pkg"
-      fi
-    done
-```
-
-##### Remove Packages
-```bash
-sudo pacman -Rns lxqt lxqt-session breeze-icons
-pacman -Qs lxqt
-```
-
-```bash
-sudo systemctl disable sddm
-sudo pacman -Rns sddm
-pacman -Qs sddm
-```
-
-```bash
-rm -rf ~/yay
-```
-
 ## Fonts
 ##### Emoji Fonts
 ```bash
