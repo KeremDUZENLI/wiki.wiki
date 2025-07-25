@@ -20,13 +20,13 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 
 ##### Remove Packages
 ```bash
-sudo pacman -Rns lxqt lxqt-session breeze-icons
+pacman -Rns lxqt lxqt-session breeze-icons
 pacman -Qs lxqt
 ```
 
 ```bash
-sudo systemctl disable sddm
-sudo pacman -Rns sddm
+systemctl disable sddm
+pacman -Rns sddm
 pacman -Qs sddm
 ```
 
@@ -137,21 +137,33 @@ google-drive-ocamlfuse ~/GoogleDrive
 
 ## Thunderbird
 ##### Linux
-
-
-
-
+```bash
+pacman -S thunderbird systray-x-common
+```
+```bash
+Thunderbird → Add-ons & Themes → Extensions → Preferences
+> Start Thunderbird minimized
+> Minimize to tray on startup, minimize, or close
+> Unread message counter and notifications
+```
+```bash
+nano ~/.config/autostart/systray-x.desktop
+```
+```bash
+[Desktop Entry]
+Type=Application
+Exec=systray-x
+Name=SysTray‑X (Thunderbird tray manager)
+```
 
 ##### Windows
 ```bash
-Simple Startup Minimizer
+Install Simple Startup Minimizer
 ```
-
 ```bash
 Thunderbird → Settings → General → System Integration
 > When Thunderbird is minimized, move it to the tray
 ```
-
 ```bash
 1. Close Thunderbird completely
 2. Navigate to your Thunderbird profile folder
