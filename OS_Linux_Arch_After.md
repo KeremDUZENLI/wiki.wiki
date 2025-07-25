@@ -90,6 +90,7 @@ sudo pacman -S copyq
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: CopyQ
 > Command: copyq
+> Wait for system tray
 ```
 ```bash
 > Shortcut:    Meta + V
