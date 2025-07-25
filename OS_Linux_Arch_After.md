@@ -21,6 +21,8 @@ groups $USER             # Verify
 pacman -S xdotool wmctrl touchegg
 systemctl enable touchegg.service --now
 ```
+
+###### TOUCHE METHOD
 ```bash
 yay -S touche
 ```
@@ -29,8 +31,33 @@ Touche > Pinch > 2 fingers
 > xdotool key ctrl+KP_Subtract  (repeat)
 > xdotool key ctrl+KP_Add       (repeat)
 ```
-```
+
+###### MANUEL METHOD
+```bash
 nano ~/.config/touchegg/touchegg.conf
+```
+```bash
+<touchégg>
+  <application>
+
+    <gesture type="PINCH" fingers="2" direction="OUT">
+      <action type="RUN_COMMAND">
+        <command>bash -c 'for i in {1..5}; do xdotool key ctrl+KP_Add; sleep 0.03; done'</command>
+        <repeat>true</repeat>
+        <animation>NONE</animation>
+      </action>
+    </gesture>
+
+    <gesture type="PINCH" fingers="2" direction="IN">
+      <action type="RUN_COMMAND">
+        <command>bash -c 'for i in {1..5}; do xdotool key ctrl+KP_Subtract; sleep 0.03; done'</command>
+        <repeat>true</repeat>
+        <animation>NONE</animation>
+      </action>
+    </gesture>
+
+  </application>
+</touchégg>
 ```
 
 ##### Touchpad Scroll Speed
