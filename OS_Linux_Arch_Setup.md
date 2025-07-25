@@ -35,7 +35,7 @@ pacman -Qs sddm
 rm -rf ~/yay
 ```
 
-##### Clean Unused Packages
+##### Uninstall Packages
 ```bash
 sudo pacman -S pacman-contrib
 ```
