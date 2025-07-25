@@ -1,13 +1,14 @@
-# System
-## Package Manager
-##### Installed Packages
+# Package Manager
+## Installed Packages
+##### Check Packages
 ```bash
 pacman -Q           # all packages
-pacman -Qdt         # not using
-pacman -Q | wc -l   # total number
+pacman -Qs appname  # check packages
+pacman -Qdt         # not used pacakges
+pacman -Q | wc -l   # total number of packages
 ```
 
-##### Installed Packages (chronological)
+##### Check Packages (chronological)
 ```bash
 grep '\[ALPM\] installed' /var/log/pacman.log \
   | awk '{ print $1, $2, $(NF-1) }' \
@@ -18,6 +19,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
     done
 ```
 
+## Remove
 ##### Remove Packages
 ```bash
 pacman -Rns lxqt lxqt-session breeze-icons
@@ -35,6 +37,7 @@ pacman -Qs sddm
 rm -rf ~/yay
 ```
 
+## Unistall
 ##### Uninstall Packages
 ```bash
 sudo pacman -S pacman-contrib
@@ -46,6 +49,31 @@ sudo paccache -rk0         # Remove all recent versions per packages
 ```bash
 yay -Sc                    # Cleans old cached package versions and builds
 rm -rf ~/.cache/yay/*      # Purge build/source files
+```
+
+##### Purge Leftovers
+```bash
+#!/usr/bin/env bash
+set -e
+
+# Directories to check
+dirs=(~/.config ~/.local/share ~/.cache)
+
+echo "Scanning for orphaned app directories…"
+echo
+
+for base in "${dirs[@]}"; do
+  echo "Checking $base:"
+  shopt -s nullglob
+  for dir in "$base"/*/; do
+    name="$(basename "$dir")"
+    # Check if any installed package matches (case-insensitive)
+    if ! pacman -Qq | grep -iqx "$name"; then
+      printf "  → Orphan: %s\n" "$dir"
+    fi
+  done
+  echo
+done
 ```
 ```bash
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
