@@ -26,8 +26,11 @@ yay -S touche
 ```
 ```bash
 Touche > Pinch > 2 fingers
-> xdotool key ctrl+minus (repeat)
-> xdotool key ctrl+plus  (repeat)
+> xdotool key ctrl+KP_Subtract  (repeat)
+> xdotool key ctrl+KP_Add       (repeat)
+```
+```
+nano ~/.config/touchegg/touchegg.conf
 ```
 
 ##### Touchpad Scroll Speed
