@@ -13,15 +13,21 @@ fc-cache -fv
 xinput list
 ```
 ```bash
-gpasswd -a $USER input
-newgrp input
+gpasswd -a $USER input   # Adds current user to input group
+newgrp input             # Activates the group
+groups $USER             # Verify
 ```
 ```bash
-sudo pacman -S xdotool wmctrl touchegg
-sudo systemctl enable touchegg.service --now
+pacman -S xdotool wmctrl touchegg
+systemctl enable touchegg.service --now
 ```
 ```bash
 yay -S touche
+```
+```bash
+Touche > Pinch > 2 fingers
+> xdotool key ctrl+minus (repeat)
+> xdotool key ctrl+plus  (repeat)
 ```
 
 ##### Touchpad Scroll Speed
