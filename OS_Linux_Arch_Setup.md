@@ -145,7 +145,7 @@ Thunderbird → Add-ons & Themes → Extensions → Preferences
 > Minimize : Default minimize
 > Close    : Minimize main to tray, close children
 > Icon     : Minimize to tray
-> Startup  : Start application minimized
+> Startup  : Start application in tray
 ```
 ```bash
 nano ~/.config/autostart/systray-x.desktop
@@ -163,12 +163,16 @@ Install Simple Startup Minimizer
 ```
 ```bash
 Thunderbird → Settings → General → System Integration
-> When Thunderbird is minimized, move it to the tray
+> 
 ```
 
 ##### Other Settings
 ```bash
-xxx
+Thunderbird Start Page   : None
+System Integration       : Minimize Start | No Check
+Account hub              : None
+Date and Time Formatting : Regional settings locale: Turkish (Turkey)
+Start the week on        : Monday
 ```
 ```bash
 1. Close Thunderbird completely
