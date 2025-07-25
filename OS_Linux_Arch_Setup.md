@@ -141,20 +141,17 @@ google-drive-ocamlfuse ~/GoogleDrive
 pacman -S thunderbird systray-x-common
 ```
 ```bash
-Thunderbird → Add-ons & Themes → Extensions → Preferences
+Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Minimize : Default minimize
 > Close    : Minimize main to tray, close children
 > Icon     : Minimize to tray
 > Startup  : Start application in tray
 ```
 ```bash
-nano ~/.config/autostart/systray-x.desktop
-```
-```bash
-[Desktop Entry]
-Type=Application
-Exec=systray-x
-Name=SysTray‑X (Thunderbird tray manager)
+Preferences > LXQt Settings > Session Settings > Autostart
+> Name: Thunderbird
+> Command: thunderbird
+> Wait for system tray
 ```
 
 ##### Windows
