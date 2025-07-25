@@ -1,15 +1,32 @@
 # Functionality
 ## Emoji Fonts
 ```bash
-sudo pacman -Syu noto-fonts-emoji
+pacman -Syu noto-fonts-emoji
 ```
 ```bash
 fc-cache -fv
 ```
 
-## Touchpad Scroll Speed
+## Touchpad
+##### Touchpad Gesture
 ```bash
-sudo nano /etc/X11/xorg.conf.d/touchpad.conf
+xinput list
+```
+```bash
+gpasswd -a $USER input
+newgrp input
+```
+```bash
+sudo pacman -S xdotool wmctrl touchegg
+sudo systemctl enable touchegg.service --now
+```
+```bash
+yay -S touche
+```
+
+##### Touchpad Scroll Speed
+```bash
+nano /etc/X11/xorg.conf.d/touchpad.conf
 ```
 ```bash
 Section "InputClass"
@@ -23,10 +40,10 @@ EndSection
 
 ## Numlock On Always
 ```bash
-sudo pacman -S numlockx
+pacman -S numlockx
 ```
 ```bash
-sudo nano /etc/sddm.conf
+nano /etc/sddm.conf
 ```
 ```bash
 [General]
@@ -36,16 +53,16 @@ Numlock=on
 ## Screen Brightness
 ##### Internal Monitors
 ```bash
-sudo pacman -S brightnessctl
+pacman -S brightnessctl
 brightnessctl --list
 brightnessctl -d <device-name> set 50%
 ```
 
 ##### External Monitors
 ```bash
-sudo pacman -S ddcutil
-sudo ddcutil detect
-sudo ddcutil --bus=<bus-number> setvcp 10 50
+pacman -S ddcutil
+ddcutil detect
+ddcutil --bus=<bus-number> setvcp 10 50
 ```
 
 ##### Software-Based Method
@@ -67,7 +84,7 @@ Preferences > LXQt Settings > Shortcut Keys
 
 ##### Meta + L
 ```bash
-sudo pacman -S i3lock
+pacman -S i3lock
 ```
 ```bash
 > Shortcut:    windows + l
@@ -84,7 +101,7 @@ sudo pacman -S i3lock
 
 ##### Meta + V
 ```bash
-sudo pacman -S copyq
+pacman -S copyq
 ```
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
@@ -108,7 +125,7 @@ Preferences > LXQt Settings > Session Settings > Autostart
 # LXQT
 ## SDDM
 ```bash
-sudo nano /usr/share/sddm/scripts/Xsetup
+nano /usr/share/sddm/scripts/Xsetup
 ```
 ```bash
 #!/bin/sh
@@ -118,7 +135,7 @@ setxkbmap tr
 
 ## Scaling
 ```bash
-sudo nano ~/.Xresources
+nano ~/.Xresources
 ```
 ```bash
 Xft.dpi: 144
@@ -133,7 +150,7 @@ picom --diagnostics
 killall picom
 ```
 ```bash
-sudo nano /etc/xdg/picom.conf
+nano /etc/xdg/picom.conf
 ```
 ```bash
 backend = "xrender";
@@ -159,7 +176,7 @@ picom &
 
 ## Windows Tiling
 ```bash
-sudo nano /etc/xdg/openbox/rc.xml
+nano /etc/xdg/openbox/rc.xml
 ```
 ```bash
 <keyboard>
