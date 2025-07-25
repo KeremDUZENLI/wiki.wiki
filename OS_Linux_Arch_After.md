@@ -2,6 +2,7 @@
 ## Emoji Fonts
 ```bash
 sudo pacman -Syu noto-fonts-emoji
+```
 ```bash
 fc-cache -fv
 ```
