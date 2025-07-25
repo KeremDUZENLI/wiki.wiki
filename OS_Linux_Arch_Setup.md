@@ -30,6 +30,7 @@ sudo pacman -Rns sddm
 pacman -Qs sddm
 ```
 
+##### Remove Folders
 ```bash
 rm -rf ~/yay
 ```
