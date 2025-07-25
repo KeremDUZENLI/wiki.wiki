@@ -142,10 +142,10 @@ pacman -S thunderbird systray-x-common
 ```
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → Preferences
-> Minimize: Default minimize
-> Close   : Minimize main to tray, close children
-> Icon    : Minimize to tray
-> Startup : Start application minimized
+> Minimize : Default minimize
+> Close    : Minimize main to tray, close children
+> Icon     : Minimize to tray
+> Startup  : Start application minimized
 ```
 ```bash
 nano ~/.config/autostart/systray-x.desktop
