@@ -1,12 +1,11 @@
-## Fonts
-##### Emoji Fonts
+# Functionality
+## Emoji Fonts
 ```bash
 sudo pacman -Syu noto-fonts-emoji
 fc-cache -fv
 ```
 
-## Functionality
-##### Touchpad Scroll Speed
+## Touchpad Scroll Speed
 sudo nano /etc/X11/xorg.conf.d/touchpad.conf
 ```
 Section "InputClass"
@@ -18,7 +17,7 @@ Section "InputClass"
 EndSection
 ```
 
-##### Numlock On Always
+## Numlock On Always
 sudo pacman -S numlockx
 
 sudo nano /etc/sddm.conf
@@ -28,13 +27,6 @@ Numlock=on
 ```
 
 ## Screen Brightness
-##### External Monitors
-```bash
-sudo pacman -S ddcutil
-sudo ddcutil detect
-sudo ddcutil --bus=<bus-number> setvcp 10 50
-```
-
 ##### Internal Monitors
 ```bash
 sudo pacman -S brightnessctl
@@ -42,7 +34,14 @@ brightnessctl --list
 brightnessctl -d <device-name> set 50%
 ```
 
-##### Software Based Method
+##### External Monitors
+```bash
+sudo pacman -S ddcutil
+sudo ddcutil detect
+sudo ddcutil --bus=<bus-number> setvcp 10 50
+```
+
+##### Software-Based Method
 ```bash
 xrandr --listmonitors
 xrandr --output HDMI-0 --brightness 1.0
@@ -53,52 +52,52 @@ xrandr --output VGA-0 --brightness 1.0
 Preferences > LXQt Settings > Shortcut Keys
 
 ##### Meta + F
-```
+```bash
 > Shortcut:    Meta + F
 > Description: File Manager
 > Command:     pcmanfm-qt
 ```
 
 ##### Meta + L
-```
+```bash
 sudo pacman -S i3lock
 ```
-```
+```bash
 > Shortcut:    windows + l
 > Description: Lock Screen
 > Command:     i3lock --color=000000
 ```
 
 ##### Meta + S
-```
+```bash
 > Shortcut:    Meta + S
 > Description: Launcher
 > Command:     lxqt-runner
 ```
 
 ##### Meta + V
-```
+```bash
 sudo pacman -S copyq
 
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: CopyQ
 > Command: copyq
 ```
-```
+```bash
 > Shortcut:    Meta + V
 > Description: CopyQ
 > Command:     copyq toggle
 ```
 
 ##### Shift + Meta + S
-```
+```bash
 > Shortcut:    Shift + Meta + S
 > Description: Screenshot
 > Command:     screengrab --region
 ```
 
-## LXQT
-##### SDDM
+# LXQT
+## SDDM
 sudo nano /usr/share/sddm/scripts/Xsetup
 ```bash
 #!/bin/sh
@@ -106,14 +105,14 @@ sudo nano /usr/share/sddm/scripts/Xsetup
 setxkbmap tr
 ```
 
-##### Scaling
+## Scaling
 sudo nano ~/.Xresources
 ```bash
 Xft.dpi: 144
 ```
 xrdb -merge ~/.Xresources
 
-##### Visualisation
+## Visualisation
 picom --diagnostics
 killall picom
 
@@ -138,7 +137,7 @@ detect-rounded-corners = false;
 ```
 picom &
 
-##### Windows Tiling
+## Windows Tiling
 sudo nano /etc/xdg/openbox/rc.xml
 ```bash
 <keyboard>
