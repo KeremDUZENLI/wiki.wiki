@@ -142,9 +142,10 @@ pacman -S thunderbird systray-x-common
 ```
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → Preferences
-> Start Thunderbird minimized
-> Minimize to tray on startup, minimize, or close
-> Unread message counter and notifications
+> Minimize: Default minimize
+> Close   : Minimize main to tray, close children
+> Icon    : Minimize to tray
+> Startup : Start application minimized
 ```
 ```bash
 nano ~/.config/autostart/systray-x.desktop
@@ -163,6 +164,11 @@ Install Simple Startup Minimizer
 ```bash
 Thunderbird → Settings → General → System Integration
 > When Thunderbird is minimized, move it to the tray
+```
+
+##### Other Settings
+```bash
+xxx
 ```
 ```bash
 1. Close Thunderbird completely
