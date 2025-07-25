@@ -40,19 +40,21 @@ nano ~/.config/touchegg/touchegg.conf
 <touchégg>
   <application>
 
-    <gesture type="PINCH" fingers="2" direction="OUT">
+    <gesture type="PINCH" fingers="2" direction="IN">
       <action type="RUN_COMMAND">
-        <command>bash -c 'for i in {1..5}; do xdotool key ctrl+KP_Add; sleep 0.03; done'</command>
+        <command>xdotool key ctrl+KP_Subtract</command>
         <repeat>true</repeat>
         <animation>NONE</animation>
+        <decreaseCommand></decreaseCommand>
       </action>
     </gesture>
 
-    <gesture type="PINCH" fingers="2" direction="IN">
+    <gesture type="PINCH" fingers="2" direction="OUT">
       <action type="RUN_COMMAND">
-        <command>bash -c 'for i in {1..5}; do xdotool key ctrl+KP_Subtract; sleep 0.03; done'</command>
+        <command>xdotool key ctrl+KP_Add</command>
         <repeat>true</repeat>
         <animation>NONE</animation>
+        <decreaseCommand></decreaseCommand>
       </action>
     </gesture>
 
