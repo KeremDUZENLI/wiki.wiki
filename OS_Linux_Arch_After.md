@@ -249,6 +249,15 @@ sudo nano /etc/xdg/openbox/rc.xml
     </action>
   </keybind>
 
+  <!-- Centered window: Win + KP_Delete -->
+  <keybind key="W-KP_Delete">
+    <action name="UnmaximizeFull"/>
+    <action name="Raise"/>
+    <action name="MoveResizeTo">
+      <x>10%</x><y>10%</y><width>80%</width><height>80%</height>
+    </action>
+  </keybind>
+
 </keyboard>
 ```
 ```bash
