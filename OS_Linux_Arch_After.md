@@ -2,12 +2,15 @@
 ## Emoji Fonts
 ```bash
 sudo pacman -Syu noto-fonts-emoji
+```bash
 fc-cache -fv
 ```
 
 ## Touchpad Scroll Speed
+```bash
 sudo nano /etc/X11/xorg.conf.d/touchpad.conf
 ```
+```bash
 Section "InputClass"
   Identifier "slow touchpad scrolling"
   MatchIsTouchpad "on"
@@ -18,10 +21,13 @@ EndSection
 ```
 
 ## Numlock On Always
+```bash
 sudo pacman -S numlockx
-
+```
+```bash
 sudo nano /etc/sddm.conf
 ```
+```bash
 [General]
 Numlock=on
 ```
@@ -78,7 +84,8 @@ sudo pacman -S i3lock
 ##### Meta + V
 ```bash
 sudo pacman -S copyq
-
+```
+```bash
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: CopyQ
 > Command: copyq
@@ -98,7 +105,9 @@ Preferences > LXQt Settings > Session Settings > Autostart
 
 # LXQT
 ## SDDM
+```bash
 sudo nano /usr/share/sddm/scripts/Xsetup
+```
 ```bash
 #!/bin/sh
 # Xsetup - run as root before the login dialog appears
@@ -106,17 +115,24 @@ setxkbmap tr
 ```
 
 ## Scaling
+```bash
 sudo nano ~/.Xresources
+```
 ```bash
 Xft.dpi: 144
 ```
+```bash
 xrdb -merge ~/.Xresources
+```
 
 ## Visualisation
+```bash
 picom --diagnostics
 killall picom
-
+```
+```bash
 sudo nano /etc/xdg/picom.conf
+```
 ```bash
 backend = "xrender";
 
@@ -135,10 +151,14 @@ inactive-opacity = 1.0;
 detect-client-opacity = false;
 detect-rounded-corners = false; 
 ```
+```bash
 picom &
+```
 
 ## Windows Tiling
+```bash
 sudo nano /etc/xdg/openbox/rc.xml
+```
 ```bash
 <keyboard>
   <!-- Define the key to quit chain mode -->
@@ -230,4 +250,6 @@ sudo nano /etc/xdg/openbox/rc.xml
 
 </keyboard>
 ```
+```bash
 openbox --reconfigure
+```
