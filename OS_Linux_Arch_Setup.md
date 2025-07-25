@@ -35,6 +35,22 @@ pacman -Qs sddm
 rm -rf ~/yay
 ```
 
+##### Clean Unused Packages
+```bash
+sudo pacman -S pacman-contrib
+```
+```bash
+sudo paccache -ruk0        # Remove all cache from uninstalled packages
+sudo paccache -rk0         # Remove all recent versions per packages
+```
+```bash
+yay -Sc                    # Cleans old cached package versions and builds
+rm -rf ~/.cache/yay/*      # Purge build/source files
+```
+```bash
+rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
+```
+
 # Programs
 ## pacman packages
 ```bash
