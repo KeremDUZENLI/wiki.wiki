@@ -26,6 +26,7 @@ pacman -Rns lxqt lxqt-session breeze-icons
 pacman -Qs lxqt
 ```
 
+##### Remove Services
 ```bash
 systemctl disable sddm
 pacman -Rns sddm
