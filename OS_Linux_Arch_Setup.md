@@ -88,9 +88,6 @@ nano /etc/pacman.conf
 ```bash
 [multilib]
 Include = /etc/pacman.d/mirrorlist
-
-[community]
-Include = /etc/pacman.d/mirrorlist
 ```
 ```bash
 pacman -S fastfetch
