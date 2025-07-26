@@ -144,6 +144,9 @@ Exec=code %f
 ```bash
 code --list-extensions --show-versions
 ```
+```bash
+code --uninstall-extension <extension>
+```
 
 ## OneDrive
 ```bash
