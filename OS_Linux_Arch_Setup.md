@@ -83,11 +83,14 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 # Programs
 ## pacman packages
 ```bash
-pacman -S fastfetch
-pacman -S chromium
 pacman -S python       # python --version
 pacman -S python-pip   # pip --version
 pacman -S go           # go version
+
+pacman -S fastfetch
+pacman -S chromium
+
+pacman -S okular       # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
 ```
 
 ## yay packages
