@@ -83,6 +83,16 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 # Programs
 ## pacman packages
 ```bash
+nano /etc/pacman.conf
+```
+```bash
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+
+[community]
+Include = /etc/pacman.d/mirrorlist
+```
+```bash
 pacman -S fastfetch
 pacman -S chromium
 
