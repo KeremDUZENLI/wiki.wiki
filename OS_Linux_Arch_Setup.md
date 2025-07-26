@@ -99,6 +99,15 @@ pacman -S psensor lm_sensors hddtemp   # sensors-detect  # sensors  # psensor
 
 ## yay packages
 ```bash
+nano ~/.config/yay/config.json
+```
+```bash
+{
+  "quiet": true,
+  "cleanAfter": true
+}
+```
+```bash
 yay -S neofetch
 yay -S google-chrome
 
