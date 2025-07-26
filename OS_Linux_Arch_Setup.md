@@ -83,20 +83,23 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 # Programs
 ## pacman packages
 ```bash
-pacman -S python       # python --version
-pacman -S python-pip   # pip --version
-pacman -S go           # go version
-
 pacman -S fastfetch
 pacman -S chromium
 
-pacman -S okular       # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+pacman -S python        # python --version
+pacman -S python-pip    # pip --version
+pacman -S go            # go version
+
+pacman -S okular        # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+pacman -S easyeffects   # bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
+
 ```
 
 ## yay packages
 ```bash
 yay -S neofetch
 yay -S google-chrome
+
 yay -S github-desktop-bin
 ```
 
