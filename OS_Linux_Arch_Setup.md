@@ -141,6 +141,9 @@ Profiles=on_folders;
 MimeTypes=inode/directory;
 Exec=code %f
 ```
+```bash
+code --list-extensions --show-versions
+```
 
 ## OneDrive
 ```bash
