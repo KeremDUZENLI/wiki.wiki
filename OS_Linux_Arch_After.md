@@ -110,17 +110,17 @@ xrandr --output HDMI-0 --brightness 1.0
 xrandr --output VGA-0 --brightness 1.0
 ```
 
-### Shortcuts
+# Shortcuts
 Preferences > LXQt Settings > Shortcut Keys
 
-##### Meta + F
+### Meta + F
 ```bash
 > Shortcut:    Meta + F
 > Description: File Manager
 > Command:     pcmanfm-qt
 ```
 
-##### Meta + L
+### Meta + L
 ```bash
 pacman -S i3lock
 ```
@@ -130,14 +130,14 @@ pacman -S i3lock
 > Command:     i3lock --color=000000
 ```
 
-##### Meta + S
+### Meta + S
 ```bash
 > Shortcut:    Meta + S
 > Description: Launcher
 > Command:     lxqt-runner
 ```
 
-##### Meta + V
+### Meta + V
 ```bash
 pacman -S copyq
 ```
@@ -153,7 +153,7 @@ Preferences > LXQt Settings > Session Settings > Autostart
 > Command:     copyq toggle
 ```
 
-##### Shift + Meta + S
+### Shift + Meta + S
 ```bash
 > Shortcut:    Shift + Meta + S
 > Description: Screenshot
