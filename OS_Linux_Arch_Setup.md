@@ -161,9 +161,9 @@ pacman -S mono dotnet-sdk
 ```bash
 VSC > settings.json
 {
-  "dotnet.server.useOmnisharp": true,
+  "omnisharp.autoStart": true,
   "omnisharp.useModernNet": false,
-  "omnisharp.autoStart": true
+  "dotnet.server.useOmnisharp": true
 }
 ```
 
