@@ -167,11 +167,28 @@ VSC > settings.json
 }
 ```
 ```bash
-mkdir -p ~/.local/share/applications
-cp /usr/share/applications/unityhub.desktop ~/.local/share/applications/
-
-nano ~/.local/share/applications/unityhub.desktop
-> Exec=env GDK_SCALE=2 GDK_DPI_SCALE=0.5 /opt/unityhub/unityhub %U
+nano ~/Desktop/unityhub-scaled.desktop
+```
+```bash
+[Desktop Entry]
+Name=Unity Hub (Scaled)
+Exec=env GDK_SCALE=2 GDK_DPI_SCALE=0.5 /opt/unityhub/unityhub %U
+Terminal=false
+Type=Application
+Icon=unityhub
+StartupWMClass=unityhub
+Comment=Unity Hub (scaled 2x DPI 0.5)
+Categories=Development;
+TryExec=unityhub
+MimeType=x-scheme-handler/unityhub;
+```
+```bash
+desktop-file-install --dir=$HOME/.local/share/applications ~/Desktop/unityhub-scaled.desktop
+update-desktop-database ~/.local/share/applications
+```
+```bash
+# Original File
+/usr/share/applications/unityhub.desktop
 ```
 
 ### OneDrive
