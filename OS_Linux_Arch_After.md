@@ -8,6 +8,20 @@ fc-cache -fv
 ```
 
 ### Touchpad
+##### Touchpad Scroll Speed
+```bash
+nano /etc/X11/xorg.conf.d/touchpad.conf
+```
+```bash
+Section "InputClass"
+  Identifier "slow touchpad scrolling"
+  MatchIsTouchpad "on"
+  MatchDevicePath "/dev/input/event*"
+  Driver "libinput"
+  Option "ScrollPixelDistance" "50"
+EndSection
+```
+
 ##### Touchpad Gesture
 ```bash
 xinput list
@@ -60,20 +74,6 @@ nano ~/.config/touchegg/touchegg.conf
 
   </application>
 </touchégg>
-```
-
-##### Touchpad Scroll Speed
-```bash
-nano /etc/X11/xorg.conf.d/touchpad.conf
-```
-```bash
-Section "InputClass"
-  Identifier "slow touchpad scrolling"
-  MatchIsTouchpad "on"
-  MatchDevicePath "/dev/input/event*"
-  Driver "libinput"
-  Option "ScrollPixelDistance" "50"
-EndSection
 ```
 
 ### Numlock On Always
