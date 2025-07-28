@@ -93,12 +93,13 @@ Include = /etc/pacman.d/mirrorlist
 pacman -S fastfetch
 pacman -S chromium
 
-pacman -S python        # python --version
-pacman -S python-pip    # pip --version
-pacman -S go            # go version
+pacman -S python         # python --version
+pacman -S python-pip     # pip --version
+pacman -S python-black   # formatter
+pacman -S go             # go version
 
-pacman -S okular        # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
-pacman -S easyeffects   # bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
+pacman -S okular         # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+pacman -S easyeffects    # bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
 
 pacman -S libreoffice-fresh            # Office
 pacman -S psensor lm_sensors hddtemp   # sensors-detect  # sensors  # psensor
