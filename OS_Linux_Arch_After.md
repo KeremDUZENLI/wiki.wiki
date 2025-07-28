@@ -7,6 +7,18 @@ pacman -Syu noto-fonts-emoji
 fc-cache -fv
 ```
 
+### Numlock On Always
+```bash
+pacman -S numlockx
+```
+```bash
+nano /etc/sddm.conf
+```
+```bash
+[General]
+Numlock=on
+```
+
 ### Touchpad
 ##### Scroll Speed
 ```bash
@@ -74,18 +86,6 @@ nano ~/.config/touchegg/touchegg.conf
 
   </application>
 </touchégg>
-```
-
-### Numlock On Always
-```bash
-pacman -S numlockx
-```
-```bash
-nano /etc/sddm.conf
-```
-```bash
-[General]
-Numlock=on
 ```
 
 ### Screen Brightness
