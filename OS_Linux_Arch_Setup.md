@@ -19,7 +19,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
     done
 ```
 
-## Remove
+### Remove
 ##### Remove Packages
 ```bash
 pacman -Rns lxqt lxqt-session breeze-icons
@@ -38,7 +38,7 @@ pacman -Qs sddm
 rm -rf ~/yay
 ```
 
-## Unistall
+### Unistall
 ##### Uninstall Packages
 ```bash
 sudo pacman -S pacman-contrib
@@ -81,7 +81,7 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
 # Programs
-## pacman packages
+### pacman packages
 ```bash
 nano /etc/pacman.conf
 ```
@@ -105,7 +105,7 @@ pacman -S libreoffice-fresh            # Office
 pacman -S psensor lm_sensors hddtemp   # sensors-detect  # sensors  # psensor
 ```
 
-## yay packages
+### yay packages
 ```bash
 nano ~/.config/yay/config.json
 ```
@@ -123,7 +123,7 @@ yay -S github-desktop-bin
 ```
 
 # Special Setups
-## VSCode
+### VSCode
 ```bash
 yay -S visual-studio-code-bin
 ```
@@ -149,7 +149,7 @@ code --list-extensions --show-versions
 code --uninstall-extension <extension>
 ```
 
-## OneDrive
+### OneDrive
 ```bash
 yay -S onedrive-abraunegg      # ldc | liblphobos | No
 ```
@@ -169,7 +169,7 @@ onedrive --resync --synchronize     # config modification
 onedrive --synchronize --verbose    # sync
 ```
 
-## GoogleDrive
+### GoogleDrive
 ##### pacman
 ```bash
 pacman -S rclone
@@ -211,7 +211,7 @@ google-drive-ocamlfuse \
 google-drive-ocamlfuse ~/GoogleDrive
 ```
 
-## Thunderbird
+### Thunderbird
 ##### Linux
 ```bash
 pacman -S thunderbird systray-x-common
