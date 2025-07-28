@@ -22,7 +22,7 @@ pacman -S xdotool wmctrl touchegg
 systemctl enable touchegg.service --now
 ```
 
-###### Touche Method
+####### Touche Method
 ```bash
 yay -S touche
 ```
@@ -32,7 +32,7 @@ Touche > Pinch > 2 fingers
 > xdotool key ctrl+KP_Add       (repeat)
 ```
 
-###### Manuel Method
+####### Manuel Method
 ```bash
 nano ~/.config/touchegg/touchegg.conf
 ```
