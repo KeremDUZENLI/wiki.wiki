@@ -166,6 +166,13 @@ VSC > settings.json
   "dotnet.server.useOmnisharp": true
 }
 ```
+```bash
+mkdir -p ~/.local/share/applications
+cp /usr/share/applications/unityhub.desktop ~/.local/share/applications/
+
+nano ~/.local/share/applications/unityhub.desktop
+> Exec=env GDK_SCALE=2 GDK_DPI_SCALE=0.5 /opt/unityhub/unityhub %U
+```
 
 ### OneDrive
 ```bash
