@@ -1,5 +1,5 @@
 # Functionality
-## Emoji Fonts
+### Emoji Fonts
 ```bash
 pacman -Syu noto-fonts-emoji
 ```
@@ -7,7 +7,7 @@ pacman -Syu noto-fonts-emoji
 fc-cache -fv
 ```
 
-## Touchpad
+### Touchpad
 ##### Touchpad Gesture
 ```bash
 xinput list
@@ -76,7 +76,7 @@ Section "InputClass"
 EndSection
 ```
 
-## Numlock On Always
+### Numlock On Always
 ```bash
 pacman -S numlockx
 ```
@@ -88,7 +88,7 @@ nano /etc/sddm.conf
 Numlock=on
 ```
 
-## Screen Brightness
+### Screen Brightness
 ##### Internal Monitors
 ```bash
 pacman -S brightnessctl
@@ -110,7 +110,7 @@ xrandr --output HDMI-0 --brightness 1.0
 xrandr --output VGA-0 --brightness 1.0
 ```
 
-## Shortcuts
+### Shortcuts
 Preferences > LXQt Settings > Shortcut Keys
 
 ##### Meta + F
@@ -161,7 +161,7 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ```
 
 # LXQT
-## SDDM
+### SDDM
 ```bash
 nano /usr/share/sddm/scripts/Xsetup
 ```
@@ -171,7 +171,7 @@ nano /usr/share/sddm/scripts/Xsetup
 setxkbmap tr
 ```
 
-## Scaling
+### Scaling
 ```bash
 nano ~/.Xresources
 ```
@@ -182,7 +182,7 @@ Xft.dpi: 144
 xrdb -merge ~/.Xresources
 ```
 
-## Visualisation
+### Visualisation
 ```bash
 picom --diagnostics
 killall picom
@@ -212,7 +212,7 @@ detect-rounded-corners = false;
 picom &
 ```
 
-## Windows Tiling
+### Windows Tiling
 ```bash
 nano /etc/xdg/openbox/rc.xml
 ```
