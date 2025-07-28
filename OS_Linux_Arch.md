@@ -1,5 +1,5 @@
 # 1 Pre-installation
-## 1 Ram Test
+### 1 Ram Test
 ```bash
 pacman -S lshw dmidecode       # ram info
 sudo lshw -class memory        # slot, size, speed, vendor
@@ -10,18 +10,18 @@ mbw -n 5 512                   # MiB: 512   Copy: 9000 MiB
 ```
 
 
-## 1.5 Set the console keyboard layout and font
+### 1.5 Set the console keyboard layout and font
 ```bash
 loadkeys trq
 setfont lat2-16 -m 8859-9
 ```
 
-## 1.6 Verify the boot mode
+### 1.6 Verify the boot mode
 ```bash
 ls /sys/firmware/efi
 ```
 
-## 1.7 Connect to the internet
+### 1.7 Connect to the internet
 ```bash
 ip addr show
 
@@ -35,12 +35,12 @@ exit
 ping -c 3 archlinux.org
 ```
 
-## 1.8 Update the system clock
+### 1.8 Update the system clock
 ```bash
 timedatectl set-timezone Europe/Budapest
 ```
 
-## 1.9 Partition the disks
+### 1.9 Partition the disks
 ```bash
 lsblk -f
 
@@ -144,7 +144,7 @@ fdisk /dev/sdX
 > w
 ```
 
-## 1.10 Format the partitions
+### 1.10 Format the partitions
 ```bash
 mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
 mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
@@ -176,7 +176,7 @@ mkfs.ext4 /dev/volgroup0/lv_home
 ```
 
 
-## 1.11 Mount the file systems
+### 1.11 Mount the file systems
 ```bash
 mount /dev/sdX2 /mnt
 mount --mkdir /dev/sdX1 /mnt/boot | mount --mkdir /dev/sdX1 /mnt/boot/efi
@@ -194,20 +194,20 @@ mount --mkdir /dev/sdX2 /mnt/boot
 ```
 
 # 2 Installation
-## 2.1 Select the mirrors
+### 2.1 Select the mirrors
 ```bash
 reflector --country Hungary,Austria,Germany --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 
 less /etc/pacman.d/mirrorlist
 ```
 
-## 2.2 Install essential packages
+### 2.2 Install essential packages
 ```bash
 pacstrap -K /mnt base base-devel linux linux-firmware networkmanager network-manager-applet dosfstools mtools nano
 ```
 
 # 3 Configure the system
-## 3.1 Fstab
+### 3.1 Fstab
 ```bash
 parted /dev/sdX1 set 1 boot on  # If not done yet
 
@@ -221,18 +221,18 @@ sudo pacman -S arch-install-scripts        # desktop env
 sudo genfstab -U / | sudo tee /etc/fstab   # re-generate
 ```
 
-## 3.2 Chroot
+### 3.2 Chroot
 ```bash
 arch-chroot /mnt
 ```
 
-## 3.3 Time
+### 3.3 Time
 ```bash
 ln -sf /usr/share/zoneinfo/Europe/Budapest /etc/localtime
 hwclock --systohc
 ```
 
-## 3.4 Localization
+### 3.4 Localization
 ```bash
 nano /etc/locale.gen
 > en_US.UTF-8 UTF-8
@@ -253,7 +253,7 @@ nano /etc/vconsole.conf
 > FONT_MAP=8859-9
 ```
 
-## 3.5 Network configuration
+### 3.5 Network configuration
 ```bash
 echo HostName > /etc/hostname
 
@@ -265,7 +265,7 @@ nano /etc/hosts
 systemctl enable NetworkManager
 ```
 
-## 3.6 Packages
+### 3.6 Packages
 ```bash
 pacman -S linux-headers sudo git openssh os-prober lvm2
 systemctl enable sshd
@@ -330,7 +330,7 @@ sudo systemctl --user enable pipewire-pulse.socket
 sudo systemctl --user enable wireplumber.service
 ```
 
-## 3.7 Root password
+### 3.7 Root password
 ```bash
 passwd
 useradd -m -g users -G wheel UserName
@@ -340,7 +340,7 @@ EDITOR=nano visudo
 > %wheel ALL=(ALL:ALL) ALL
 ```
 
-## 3.8 Boot loader
+### 3.8 Boot loader
 ##### Syslinux (MBR)
 ```bash
 pacman -S syslinux
@@ -438,7 +438,7 @@ cp /usr/share/locale/en\@quot/LC_MESSAGES/grub.mo /boot/grub/locale/en.mo
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-## 3.9 GUI
+### 3.9 GUI
 ```bash
 pacman -S xorg xorg-xrandr
 ```
@@ -473,7 +473,7 @@ pacman -S gvfs             # File system integration (removable drives)
 pacman -S picom            # Lightweight compositor (for smooth rendering)
 ```
 
-## 3.10 Swap
+### 3.10 Swap
 
 | Total RAM | Swap Strategy    | Primary Swap       | Fallback Swap  | Compression | Swappiness |
 | --------- | ---------------- | ------------------ | -------------- | ----------- | ---------- |
@@ -534,7 +534,7 @@ cat /proc/sys/vm/swappiness
 systemctl daemon-reexec
 ```
 
-## 3.11 Initramfs
+### 3.11 Initramfs
 ```bash
 sudo timedatectl set-ntp true
 sudo localectl set-keymap --no-convert trq
@@ -563,7 +563,7 @@ reboot
 ```
 
 # 5 Post-installation
-##### test
+### test
 ```bash
 lsblk -f        # Verify mounts
 findmnt         # Check mount tree
@@ -581,7 +581,7 @@ nvidia-settings                   # gpu
 speaker-test -t wav -c 2 -l 1     # speakers
 ```
 
-##### yay
+### yay
 ```bash
 git clone https://aur.archlinux.org/yay.git
 cd yay
