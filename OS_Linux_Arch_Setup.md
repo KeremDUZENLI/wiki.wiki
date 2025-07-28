@@ -159,8 +159,12 @@ yay -S unityhub
 pacman -S mono dotnet-sdk
 ```
 ```bash
-VSC > Extensions > C#
-
+VSC > settings.json
+{
+  "dotnet.server.useOmnisharp": true,
+  "omnisharp.useModernNet": false,
+  "omnisharp.autoStart": true
+}
 ```
 
 ### OneDrive
