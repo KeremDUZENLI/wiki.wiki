@@ -103,6 +103,8 @@ pacman -S easyeffects    # bash -c "$(curl -fsSL https://raw.githubusercontent.c
 
 pacman -S libreoffice-fresh            # Office
 pacman -S psensor lm_sensors hddtemp   # sensors-detect  # sensors  # psensor
+
+pacman -S blender
 ```
 
 ### yay packages
@@ -147,6 +149,18 @@ code --list-extensions --show-versions
 ```
 ```bash
 code --uninstall-extension <extension>
+```
+
+### Unity
+```bash
+yay -S unityhub
+```
+```bash
+pacman -S mono dotnet-sdk
+```
+```bash
+VSC > Extensions > C#
+
 ```
 
 ### OneDrive
