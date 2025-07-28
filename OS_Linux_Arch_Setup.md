@@ -1,5 +1,5 @@
 # Package Manager
-## Installed Packages
+### Installed Packages
 ##### Check Packages
 ```bash
 pacman -Q           # all packages
