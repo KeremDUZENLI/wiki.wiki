@@ -8,7 +8,7 @@ fc-cache -fv
 ```
 
 ### Touchpad
-##### Touchpad Scroll Speed
+##### Scroll Speed
 ```bash
 nano /etc/X11/xorg.conf.d/touchpad.conf
 ```
@@ -22,7 +22,7 @@ Section "InputClass"
 EndSection
 ```
 
-##### Touchpad Gesture
+##### Gestures
 ```bash
 xinput list
 ```
