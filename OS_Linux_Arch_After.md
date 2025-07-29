@@ -14,6 +14,9 @@ pacman -S easyeffects lsp-plugins-lv2 jalv
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
 ```
+```bash
+Easy Effects > Preferences > Launch Service at System Startup
+```
 
 ### Bluetooth
 ```bash
