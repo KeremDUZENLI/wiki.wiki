@@ -161,12 +161,11 @@ yay -S unityhub
 
 ##### C# Setup
 ```bash
-pacman -S mono mono-msbuild dotnet-sdk dotnet-sdk-6.0
+pacman -S mono mono-msbuild dotnet-sdk
 ```
 ```bash
 VSC > settings.json
 {
-  "omnisharp.monoPath": "/usr/bin/mono",
   "omnisharp.autoStart": true,
   "omnisharp.useModernNet": false,
   "dotnet.server.useOmnisharp": true
