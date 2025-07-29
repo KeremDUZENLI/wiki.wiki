@@ -12,9 +12,6 @@ fc-cache -fv
 pacman -S easyeffects lsp-plugins-lv2 jalv
 ```
 ```bash
-cp /usr/share/applications/com.github.wwmm.easyeffects.desktop ~/.config/autostart/
-```
-```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
 ```
 
