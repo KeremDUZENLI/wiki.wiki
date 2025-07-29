@@ -18,7 +18,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-
 cp /usr/share/applications/com.github.wwmm.easyeffects.desktop ~/.config/autostart/
 ```
 
-##### Bluetooth
+### Bluetooth
 ```bash
 pacman -S bluez bluez-utils blueman
 ```
