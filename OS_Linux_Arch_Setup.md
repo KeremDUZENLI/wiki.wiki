@@ -129,6 +129,8 @@ yay -S github-desktop-bin
 ```bash
 yay -S visual-studio-code-bin
 ```
+
+##### Add to content menu
 ```bash
 mkdir -p ~/.local/share/file-manager/actions
 nano ~/.local/share/file-manager/actions/open-folder-vscode.desktop
@@ -144,6 +146,8 @@ Profiles=on_folders;
 MimeTypes=inode/directory;
 Exec=code %f
 ```
+
+##### Extensions
 ```bash
 code --list-extensions --show-versions
 ```
@@ -155,6 +159,8 @@ code --uninstall-extension <extension>
 ```bash
 yay -S unityhub
 ```
+
+##### C# Setup
 ```bash
 pacman -S mono dotnet-sdk
 ```
@@ -166,6 +172,8 @@ VSC > settings.json
   "dotnet.server.useOmnisharp": true
 }
 ```
+
+##### Scaling
 ```bash
 nano ~/Desktop/unityhub-scaled.desktop
 ```
