@@ -19,7 +19,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
     done
 ```
 
-### Remove
+### Uninstall Packages
 ##### Remove Packages
 ```bash
 pacman -Rns lxqt lxqt-session breeze-icons
@@ -38,8 +38,8 @@ pacman -Qs sddm
 rm -rf ~/yay
 ```
 
-### Unistall
-##### Uninstall Packages
+### Clean Packages
+##### Purge Packages
 ```bash
 sudo pacman -S pacman-contrib
 ```
