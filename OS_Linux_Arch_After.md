@@ -7,6 +7,28 @@ pacman -Syu noto-fonts-emoji
 fc-cache -fv
 ```
 
+### Audio Effects
+```bash
+pacman -S easyeffects lsp-plugins-lv2 jalv
+```
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/JackHack96/PulseEffects-Presets/master/install.sh)"
+```
+```bash
+cp /usr/share/applications/com.github.wwmm.easyeffects.desktop ~/.config/autostart/
+```
+
+##### Bluetooth
+```bash
+pacman -S bluez bluez-utils blueman
+```
+```bash
+sudo systemctl enable bluetooth.service
+```
+```bash
+systemctl status bluetooth.service
+```
+
 ### Numlock On Always
 ```bash
 pacman -S numlockx
