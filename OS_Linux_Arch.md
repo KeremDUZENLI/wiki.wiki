@@ -325,9 +325,9 @@ su - root
 ```bash
 pacman -S pipewire pipewire-pulse wireplumber alsa-utils
 
-sudo systemctl --user enable pipewire.socket
-sudo systemctl --user enable pipewire-pulse.socket
-sudo systemctl --user enable wireplumber.service
+systemctl --user enable pipewire
+systemctl --user enable pipewire-pulse
+systemctl --user enable wireplumber
 ```
 
 ### 3.7 Root password
