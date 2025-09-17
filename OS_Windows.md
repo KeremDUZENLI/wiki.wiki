@@ -69,7 +69,7 @@ New > DWORD (32-bit): Start_TrackProgs | Value: 0
 ## Time Format
 regedit
 ```bash
-HKEY_CURRENT_USER\ControlPanel\International
+HKEY_CURRENT_USER\Control Panel\International
 
 Edit > sTimeFormat:
 hh:mm:ss tt
