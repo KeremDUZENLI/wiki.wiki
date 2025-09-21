@@ -358,7 +358,7 @@ nano /boot/syslinux/syslinux.cfg
 >     MENU LABEL Arch Linux
 >     LINUX /vmlinuz-linux
 >     INITRD /initramfs-linux.img
->     APPEND root=UUID=XXXX-XXXX rw
+>     APPEND root=UUID=XXXX-XXXX rw  # lsblk -f (sdX2)
 ```
 
 ##### Systemd-boot (GPT)
@@ -496,11 +496,6 @@ nano /etc/systemd/zram-generator.conf
 
 ##### zswap
 ```bash
-# GRUB
-nano /etc/default/grub
-> GRUB_CMDLINE_LINUX_DEFAULT="zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20"
-grub-mkconfig -o /boot/grub/grub.cfg
-
 # Syslinux
 nano /boot/syslinux/syslinux.cfg
 >      APPEND root=UUID=XXXX-XXXX rw zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20
@@ -508,6 +503,11 @@ nano /boot/syslinux/syslinux.cfg
 # Systemd-boot
 nano /boot/loader/entries/arch.conf
 > options root=PARTUUID=YYYY-YYYY rw zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20
+
+# GRUB
+nano /etc/default/grub
+> GRUB_CMDLINE_LINUX_DEFAULT="zswap.enabled=1 zswap.compressor=lz4 zswap.max_pool_percent=20"
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ##### swapfile
