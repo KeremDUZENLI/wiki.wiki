@@ -45,6 +45,7 @@ New > Key: InprocServer32 | Value: **leave it blank**
 regedit
 ```bash
 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows
+New > Key: AppPrivacy
 New > DWORD (32-bit): LetAppsRunInBackground | Value: 2   # 0:let users control | 1:disable all | 2:enable all
 ```
 
