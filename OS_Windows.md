@@ -41,6 +41,13 @@ New > Key: {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}
 New > Key: InprocServer32 | Value: **leave it blank**
 ```
 
+## Disable Background Apps
+regedit
+```bash
+HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows
+New > DWORD (32-bit): LetAppsRunInBackground | Value: 2   # 0:let users control | 1:disable all | 2:enable all
+```
+
 ## Disable Web Results (Windows Start Menu)
 regedit
 ```bash
@@ -70,6 +77,7 @@ New > DWORD (32-bit): Start_TrackProgs | Value: 0
 regedit
 ```bash
 HKEY_CURRENT_USER\Control Panel\International
+New > Key: AppPrivacy
 
 Edit > sTimeFormat:
 hh:mm:ss tt
