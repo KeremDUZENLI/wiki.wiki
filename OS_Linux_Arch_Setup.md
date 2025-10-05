@@ -228,13 +228,18 @@ onedrive --synchronize --verbose    # sync
 ##### pacman
 ```bash
 pacman -S rclone
+
+rclone version         # check installation
+
+rclone config          # first-time run
 ```
+
 ```bash
 n) New remote
 name>                  gdrive
 Storage>               22
-client_id>             https://console.cloud.google.com/
-client_secret>         https://console.cloud.google.com/
+client_id>             ****.apps.googleusercontent.com   # https://console.cloud.google.com/
+client_secret>         ****XXXX
 scope>                 1
 service_account_file>  
 > Edit advanced config? n
@@ -244,6 +249,7 @@ service_account_file>
 
 e/n/d/r/c/s/q> q
 ```
+
 ```bash
 rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # Download from Google Drive
 rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # Upload local changes
