@@ -33,12 +33,19 @@ systemctl status bluetooth.service
 ```bash
 pacman -S numlockx
 ```
+
+##### SDDM
 ```bash
 nano /etc/sddm.conf
+> [General]
+> Numlock=on
 ```
+
+##### LightDM
 ```bash
-[General]
-Numlock=on
+nano /etc/lightdm/lightdm.conf
+> [Seat:*]
+> greeter-setup-script=/usr/bin/numlockx on
 ```
 
 ### Touchpad
