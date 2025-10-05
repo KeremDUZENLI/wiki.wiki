@@ -200,8 +200,13 @@ update-desktop-database ~/.local/share/applications
 
 ### OneDrive
 ```bash
-yay -S onedrive-abraunegg      # ldc | liblphobos | No
+yay -S onedrive-abraunegg      # ldc | liblphobos
+
+onedrive --version             # check installation
+
+onedrive                       # first-time run
 ```
+
 ```bash
 nano ~/.config/onedrive/sync_list
 > /FOLDER1/*
@@ -210,10 +215,11 @@ nano ~/.config/onedrive/sync_list
 nano ~/.config/onedrive/config
 > sync_dir = "/SharedDisk/OneDrive"
 ```
+
 ```bash
 systemctl --user disable onedrive   # disable auto-sync
 
-onedrive --resync --synchronize     # config modification
+onedrive --resync --dry-run         # applying config
 
 onedrive --synchronize --verbose    # sync
 ```
