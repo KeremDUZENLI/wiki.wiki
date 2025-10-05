@@ -545,6 +545,12 @@ localectl status
 ```
 
 ```bash
+nano /etc/mkinitcpio.conf
+> MODULES=(lz4 lz4_compress)
+> COMPRESSION="lz4"
+```
+
+```bash
 sudo mkinitcpio -P
 ```
 
