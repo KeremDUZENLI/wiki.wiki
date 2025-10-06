@@ -99,8 +99,9 @@ pacman -S go             # go version
 
 pacman -S okular         # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
 
-pacman -S libreoffice-fresh            # Office
-pacman -S psensor lm_sensors hddtemp   # sensors-detect  # sensors  # psensor
+pacman -S texlive
+pacman -S texstudio
+pacman -S libreoffice-fresh
 
 pacman -S blender
 ```
@@ -197,7 +198,7 @@ update-desktop-database ~/.local/share/applications
 
 ### GitHub
 ```bash
-sudo pacman -S gnome-keyring
+pacman -S gnome-keyring
 secret-tool store --label test a b
 
 yay -S github-desktop-bin
