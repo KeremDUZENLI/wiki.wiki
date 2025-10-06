@@ -25,21 +25,20 @@ Command Plate > GitLab: Add Account to VS Code
 ---
 
 ## SSH KEY MANAGEMENT
-### Creating an RSA Key for GitHub
+### RSA Key for GitHub
 ```bash
 ssh-keygen -t rsa -b 4096 -C "...@gmail.com"
 cat ~/.ssh/id_rsa.pub
+
+git config --global url."git@github.com:".insteadOf "https://github.com/"
 ```
 
-### Creating an ED25519 Key for GitLab
+### ED25519 Key for GitLab
 ```bash
 ssh-keygen -t ed25519 -C "...@gmail.com"
 cd ~/.ssh/
 cat id_ed25519.pub
-```
 
-### Activate the SSH Key for GitLab
-```bash
 ssh -T git@gitlab.com
 ```
 
