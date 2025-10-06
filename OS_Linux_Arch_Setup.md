@@ -22,20 +22,19 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 ### Uninstall Packages
 ##### Remove Packages
 ```bash
-pacman -Rns lxqt lxqt-session breeze-icons
-pacman -Qs lxqt
-```
+sudo pacman -Rns xxx
+yay -Rns xxx
 
-##### Remove Services
-```bash
-systemctl disable sddm
-pacman -Rns sddm
-pacman -Qs sddm
+# -R → remove package
+# -n → remove config files
+# -s → remove unneeded dependencies installed with it
 ```
 
 ##### Remove Folders
 ```bash
-rm -rf ~/yay
+rm -rf ~/xxx
+rm -rf ~/.config/xxx
+rm -rf ~/.cache/xxx
 ```
 
 ### Clean Packages
@@ -119,8 +118,6 @@ nano ~/.config/yay/config.json
 ```bash
 yay -S neofetch
 yay -S google-chrome
-
-yay -S github-desktop-bin
 ```
 
 # Special Setups
@@ -198,30 +195,12 @@ update-desktop-database ~/.local/share/applications
 /usr/share/applications/unityhub.desktop
 ```
 
-### OneDrive
+### GitHub
 ```bash
-yay -S onedrive-abraunegg      # ldc | liblphobos
+sudo pacman -S gnome-keyring
+secret-tool store --label test a b
 
-onedrive --version             # check installation
-
-onedrive                       # first-time run
-```
-
-```bash
-nano ~/.config/onedrive/sync_list
-> /FOLDER1/*
-> /FOLDER2/*
-
-nano ~/.config/onedrive/config
-> sync_dir = "/SharedDisk/OneDrive"
-```
-
-```bash
-systemctl --user disable onedrive   # disable auto-sync
-
-onedrive --resync --dry-run         # applying config
-
-onedrive --synchronize --verbose    # sync
+yay -S github-desktop-bin
 ```
 
 ### GoogleDrive
@@ -270,6 +249,32 @@ google-drive-ocamlfuse \
 ```
 ```bash
 google-drive-ocamlfuse ~/GoogleDrive
+```
+
+### OneDrive
+```bash
+yay -S onedrive-abraunegg      # ldc | liblphobos
+
+onedrive --version             # check installation
+
+onedrive                       # first-time run
+```
+
+```bash
+nano ~/.config/onedrive/sync_list
+> /FOLDER1/*
+> /FOLDER2/*
+
+nano ~/.config/onedrive/config
+> sync_dir = "/SharedDisk/OneDrive"
+```
+
+```bash
+systemctl --user disable onedrive   # disable auto-sync
+
+onedrive --resync --dry-run         # applying config
+
+onedrive --synchronize --verbose    # sync
 ```
 
 ### Thunderbird
