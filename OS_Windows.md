@@ -78,7 +78,6 @@ New > DWORD (32-bit): Start_TrackProgs | Value: 0
 regedit
 ```bash
 HKEY_CURRENT_USER\Control Panel\International
-New > Key: AppPrivacy
 
 Edit > sTimeFormat:
 hh:mm:ss tt
