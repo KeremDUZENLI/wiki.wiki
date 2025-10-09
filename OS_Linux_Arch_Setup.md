@@ -276,10 +276,10 @@ systemctl --user disable onedrive   # disable auto-sync
 onedrive --reauth             # re-authenticate
 onedrive --resync --dry-run   # applying config
 
-onedrive --synchronize --download-only --verbose   # download from drive
-onedrive --synchronize --upload-only --verbose     # upload local changes
+onedrive --sync --download-only --verbose   # download from drive
+onedrive --sync --upload-only --verbose     # upload local changes
 
-onedrive --synchronize --verbose    # sync
+onedrive --sync --verbose    # sync
 ```
 
 ### Thunderbird
