@@ -33,7 +33,9 @@ cat ~/.ssh/id_rsa.pub
 
 ```bash
 # github.com/settings/keys --> Create SHA256
+
 git config --global url."git@github.com:".insteadOf "https://github.com/"
+
 ssh -T git@github.com   # type "yes"
 ```
 
