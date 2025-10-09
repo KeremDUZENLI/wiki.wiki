@@ -231,10 +231,10 @@ e/n/d/r/c/s/q> q
 ```
 
 ```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # Download from Google Drive
-rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # Upload local changes
-
 rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
+
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # download from drive
+rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # upload local changes
 
 rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress            # sync
 ```
@@ -272,8 +272,10 @@ nano ~/.config/onedrive/config
 
 ```bash
 systemctl --user disable onedrive   # disable auto-sync
-
 onedrive --resync --dry-run         # applying config
+
+onedrive --synchronize --download-only --verbose   # download from drive
+onedrive --synchronize --upload-only --verbose     # upload local changes
 
 onedrive --synchronize --verbose    # sync
 ```
