@@ -274,8 +274,8 @@ nano ~/.config/onedrive/config
 ```bash
 systemctl --user disable onedrive   # disable auto-sync
 
-onedrive --reauth             # re-authenticate
-onedrive --resync --dry-run   # applying config
+onedrive --reauth                                    # re-authenticate
+onedrive --resync --sync --download-only --verbose   # formats
 
 onedrive --sync --download-only --verbose   # download from drive
 onedrive --sync --upload-only --verbose     # upload local changes
