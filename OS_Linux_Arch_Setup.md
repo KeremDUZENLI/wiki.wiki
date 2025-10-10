@@ -8,7 +8,6 @@ yay -S github-desktop-bin
 ```
 
 ### GoogleDrive
-##### pacman
 ```bash
 pacman -S rclone
 
@@ -41,21 +40,6 @@ rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config mo
 rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress     # download from drive
 rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local changes
 rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
-```
-
-##### yay
-```bash
-yay -S google-drive-ocamlfuse
-```
-
-```bash
-google-drive-ocamlfuse \
--id YOUR_CLIENT_ID.apps.googleusercontent.com \
--secret YOUR_CLIENT_SECRET
-```
-
-```bash
-google-drive-ocamlfuse ~/GoogleDrive
 ```
 
 ### OneDrive
