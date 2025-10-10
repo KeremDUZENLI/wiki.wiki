@@ -210,11 +210,11 @@ yay -S github-desktop-bin
 pacman -S rclone
 
 rclone version         # check installation
-
-rclone config          # first-time run
 ```
 
 ```bash
+rclone config          # first-time run
+
 n) New remote
 name>                  gdrive
 Storage>               22
