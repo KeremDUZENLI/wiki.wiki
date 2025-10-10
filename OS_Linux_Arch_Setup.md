@@ -268,6 +268,7 @@ nano ~/.config/onedrive/sync_list
 
 nano ~/.config/onedrive/config
 > sync_dir = "/SharedDisk/OneDrive"
+> threads = "2"
 ```
 
 ```bash
