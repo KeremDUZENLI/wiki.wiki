@@ -273,19 +273,18 @@ nano ~/.config/onedrive/config
 ```
 
 ```bash
-systemctl --user disable onedrive             # disable auto-sync
-
-onedrive --reauth                             # re-authenticate
+systemctl --user disable onedrive   # disable auto-sync
+onedrive --reauth                   # re-authenticate
 ```
 
 ```bash
-onedrive --resync --download-only --verbose   # fresh download from drive
-onedrive --resync --upload-only --verbose     # fresh upload local changes
-onedrive --resync --sync --verbose            # full two-way resync
+onedrive --resync --sync --download-only --verbose   # fresh download from drive
+onedrive --resync --sync --upload-only --verbose     # fresh upload local changes
+onedrive --resync --sync --verbose                   # full two-way resync
 
-onedrive --sync --download-only --verbose     # download from drive
-onedrive --sync --upload-only --verbose       # upload local changes
-onedrive --sync --verbose                     # sync
+onedrive --sync --download-only --verbose   # download from drive
+onedrive --sync --upload-only --verbose     # upload local changes
+onedrive --sync --verbose                   # sync
 ```
 
 ### Thunderbird
@@ -293,6 +292,7 @@ onedrive --sync --verbose                     # sync
 ```bash
 pacman -S thunderbird systray-x-common
 ```
+
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Minimize : Default minimize
@@ -300,6 +300,7 @@ Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Icon     : Minimize to tray
 > Startup  : Start application in tray
 ```
+
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: Thunderbird
