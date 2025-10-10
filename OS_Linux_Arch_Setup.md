@@ -81,9 +81,9 @@ onedrive --sync --verbose                   # sync
 ### Local
 ```bash
 # one-way mirroring (ssd --> hdd)
-clone sync /mnt/ssd/GitHub /mnt/hdd/GitHub --progress
-clone sync /mnt/ssd/GoogleDrive /mnt/hdd/GoogleDrive --progress
-clone sync /mnt/ssd/OneDrive /mnt/hdd/OneDrive --progress
+rclone sync /mnt/ssd/GitHub /mnt/hdd/GitHub --progress
+rclone sync /mnt/ssd/GoogleDrive /mnt/hdd/GoogleDrive --progress
+rclone sync /mnt/ssd/OneDrive /mnt/hdd/OneDrive --progress
 ```
 
 
