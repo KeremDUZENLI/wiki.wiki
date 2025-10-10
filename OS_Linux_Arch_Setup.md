@@ -1,3 +1,98 @@
+# Cloud
+## GitHub
+```bash
+pacman -S gnome-keyring
+secret-tool store --label test a b
+
+yay -S github-desktop-bin
+```
+
+## GoogleDrive
+### pacman
+```bash
+pacman -S rclone
+
+rclone version         # check installation
+```
+
+```bash
+rclone config          # first-time run
+
+n) New remote
+name>                  gdrive
+Storage>               22
+client_id>             ****.apps.googleusercontent.com   # https://console.cloud.google.com/
+client_secret>         ****XXXX
+scope>                 1
+service_account_file>  
+> Edit advanced config? n
+> Use web browser to automatically authenticate? y
+> Configure this as a Shared Drive (Team Drive)? n
+> Keep this "gdrive" remote? y
+
+e/n/d/r/c/s/q> q
+```
+
+```bash
+rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
+```
+
+```bash
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress     # download from drive
+rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local changes
+rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
+```
+
+### yay
+```bash
+yay -S google-drive-ocamlfuse
+```
+
+```bash
+google-drive-ocamlfuse \
+-id YOUR_CLIENT_ID.apps.googleusercontent.com \
+-secret YOUR_CLIENT_SECRET
+```
+
+```bash
+google-drive-ocamlfuse ~/GoogleDrive
+```
+
+## OneDrive
+```bash
+yay -S onedrive-abraunegg   # ldc | liblphobos
+
+onedrive --version          # check installation
+
+onedrive                    # first-time run
+```
+
+```bash
+nano ~/.config/onedrive/sync_list
+> /FOLDER1/*
+> /FOLDER2/*
+
+nano ~/.config/onedrive/config
+> sync_dir = "/SharedDisk/OneDrive"
+> threads = "2"
+```
+
+```bash
+systemctl --user disable onedrive   # disable auto-sync
+onedrive --reauth                   # re-authenticate
+```
+
+```bash
+onedrive --resync --sync --download-only --verbose   # fresh download from drive
+onedrive --resync --sync --upload-only --verbose     # fresh upload local changes
+onedrive --resync --sync --verbose                   # full two-way resync
+
+onedrive --sync --download-only --verbose   # download from drive
+onedrive --sync --upload-only --verbose     # upload local changes
+onedrive --sync --verbose                   # sync
+```
+
+
 # Package Manager
 ### Installed Packages
 ##### Check Packages
@@ -79,6 +174,7 @@ done
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
+
 # Programs
 ### pacman packages
 ```bash
@@ -121,7 +217,8 @@ yay -S neofetch
 yay -S google-chrome
 ```
 
-# Special Setups
+
+# Programs Extended
 ### VSCode
 ```bash
 yay -S visual-studio-code-bin
@@ -187,106 +284,15 @@ Categories=Development;
 TryExec=unityhub
 MimeType=x-scheme-handler/unityhub;
 ```
+
 ```bash
 desktop-file-install --dir=$HOME/.local/share/applications ~/Desktop/unityhub-scaled.desktop
 update-desktop-database ~/.local/share/applications
 ```
+
 ```bash
 # Original File
 /usr/share/applications/unityhub.desktop
-```
-
-### GitHub
-```bash
-pacman -S gnome-keyring
-secret-tool store --label test a b
-
-yay -S github-desktop-bin
-```
-
-### GoogleDrive
-##### pacman
-```bash
-pacman -S rclone
-
-rclone version         # check installation
-```
-
-```bash
-rclone config          # first-time run
-
-n) New remote
-name>                  gdrive
-Storage>               22
-client_id>             ****.apps.googleusercontent.com   # https://console.cloud.google.com/
-client_secret>         ****XXXX
-scope>                 1
-service_account_file>  
-> Edit advanced config? n
-> Use web browser to automatically authenticate? y
-> Configure this as a Shared Drive (Team Drive)? n
-> Keep this "gdrive" remote? y
-
-e/n/d/r/c/s/q> q
-```
-
-```bash
-rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
-```
-
-```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress     # download from drive
-rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local changes
-rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
-```
-
-##### yay
-```bash
-yay -S google-drive-ocamlfuse
-```
-
-```bash
-google-drive-ocamlfuse \
--id YOUR_CLIENT_ID.apps.googleusercontent.com \
--secret YOUR_CLIENT_SECRET
-```
-
-```bash
-google-drive-ocamlfuse ~/GoogleDrive
-```
-
-### OneDrive
-```bash
-yay -S onedrive-abraunegg   # ldc | liblphobos
-
-onedrive --version          # check installation
-
-onedrive                    # first-time run
-```
-
-```bash
-nano ~/.config/onedrive/sync_list
-> /FOLDER1/*
-> /FOLDER2/*
-
-nano ~/.config/onedrive/config
-> sync_dir = "/SharedDisk/OneDrive"
-> threads = "2"
-```
-
-```bash
-systemctl --user disable onedrive   # disable auto-sync
-onedrive --reauth                   # re-authenticate
-```
-
-```bash
-onedrive --resync --sync --download-only --verbose   # fresh download from drive
-onedrive --resync --sync --upload-only --verbose     # fresh upload local changes
-onedrive --resync --sync --verbose                   # full two-way resync
-
-onedrive --sync --download-only --verbose   # download from drive
-onedrive --sync --upload-only --verbose     # upload local changes
-onedrive --sync --verbose                   # sync
 ```
 
 ### Thunderbird
