@@ -33,13 +33,15 @@ e/n/d/r/c/s/q> q
 ```
 
 ```bash
-rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
+rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress   # config modification
+
+rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress --dry-run   # safe run
 ```
 
 ```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress     # download from drive
-rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local changes
-rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
+rclone sync gdrive:/ /mnt/ssd/GoogleDrive --progress     # download from drive
+rclone sync /mnt/ssd/GoogleDrive gdrive:/ --progress     # upload local changes
+rclone bisync gdrive:/ /mnt/ssd/GoogleDrive --progress   # sync
 ```
 
 ### OneDrive
