@@ -235,31 +235,33 @@ rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config mo
 ```
 
 ```bash
-rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # download from drive
-rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # upload local changes
-rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress            # sync
+rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress     # download from drive
+rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local changes
+rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
 ```
 
 ##### yay
 ```bash
 yay -S google-drive-ocamlfuse
 ```
+
 ```bash
 google-drive-ocamlfuse \
 -id YOUR_CLIENT_ID.apps.googleusercontent.com \
 -secret YOUR_CLIENT_SECRET
 ```
+
 ```bash
 google-drive-ocamlfuse ~/GoogleDrive
 ```
 
 ### OneDrive
 ```bash
-yay -S onedrive-abraunegg      # ldc | liblphobos
+yay -S onedrive-abraunegg   # ldc | liblphobos
 
-onedrive --version             # check installation
+onedrive --version          # check installation
 
-onedrive                       # first-time run
+onedrive                    # first-time run
 ```
 
 ```bash
