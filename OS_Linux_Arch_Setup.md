@@ -33,9 +33,9 @@ e/n/d/r/c/s/q> q
 ```
 
 ```bash
-rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress             # config modification
-
 rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress --dry-run   # safe run
+
+rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress             # config modification
 ```
 
 ```bash
