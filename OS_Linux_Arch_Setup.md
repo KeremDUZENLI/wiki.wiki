@@ -275,7 +275,7 @@ nano ~/.config/onedrive/config
 systemctl --user disable onedrive   # disable auto-sync
 
 onedrive --reauth                                    # re-authenticate
-onedrive --resync --sync --download-only --verbose   # formats
+onedrive --resync --sync --download-only --verbose   # formatting
 
 onedrive --sync --download-only --verbose   # download from drive
 onedrive --sync --upload-only --verbose     # upload local changes
