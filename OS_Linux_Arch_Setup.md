@@ -232,10 +232,11 @@ e/n/d/r/c/s/q> q
 
 ```bash
 rclone bisync --resync gdrive:/ /SharedDisk/GoogleDrive --progress   # config modification
+```
 
+```bash
 rclone sync gdrive:/ /SharedDisk/GoogleDrive --progress              # download from drive
 rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress              # upload local changes
-
 rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress            # sync
 ```
 
@@ -272,15 +273,19 @@ nano ~/.config/onedrive/config
 ```
 
 ```bash
-systemctl --user disable onedrive   # disable auto-sync
+systemctl --user disable onedrive             # disable auto-sync
 
-onedrive --reauth                                    # re-authenticate
-onedrive --resync --sync --download-only --verbose   # formatting
+onedrive --reauth                             # re-authenticate
+```
 
-onedrive --sync --download-only --verbose   # download from drive
-onedrive --sync --upload-only --verbose     # upload local changes
+```bash
+onedrive --resync --download-only --verbose   # fresh download from drive
+onedrive --resync --upload-only --verbose     # fresh upload local changes
+onedrive --resync --sync --verbose            # full two-way resync
 
-onedrive --sync --verbose    # sync
+onedrive --sync --download-only --verbose     # download from drive
+onedrive --sync --upload-only --verbose       # upload local changes
+onedrive --sync --verbose                     # sync
 ```
 
 ### Thunderbird
