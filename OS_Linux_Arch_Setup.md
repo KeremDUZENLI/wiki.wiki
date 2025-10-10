@@ -1,5 +1,5 @@
 # Cloud
-## GitHub
+### GitHub
 ```bash
 pacman -S gnome-keyring
 secret-tool store --label test a b
@@ -7,8 +7,8 @@ secret-tool store --label test a b
 yay -S github-desktop-bin
 ```
 
-## GoogleDrive
-### pacman
+### GoogleDrive
+##### pacman
 ```bash
 pacman -S rclone
 
@@ -43,7 +43,7 @@ rclone sync /SharedDisk/GoogleDrive gdrive:/ --progress     # upload local chang
 rclone bisync gdrive:/ /SharedDisk/GoogleDrive --progress   # sync
 ```
 
-### yay
+##### yay
 ```bash
 yay -S google-drive-ocamlfuse
 ```
@@ -58,7 +58,7 @@ google-drive-ocamlfuse \
 google-drive-ocamlfuse ~/GoogleDrive
 ```
 
-## OneDrive
+### OneDrive
 ```bash
 yay -S onedrive-abraunegg   # ldc | liblphobos
 
