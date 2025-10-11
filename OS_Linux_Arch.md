@@ -595,6 +595,9 @@ nano /etc/pacman.conf
 ```
 
 ```bash
+[options]
+IgnorePkg = blender
+
 [multilib]
 Include = /etc/pacman.d/mirrorlist
 ```
