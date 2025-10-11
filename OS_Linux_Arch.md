@@ -588,35 +588,3 @@ systemctl status NetworkManager   # internet
 nvidia-settings                   # gpu
 speaker-test -t wav -c 2 -l 1     # speakers
 ```
-
-### pacman
-```bash
-nano /etc/pacman.conf
-```
-
-```bash
-[options]
-IgnorePkg = blender
-
-[multilib]
-Include = /etc/pacman.d/mirrorlist
-```
-
-### yay
-```bash
-git clone https://aur.archlinux.org/yay.git
-cd yay
-makepkg -si
-rm -rf ~/yay
-```
-
-```bash
-nano ~/.config/yay/config.json
-```
-
-```bash
-{
-  "QUIET": true,
-  "CLEAN_AFTER": true
-}
-```
