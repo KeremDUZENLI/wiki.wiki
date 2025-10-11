@@ -589,10 +589,31 @@ nvidia-settings                   # gpu
 speaker-test -t wav -c 2 -l 1     # speakers
 ```
 
+### pacman
+```bash
+nano /etc/pacman.conf
+```
+
+```bash
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+```
+
 ### yay
 ```bash
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
 rm -rf ~/yay
+```
+
+```bash
+nano ~/.config/yay/config.json
+```
+
+```bash
+{
+  "quiet": true,
+  "cleanAfter": true
+}
 ```
