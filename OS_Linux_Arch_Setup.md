@@ -170,14 +170,7 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 
 
 # Programs
-### pacman packages
-```bash
-nano /etc/pacman.conf
-```
-```bash
-[multilib]
-Include = /etc/pacman.d/mirrorlist
-```
+### pacman
 ```bash
 pacman -S fastfetch
 pacman -S chromium
@@ -196,16 +189,7 @@ pacman -S libreoffice-fresh
 pacman -S blender
 ```
 
-### yay packages
-```bash
-nano ~/.config/yay/config.json
-```
-```bash
-{
-  "quiet": true,
-  "cleanAfter": true
-}
-```
+### yay
 ```bash
 yay -S neofetch
 yay -S google-chrome
