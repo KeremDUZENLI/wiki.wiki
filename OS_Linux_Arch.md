@@ -613,7 +613,7 @@ nano ~/.config/yay/config.json
 
 ```bash
 {
-  "quiet": true,
-  "cleanAfter": true
+  "QUIET": true,
+  "CLEAN_AFTER": true
 }
 ```
