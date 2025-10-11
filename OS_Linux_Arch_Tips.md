@@ -1,3 +1,4 @@
+# Package Manager
 ### pacman
 ```bash
 nano /etc/pacman.conf
@@ -30,8 +31,6 @@ nano ~/.config/yay/config.json
 }
 ```
 
-
-# Package Manager
 ### Installed Packages
 ##### Check Packages
 ```bash
