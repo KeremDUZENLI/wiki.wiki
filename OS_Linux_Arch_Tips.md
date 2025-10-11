@@ -31,8 +31,8 @@ nano ~/.config/yay/config.json
 }
 ```
 
-### Installed Packages
-##### Check Packages
+# Installed Packages
+### Check Packages
 ```bash
 pacman -Q           # all packages
 pacman -Qs appname  # check packages
@@ -40,7 +40,7 @@ pacman -Qdt         # not used pacakges
 pacman -Q | wc -l   # total number of packages
 ```
 
-##### Check Packages (chronological)
+### Check Packages (chronological)
 ```bash
 grep '\[ALPM\] installed' /var/log/pacman.log \
   | awk '{ print $1, $2, $(NF-1) }' \
@@ -51,8 +51,8 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
     done
 ```
 
-### Uninstall Packages
-##### Remove Packages
+# Uninstall Packages
+### Remove Packages
 ```bash
 sudo pacman -Rns xxx
 yay -Rns xxx
@@ -62,15 +62,15 @@ yay -Rns xxx
 # -s → remove unneeded dependencies installed with it
 ```
 
-##### Remove Folders
+### Remove Folders
 ```bash
 rm -rf ~/xxx
 rm -rf ~/.config/xxx
 rm -rf ~/.cache/xxx
 ```
 
-### Clean Packages
-##### Purge Packages
+# Clean Packages
+### Purge Packages
 ```bash
 sudo pacman -S pacman-contrib
 ```
@@ -83,7 +83,7 @@ yay -Sc                    # Cleans old cached package versions and builds
 rm -rf ~/.cache/yay/*      # Purge build/source files
 ```
 
-##### Purge Leftovers
+### Purge Leftovers
 ```bash
 #!/usr/bin/env bash
 set -e
