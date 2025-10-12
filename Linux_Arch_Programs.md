@@ -99,9 +99,11 @@ pacman -S python-black   # formatter
 pacman -S go             # go version
 
 pacman -S okular         # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+pacman -S zip unzip
 
 pacman -S texlive
 pacman -S texstudio
+pacman -S biber
 pacman -S libreoffice-fresh
 
 pacman -S blender
