@@ -61,8 +61,6 @@ nano ~/.config/onedrive/sync_list
 nano ~/.config/onedrive/config
 > sync_dir = "/SharedDisk/OneDrive"
 > threads = "2"
-> sync_deletions = "true"
-> cleanup = "true" 
 ```
 
 ```bash
@@ -71,13 +69,9 @@ onedrive --reauth                   # re-authenticate
 ```
 
 ```bash
-onedrive --resync --sync --download-only --verbose   # fresh download from drive
-onedrive --resync --sync --upload-only --verbose     # fresh upload local changes
-onedrive --resync --sync --verbose                   # full two-way resync
-
-onedrive --sync --download-only --verbose   # download from drive
-onedrive --sync --upload-only --verbose     # upload local changes
-onedrive --sync --verbose                   # sync
+onedrive --sync --download-only --cleanup-local-files --verbose   # download from drive
+onedrive --sync --upload-only --verbose                           # upload local changes
+onedrive --resync --sync --verbose                                # full two-way resync
 ```
 
 ### Local
