@@ -69,9 +69,9 @@ onedrive --reauth                   # re-authenticate
 ```
 
 ```bash
-onedrive --sync --download-only --cleanup-local-files --verbose   # download from drive
-onedrive --sync --upload-only --verbose                           # upload local changes
-onedrive --resync --sync --verbose                                # full two-way resync
+onedrive --resync --sync --download-only --cleanup-local-files --verbose   # download from drive
+onedrive --resync --sync --upload-only --verbose                           # upload local changes
+onedrive --resync --sync --verbose                                         # full two-way resync
 ```
 
 ### Local
