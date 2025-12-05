@@ -209,7 +209,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware networkmanager network-man
 # 3 Configure the system
 ### 3.1 Fstab
 ```bash
-parted /dev/sdX1 set 1 boot on  # If not done yet
+parted /dev/sdX1 set 1 boot on  # MBR
 
 genfstab -U -p /mnt >> /mnt/etc/fstab
 nano /mnt/etc/fstab
@@ -366,12 +366,14 @@ nano /boot/syslinux/syslinux.cfg
 # bootctl
 bootctl install
 bootctl --version
+
 bootctl list
+bootctl status
 ```
 
 ```bash
 # bootctl config
-nano /boot/loader/loader.conf
+nano /boot/efi/loader/loader.conf
 > default arch
 > timeout 3
 > editor no
