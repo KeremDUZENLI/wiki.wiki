@@ -179,7 +179,7 @@ mkfs.ext4 /dev/volgroup0/lv_home
 ### 1.11 Mount the file systems
 ```bash
 mount /dev/sdX2 /mnt
-mount --mkdir /dev/sdX1 /mnt/boot | mount --mkdir /dev/sdX1 /mnt/boot/efi
+mount --mkdir /dev/sdX1 /mnt/boot
 swapon /dev/sdX3
 
 mount --mkdir -t ntfs3 /dev/sdY1 /mnt/SharedDisk
@@ -217,7 +217,6 @@ nano /mnt/etc/fstab
 ```
 
 ```bash
-sudo pacman -S arch-install-scripts        # desktop env
 sudo genfstab -U / | sudo tee /etc/fstab   # re-generate
 ```
 
@@ -373,7 +372,7 @@ bootctl status
 
 ```bash
 # bootctl config
-nano /boot/efi/loader/loader.conf
+nano /boot/loader/loader.conf
 > default arch
 > timeout 3
 > editor no
@@ -388,7 +387,7 @@ nano /boot/loader/entries/arch.conf
 > title   Arch Linux
 > linux   /vmlinuz-linux
 > initrd  /initramfs-linux.img
-> options root=PARTUUID=YYYY-YYYY rw   # 'blkid /dev/sdX2' (PARTUUID)
+> options root=PARTUUID=YYYY-YYYY rw   # blkid --> /dev/sdX2 (PARTUUID)
 
 nano /boot/loader/entries/windows.conf
 > title   Windows 11
