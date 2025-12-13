@@ -124,8 +124,6 @@ git checkout v1_branch
 git checkout main
 git pull origin main
 git merge v1_branch
-git add .
-git commit -m "Merge: v1_branch into main"
 git push origin main
 ```
 
