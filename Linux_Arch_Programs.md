@@ -59,7 +59,7 @@ nano ~/.config/onedrive/sync_list
 > /FOLDER2/*
 
 nano ~/.config/onedrive/config
-> sync_dir = "/SharedDisk/OneDrive"
+> sync_dir = "/home/kerem/Data/OneDrive"
 > threads = "2"
 ```
 
@@ -77,9 +77,9 @@ onedrive --resync --sync --verbose                                         # ful
 ### Local
 ```bash
 # one-way mirroring (ssd --> hdd)
-rclone sync /mnt/ssd/GitHub /mnt/hdd/GitHub --progress
-rclone sync /mnt/ssd/GoogleDrive /mnt/hdd/GoogleDrive --progress
-rclone sync /mnt/ssd/OneDrive /mnt/hdd/OneDrive --progress
+rclone sync /home/kerem/Data/GitHub /mnt/hdd/GitHub --progress
+rclone sync /home/kerem/Data/GoogleDrive /mnt/hdd/GoogleDrive --progress
+rclone sync /home/kerem/Data/OneDrive /mnt/hdd/OneDrive --progress
 ```
 
 
