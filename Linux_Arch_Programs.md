@@ -35,7 +35,7 @@ e/n/d/r/c/s/q> q
 ```bash
 rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress --dry-run   # safe run
 rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress             # config modification
-rclone config reconnect gdrive:                                             # re-authenticate
+rclone config reconnect gdrive:                                                     # re-authenticate
 ```
 
 ```bash
