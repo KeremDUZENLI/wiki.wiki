@@ -33,15 +33,15 @@ e/n/d/r/c/s/q> q
 ```
 
 ```bash
-rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress --dry-run   # safe run
-rclone bisync --resync gdrive:/ /mnt/ssd/GoogleDrive --progress             # config modification
+rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress --dry-run   # safe run
+rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress             # config modification
 rclone config reconnect gdrive:                                             # re-authenticate
 ```
 
 ```bash
-rclone sync gdrive:/ /mnt/ssd/GoogleDrive --progress     # download from drive
-rclone sync /mnt/ssd/GoogleDrive gdrive:/ --progress     # upload local changes
-rclone bisync gdrive:/ /mnt/ssd/GoogleDrive --progress   # sync
+rclone sync gdrive:/ /home/kerem/Data/GoogleDrive --progress     # download from drive
+rclone sync /home/kerem/Data/GoogleDrive gdrive:/ --progress     # upload local changes
+rclone bisync gdrive:/ /home/kerem/Data/GoogleDrive --progress   # sync
 ```
 
 ### OneDrive
