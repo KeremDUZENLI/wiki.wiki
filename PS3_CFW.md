@@ -4,11 +4,11 @@
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
 ```bash
-USB (FAT32)
+USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 ```bash
-USB Plug (Right)
+USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
@@ -32,7 +32,18 @@ Internet Browser > Tools > Delete...
 ```
 
 ```bash
-ps3toolset.com > System Manager
+https://ps3toolset.com   # run the plugin: Yes
+System Manager
+```
+
+```bash
+# PEX
+https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
+```
+
+```bash
+# multiMAN (BASE)
+https://store.brewology.com/multiman.php
 ```
 
 
