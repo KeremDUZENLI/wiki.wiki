@@ -16,6 +16,7 @@ USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
+
 # Jailbreak
 ### Date and Time Settings
 ```bash
@@ -92,6 +93,7 @@ Line Out = 100%
 # Monitor = 100%
 ```
 
+### Autostart
 ```bash
 LXQt Settings > Session Settings
 Autostart
