@@ -1,20 +1,21 @@
 # SSD Replace
-### 4.92 Sony Official
+### 4.92.0 Sony PS3
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
+
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
+
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
-### 4.92.2 Evilnat Cobra v8.5
+### 4.92.2 Evilnat Cobra 8.5 [PEX]
 ```bash
-# Connect to Internet
 Settings > Date and Time Settings > Set Automatically > On
 Settings > Date and Time Settings > Date and Time > Set via Internet
 ```
@@ -32,18 +33,26 @@ Internet Browser > Tools > Delete...
 ```
 
 ```bash
-https://ps3toolset.com   # run the plugin: Yes
-System Manager
+https://ps3toolset.com
+System Manager > Flash Memory > Save Flash Memory Backup > /dev_usb000   # dump.bin (16MB)
+System Manager > Flash Memory Patch > Load Patch via HTTP
+System Manager > Flash Memory Patch > Apply loaded Patch
 ```
 
 ```bash
-# CFW 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
+# 4.92.2 CFW Evilnat Cobra 8.5 [PEX] (~200MB)
 https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
+
+USB (MBR)(FAT32)
+PS3/UPDATE/PS3UPDAT.PUP
 ```
 
 ```bash
 # multiMAN MOD 4.91 (~32MB)
 https://store.brewology.com/multiman.php
+
+USB (MBR)(FAT32)
+/multiMAN 4.91.pkg
 ```
 
 
