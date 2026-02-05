@@ -14,8 +14,25 @@ Settings > System Update > Update via Storage Media
 
 ### ps3exploit
 ```bash
-1. Internet Browser > Tools > Delete...
-2. ps3toolset.com > System Manager
+# Connect to Internet
+Settings > Date and Time Settings > Set Automatically > On
+Settings > Date and Time Settings > Date and Time > Set via Internet
+```
+
+```bash
+Settings > System Settings > Automatic Update > Off
+Settings > System Settings > Display [What's New] > Off
+Settings > System Settings > System Name > PS3_20..
+```
+
+```bash
+Internet Browser > Tools > Confirm Browser Close > Off
+Internet Browser > Tools > Home Page > Use Blank Page
+Internet Browser > Tools > Delete...
+```
+
+```bash
+ps3toolset.com > System Manager
 ```
 
 
