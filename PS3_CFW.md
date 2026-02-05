@@ -1,56 +1,75 @@
-# SSD Replace
-### 4.92.0 Sony PS3
+# 4.92.0 Sony PS3 Official Firmware (~197MB)
+### Download
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
 
+### PC
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
+### PS3
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
-### 4.92.2 Evilnat Cobra 8.5 [PEX]
+# Jailbreak
+### Date and Time Settings
 ```bash
 Settings > Date and Time Settings > Set Automatically > On
 Settings > Date and Time Settings > Date and Time > Set via Internet
 ```
 
+### System Settings
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > Display [What's New] > Off
 Settings > System Settings > System Name > PS3_20xx
 ```
 
+### Internet Browser
 ```bash
 Internet Browser > Tools > Confirm Browser Close > Off
 Internet Browser > Tools > Home Page > Use Blank Page
 Internet Browser > Tools > Delete...
 ```
 
+### Internet
 ```bash
 https://ps3toolset.com
+```
+
+```bash
 System Manager > Flash Memory > Save Flash Memory Backup > /dev_usb000   # dump.bin (16MB)
 System Manager > Flash Memory Patch > Load Patch via HTTP
 System Manager > Flash Memory Patch > Apply loaded Patch
 ```
 
-```bash
-# 4.92.2 CFW Evilnat Cobra 8.5 [PEX] (~200MB)
-https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
 
+# 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
+### Download
+```bash
+https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
+```
+
+### PC
+```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
-```bash
-# multiMAN MOD 4.91 (~32MB)
-https://store.brewology.com/multiman.php
 
+# multiMAN MOD 4.91 (~32MB)
+### Download
+```bash
+https://store.brewology.com/multiman.php
+```
+
+### PC
+```bash
 USB (MBR)(FAT32)
 /multiMAN 4.91.pkg
 ```
