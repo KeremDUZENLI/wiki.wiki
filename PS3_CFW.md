@@ -22,7 +22,7 @@ Settings > Date and Time Settings > Date and Time > Set via Internet
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > Display [What's New] > Off
-Settings > System Settings > System Name > PS3_20..
+Settings > System Settings > System Name > PS3_20xx
 ```
 
 ```bash
