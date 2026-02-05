@@ -43,11 +43,21 @@ Internet Browser > Tools > Delete...
 https://ps3toolset.com
 ```
 
+##### Flash Memory [dump.bin] (16MB)
 ```bash
-System Manager > Flash Memory > Save Flash Memory Backup > /dev_usb000   # dump.bin (16MB)
+System Manager > Flash Memory > Save Flash Memory Backup > /dev_usb000
+```
+
+##### Flash Memory Patch [nofsm_patch_492.bin] (7MB)
+```bash
 System Manager > Flash Memory Patch > Load Patch via HTTP
 System Manager > Flash Memory Patch > Apply loaded Patch
 ```
+
+##### Reboot
+```bash
+Turn Off the System
+``` 
 
 
 # 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
@@ -60,6 +70,11 @@ https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.3974
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
+```
+
+### PS3
+```bash
+Settings > System Update > Update via Storage Media
 ```
 
 
