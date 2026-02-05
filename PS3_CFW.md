@@ -12,7 +12,7 @@ USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
-### ps3exploit
+### 4.92.2 Evilnat Cobra v8.5
 ```bash
 # Connect to Internet
 Settings > Date and Time Settings > Set Automatically > On
@@ -37,12 +37,12 @@ System Manager
 ```
 
 ```bash
-# PEX
+# CFW 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
 https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
 ```
 
 ```bash
-# multiMAN (BASE)
+# multiMAN MOD 4.91 (~32MB)
 https://store.brewology.com/multiman.php
 ```
 
