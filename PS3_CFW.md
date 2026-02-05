@@ -74,6 +74,7 @@ PS3/UPDATE/PS3UPDAT.PUP
 
 ### PS3
 ```bash
+USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
@@ -88,6 +89,16 @@ https://store.brewology.com/multiman.php
 ```bash
 USB (MBR)(FAT32)
 /multiMAN 4.91.pkg
+```
+
+### PS3
+```bash
+USB (Right Port)
+Game > Package Manager > Install Package Files > Standard > multiMAN MOD 4.91
+```
+
+```bash
+mmCM > Settings > Theme Audio > Disable
 ```
 
 
@@ -108,7 +119,6 @@ Line Out = 100%
 # Monitor = 100%
 ```
 
-### Autostart
 ```bash
 LXQt Settings > Session Settings
 Autostart
