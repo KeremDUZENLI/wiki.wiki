@@ -1,5 +1,5 @@
 # SSD Replace
-### 4.92.0 Sony Official
+### 4.92 Sony Official
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
@@ -10,6 +10,12 @@ PS3/UPDATE/PS3UPDAT.PUP
 ```bash
 USB Plug (Right)
 Settings > System Update > Update via Storage Media
+```
+
+### ps3exploit
+```bash
+1. Internet Browser > Tools > Delete...
+2. ps3toolset.com > System Manager
 ```
 
 
