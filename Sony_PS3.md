@@ -103,6 +103,24 @@ mmCM > Settings > Theme Audio > Disable
 
 
 # Linux
+### USB (MBR)(FAT32)
+```bash
+sudo umount /dev/sdb1
+```
+
+```bash
+sudo parted /dev/sdb
+> mklabel msdos
+> mkpart primary fat32 1MiB 100%
+> set 1 lba on
+> quit
+```
+
+```bash
+sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1
+```
+
+
 ### Sound
 ```bash
 pactl load-module module-loopback latency_msec=1
