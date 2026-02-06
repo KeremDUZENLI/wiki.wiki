@@ -80,28 +80,6 @@ Settings > System Update > Update via Storage Media
 ```
 
 # Tools
-### multiMAN MOD 4.91 (~32MB)
-##### Download
-```bash
-https://store.brewology.com/multiman.php
-```
-
-##### PC
-```bash
-USB (MBR)(FAT32)
-/multiMAN 4.91.pkg
-```
-
-##### PS3
-```bash
-USB (Right Port)
-Game > Package Manager > Install Package Files > Standard > multiMAN 4.91.pkg
-```
-
-```bash
-mmCM > Settings > Theme Audio > Disable
-```
-
 ### IRISMAN 4.91 (~24MB)
 ##### Download
 ```bash
@@ -119,9 +97,50 @@ USB (MBR)(FAT32)
 USB (Right Port)
 Game > Package Manager > Install Package Files > Standard > IRISMAN 4.91.pkg
 ```
-
 ```bash
 IRISMAN v4.91 > Game X > Copy Game > from[/dev_usb000/PS3ISO] to[/dev_hdd0/PS3ISO]
+```
+
+### multiMAN 4.91 (~32MB)
+##### Download
+```bash
+https://store.brewology.com/multiman.php
+```
+
+##### PC
+```bash
+USB (MBR)(FAT32)
+/multiMAN 4.91.pkg
+```
+
+##### PS3
+```bash
+USB (Right Port)
+Game > Package Manager > Install Package Files > Standard > multiMAN 4.91.pkg
+```
+```bash
+mmCM > Settings > Theme Audio > Disable
+```
+
+### webMAN 1.47.48n (~14MB)
+##### Download
+```bash
+https://store.brewology.com/ahomebrew.php?brewid=310
+```
+
+##### PC
+```bash
+USB (MBR)(FAT32)
+/webMAN 1.47.48n.pkg
+```
+
+##### PS3
+```bash
+USB (Right Port)
+Game > Package Manager > Install Package Files > Standard > webMAN 1.47.48n.pkg
+```
+```bash
+mmCM > Settings > Theme Audio > Disable
 ```
 
 
@@ -136,7 +155,6 @@ IRISMAN v4.91 > Game X > Copy Game > from[/dev_usb000/PS3ISO] to[/dev_hdd0/PS3IS
 ```bash
 sudo umount /dev/sdb1
 ```
-
 ```bash
 sudo parted /dev/sdb
 > mklabel msdos
@@ -144,7 +162,6 @@ sudo parted /dev/sdb
 > set 1 lba on
 > quit
 ```
-
 ```bash
 sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1     # Fast Format
 sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
@@ -157,18 +174,15 @@ sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
 ```bash
 pactl load-module module-loopback latency_msec=1
 ```
-
 ```bash
 alsamixer
 ```
-
 ```bash
 Line = 40%
 Line Boost = 0%
 Line Out = 100%
 # Monitor = 100%
 ```
-
 ```bash
 LXQt Settings > Session Settings
 Autostart
