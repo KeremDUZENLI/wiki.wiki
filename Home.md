@@ -6,5 +6,5 @@
 ## [Linux_Arch_Programs](Linux_Arch_Programs)
 ## [Linux_Arch_Tips](Linux_Arch_Tips)
 ## [Linux_Ubuntu_Tips](Linux_Ubuntu_Tips) 
-## [SONY_PS3](SONY_PS3)
+## [Sony_PS3](Sony_PS3)
 ## [Windows_Tips](Windows_Tips)
