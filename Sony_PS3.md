@@ -149,6 +149,9 @@ Game > webMAN Games > webMAN Setup > PS3 webMAN [Setup]
 > Disable content scan on startup
 ```
 ```bash
+Game > webMAN Games > webMAN Setup > Block PSN Servers
+```
+```bash
 SELECT + START   = Tempereture
 L3 + R3          = FPS
 R2 + L2 + CIRCLE = File Manager
