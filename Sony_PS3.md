@@ -117,7 +117,8 @@ sudo parted /dev/sdb
 ```
 
 ```bash
-sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1
+sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1     # Fast Format
+sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
 ```
 
 
