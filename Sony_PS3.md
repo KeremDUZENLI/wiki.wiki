@@ -163,6 +163,9 @@ L3 + R3          = FPS
 R2 + L2 + CIRCLE = File Manager
 R2 + TRIANGLE    = Disable Syscalls 
 ```
+```bash
+http://192.168.1.xxx/setup.ps3
+```
 
 
 # Settings
