@@ -140,7 +140,19 @@ USB (Right Port)
 Game > Package Manager > Install Package Files > Standard > webMAN 1.47.48n.pkg
 ```
 ```bash
-mmCM > Settings > Theme Audio > Disable
+Game > webMAN Installer > L1 + X (Full)
+```
+```bash
+Game > webMAN Games > webMAN Setup > PS3 webMAN [Setup]
+> Enable dynamic fan control (68°C)
+> PS2 Emulator (50%)
+> Disable content scan on startup
+```
+```bash
+SELECT + START   = Tempereture
+L3 + R3          = FPS
+R2 + L2 + CIRCLE = File Manager
+R2 + TRIANGLE    = Disable Syscalls 
 ```
 
 
