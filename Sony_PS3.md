@@ -1,44 +1,45 @@
-# 4.92.0 Sony PS3 Official Firmware (~197MB)
-### Download
+# Sony PS3 CFW
+### 4.92 Sony PS3 Official Firmware (~197MB)
+##### Download
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
 
-### PC
+##### PC
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
-### PS3
+##### PS3
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
 
-# Jailbreak
-### Date and Time Settings
+### Patch
+##### Date and Time Settings
 ```bash
 Settings > Date and Time Settings > Set Automatically > On
 Settings > Date and Time Settings > Date and Time > Set via Internet
 ```
 
-### System Settings
+##### System Settings
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > Display [What's New] > Off
 Settings > System Settings > System Name > PS3_20xx
 ```
 
-### Internet Browser
+##### Internet Browser
 ```bash
 Internet Browser > Tools > Confirm Browser Close > Off
 Internet Browser > Tools > Home Page > Use Blank Page
 Internet Browser > Tools > Delete...
 ```
 
-### Internet
+##### Internet
 ```bash
 https://ps3toolset.com
 ```
@@ -60,46 +61,74 @@ Turn Off the System
 ``` 
 
 
-# 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
-### Download
+### 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
+##### Download
 ```bash
 https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
 ```
 
-### PC
+##### PC
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
-### PS3
+##### PS3
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
-
-# multiMAN MOD 4.91 (~32MB)
-### Download
+# Tools
+### multiMAN MOD 4.91 (~32MB)
+##### Download
 ```bash
 https://store.brewology.com/multiman.php
 ```
 
-### PC
+##### PC
 ```bash
 USB (MBR)(FAT32)
 /multiMAN 4.91.pkg
 ```
 
-### PS3
+##### PS3
 ```bash
 USB (Right Port)
-Game > Package Manager > Install Package Files > Standard > multiMAN MOD 4.91
+Game > Package Manager > Install Package Files > Standard > multiMAN 4.91.pkg
 ```
 
 ```bash
 mmCM > Settings > Theme Audio > Disable
 ```
+
+### IRISMAN 4.91 (~24MB)
+##### Download
+```bash
+https://store.brewology.com/ahomebrew.php?brewid=250
+```
+
+##### PC
+```bash
+USB (MBR)(FAT32)
+/IRISMAN 4.91.pkg
+```
+
+##### PS3
+```bash
+USB (Right Port)
+Game > Package Manager > Install Package Files > Standard > IRISMAN 4.91.pkg
+```
+
+```bash
+IRISMAN v4.91 > Game X > Copy Game > from[/dev_usb000/PS3ISO] to[/dev_hdd0/PS3ISO]
+```
+
+
+# Settings
+### XMB
+
+### Custom Firmware Tools
 
 
 # Linux
@@ -120,6 +149,8 @@ sudo parted /dev/sdb
 sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1     # Fast Format
 sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
 ```
+
+### USB (MBR)(NTFS)
 
 
 ### Sound
