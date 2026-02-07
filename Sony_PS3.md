@@ -173,6 +173,12 @@ http://192.168.1.xxx/setup.ps3
 ### XMB
 
 ### Custom Firmware Tools
+##### Updates
+```bash
+Fixes 4.92 [v1.02]
+PS1/PS2 EMU Updater Cobra [v1.0]
+xai_plugin Updater [PEX/DPEX][v1.24]
+```
 
 
 # Linux
