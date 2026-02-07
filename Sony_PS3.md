@@ -98,7 +98,7 @@ USB (Right Port)
 Game > Package Manager > Install Package Files > Standard > IRISMAN 4.91.pkg
 ```
 ```bash
-Game > IRISMAN v4.91 > Start > Tools > Mount /dev_usb000   # if not showing
+Game > IRISMAN v4.91 > Start > Tools > File Manager  # manuel copy
 Game > IRISMAN v4.91 > Game X > Copy Game > from[/dev_usb000/PS3ISO] to[/dev_hdd0/PS3ISO]
 ```
 
