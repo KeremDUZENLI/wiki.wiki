@@ -29,7 +29,6 @@ Settings > Date and Time Settings > Date and Time > Set via Internet
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > Display [What's New] > Off
-Settings > System Settings > System Name > PS3_20xx
 ```
 
 ##### Internet Browser
@@ -171,6 +170,10 @@ http://192.168.1.xxx/setup.ps3
 
 # Settings
 ### XMB
+##### System Settings
+```bash
+Settings > System Settings > System Name > PS3_20xx
+```
 
 ### Custom Firmware Tools
 ##### Updates
