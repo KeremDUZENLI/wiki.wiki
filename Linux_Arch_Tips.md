@@ -112,7 +112,7 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
 # HDD >> SSD
-### 1. Partition the disks
+### 1. Partition (Disks)
 ##### Boot from Arch Linux ISO
 ```bash
 lsblk -f
