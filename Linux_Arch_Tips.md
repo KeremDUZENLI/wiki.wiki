@@ -110,3 +110,5 @@ done
 ```bash
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
+
+# HDD --> SSD 
