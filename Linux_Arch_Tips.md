@@ -111,4 +111,61 @@ done
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
-# HDD --> SSD 
+# HDD --> SSD
+### Partition the disks
+##### Boot from Arch Linux ISO
+```bash
+lsblk -f
+
+sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
+wipefs --all /dev/sdX      # Removes RAID/LVM signatures
+blkdiscard -f /dev/sdX     # Marks all blocks as "empty" instantly
+```
+
+##### parted (MBR|GPT)
+```bash
+parted /dev/sdX --align optimal
+> mklabel msdos|gpt
+> mkpart primary ext4|fat32 1MiB 513MiB
+> set 1 boot on
+> mkpart primary ext4 513MiB 100%
+> quit
+```
+
+##### Format the partitions
+```bash
+mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
+mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
+```
+
+### Migration (Cloning the System)
+##### Mount
+```bash
+mkdir -p /mnt/new_ssd
+mkdir -p /mnt/old_hdd
+
+# Mount the NEW SSD parts
+mount /dev/sda2 /mnt/new_ssd
+mkdir /mnt/new_ssd/boot
+mount /dev/sda1 /mnt/new_ssd/boot
+
+# Mount the OLD HDD (Root partition)
+mount /dev/sdb2 /mnt/old_hdd
+mount /dev/sdb1 /mnt/old_hdd/boot
+```
+
+##### Copy Data
+```bash
+rsync -aAXv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} /mnt/old_hdd/ /mnt/new_ssd/
+```
+
+##### Fstab
+```bash
+genfstab -U /mnt/new_ssd > /mnt/new_ssd/etc/fstab
+```
+
+### Bootloader (Syslinux)
+```bash
+arch-chroot /mnt/new_ssd
+
+```
