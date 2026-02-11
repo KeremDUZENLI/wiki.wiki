@@ -339,7 +339,7 @@ EDITOR=nano visudo
 > %wheel ALL=(ALL:ALL) ALL
 ```
 
-### 3.8 Boot loader
+### 3.8 Bootloader
 ##### Syslinux (MBR)
 ```bash
 pacman -S syslinux
