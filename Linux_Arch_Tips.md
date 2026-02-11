@@ -208,7 +208,7 @@ umount -R /mnt/new_ssd
 reboot
 ```
 
-### 4. test
+### 4. Test
 ```bash
 lsblk -f        # Verify mounts
 findmnt         # Check mount tree
@@ -225,7 +225,7 @@ timedatectl status                # date/time
 ```
 
 # Swapfile >> Zram
-### Swapfile Remove
+### 1. Swapfile Remove
 ```bash
 swapoff /swapfile
 rm /swapfile
@@ -234,7 +234,7 @@ nano /etc/fstab
 # DELETE that line
 ```
 
-### Zram Install
+### 2. Zram Install
 ```bash
 pacman -S zram-generator
 nano /etc/systemd/zram-generator.conf
@@ -248,7 +248,7 @@ nano /boot/syslinux/syslinux.cfg
 > APPEND root=UUID=XXXX-XXXX rw zswap.enabled=0
 ```
 
-### Reload
+### 3. Reload
 ```bash
 reboot
 
