@@ -111,7 +111,7 @@ done
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
-# HDD --> SSD
+# HDD >> SSD
 ### 1. Partition the disks
 ##### Boot from Arch Linux ISO
 ```bash
@@ -224,7 +224,7 @@ localectl status                  # keyboard layout
 timedatectl status                # date/time
 ```
 
-# Swapfile --> Zram
+# Swapfile >> Zram
 ### Swapfile Remove
 ```bash
 swapoff /swapfile
@@ -243,10 +243,15 @@ nano /etc/systemd/zram-generator.conf
 > compression-algorithm = lz4   # lz4 (less CPU) | zstd (high compress)
 > swap-priority = 100
 > fs-type = swap
+
+nano /boot/syslinux/syslinux.cfg
+> APPEND root=UUID=XXXX-XXXX rw zswap.enabled=0
 ```
 
 ### Reload
 ```bash
+reboot
+
 systemctl daemon-reload
 systemctl start /dev/zram0
 
