@@ -54,7 +54,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 # Uninstall Packages
 ### Remove Packages
 ```bash
-sudo pacman -Rns xxx
+pacman -Rns xxx
 yay -Rns xxx
 
 # -R → remove package
@@ -72,11 +72,11 @@ rm -rf ~/.cache/xxx
 # Clean Packages
 ### Purge Packages
 ```bash
-sudo pacman -S pacman-contrib
+pacman -S pacman-contrib
 ```
 ```bash
-sudo paccache -ruk0        # Remove all cache from uninstalled packages
-sudo paccache -rk0         # Remove all recent versions per packages
+paccache -ruk0        # Remove all cache from uninstalled packages
+paccache -rk0         # Remove all recent versions per packages
 ```
 ```bash
 yay -Sc                    # Cleans old cached package versions and builds
@@ -119,7 +119,7 @@ lsblk -f
 
 sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
 wipefs --all /dev/sdX      # Removes RAID/LVM signatures
-blkdiscard -f /dev/sdX     # Marks all blocks as "empty" instantly
+blkdiscard -f /dev/sdX     # Resets SSD cells
 ```
 
 ##### parted (MBR|GPT)
@@ -134,8 +134,8 @@ parted /dev/sdX --align optimal
 
 ##### Format the partitions
 ```bash
-mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
-mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
+mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1    # UEFI bios
+mkfs.ext4 /dev/sdX2 | mkfs.ext4 -c -c /dev/sdX2  # Bad-Sector Scan
 ```
 
 ### 2. Migration (Cloning the System)
@@ -156,7 +156,14 @@ mount /dev/sdb1 /mnt/old_hdd/boot
 
 ##### Copy Data
 ```bash
-rsync -aAXv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} /mnt/old_hdd/ /mnt/new_ssd/
+rsync -aAXv --delete --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/swapfile"} /mnt/old_hdd/ /mnt/new_ssd/
+```
+
+##### Swapfile
+```bash
+fallocate -l 5G /mnt/new_ssd/swapfile
+chmod 600 /mnt/new_ssd/swapfile
+mkswap /mnt/new_ssd/swapfile
 ```
 
 ##### Fstab
@@ -164,8 +171,12 @@ rsync -aAXv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/
 parted /dev/sdX1 set 1 boot on  # MBR
 
 genfstab -U -p /mnt/new_ssd >> /mnt/new_ssd/etc/fstab
+cat /mnt/new_ssd/etc/fstab
+
+# Adding other disks
 nano /mnt/new_ssd/etc/fstab
 > UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
+> /swapfile       none         swap   defaults                            0  0
 ```
 
 ### 3. Bootloader
@@ -211,4 +222,35 @@ cat /sys/module/zswap/parameters/compressor   # Should show: lz4
 locale                            # language
 localectl status                  # keyboard layout
 timedatectl status                # date/time
+```
+
+# swapfile --> zram
+### swapfile remove
+```bash
+swapoff /swapfile
+rm /swapfile
+nano /etc/fstab
+> /swapfile    none    swap    defaults    0 0
+# DELETE that line
+```
+### zram install
+```bash
+pacman -S zram-generator
+nano /etc/systemd/zram-generator.conf
+> [zram0]
+> zram-size = ram
+> compression-algorithm = lz4   # lz4 (less CPU) | zstd (high compress)
+> swap-priority = 100
+> fs-type = swap
+```
+
+### reload
+```bash
+systemctl daemon-reload
+systemctl start /dev/zram0
+
+zramctl
+# output should be:
+NAME       ALGORITHM  DISKSIZE  DATA  COMPR  TOTAL  STREAMS  MOUNTPOINT
+/dev/zram0 lz4        2.5G      4K    74B    12K    2        [SWAP]
 ```
