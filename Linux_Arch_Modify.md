@@ -348,3 +348,26 @@ nano /etc/xdg/openbox/rc.xml
 ```bash
 openbox --reconfigure
 ```
+
+### Disable Desktop Scrolling
+```bash
+nano /etc/xdg/openbox/rc.xml   # system-wide
+nano ~/.config/openbox/rc.xml  # current-user
+```
+```bash
+<mouse>
+  <!--
+  <context name="Desktop">
+    <mousebind button="Up" action="Click">
+      <action name="GoToDesktop"><to>previous</to></action>
+    </mousebind>
+    <mousebind button="Down" action="Click">
+      <action name="GoToDesktop"><to>next</to></action>
+    </mousebind>
+  </context>
+  -->
+</mouse>
+```
+```bash
+openbox --reconfigure
+```
