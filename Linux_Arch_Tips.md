@@ -161,11 +161,38 @@ rsync -aAXv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/
 
 ##### Fstab
 ```bash
-genfstab -U /mnt/new_ssd > /mnt/new_ssd/etc/fstab
+parted /dev/sdX1 set 1 boot on  # MBR
+
+genfstab -U -p /mnt/new_ssd >> /mnt/new_ssd/etc/fstab
+nano /mnt/new_ssd/etc/fstab
+> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
 ```
 
-### Bootloader (Syslinux)
+### Bootloader
+##### Syslinux (MBR)
 ```bash
 arch-chroot /mnt/new_ssd
+```
+```bash
+pacman -S syslinux
+mkdir -p /boot/syslinux
+cp -r /usr/lib/syslinux/bios/*.c32 /boot/syslinux
+extlinux --install /boot/syslinux
+dd bs=440 count=1 conv=notrunc if=/usr/lib/syslinux/bios/mbr.bin of=/dev/sda
+nano /boot/syslinux/syslinux.cfg
+> UI menu.c32
+> PROMPT 0
+> TIMEOUT 30
+> DEFAULT arch
 
+> LABEL arch
+>     MENU LABEL Arch Linux
+>     LINUX /vmlinuz-linux
+>     INITRD /initramfs-linux.img
+>     APPEND root=UUID=XXXX-XXXX rw  # lsblk -f (sdX2)
+```
+```bash
+exit
+umount -R /mnt/new_ssd
+reboot
 ```
