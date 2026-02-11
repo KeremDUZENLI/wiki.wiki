@@ -224,8 +224,8 @@ localectl status                  # keyboard layout
 timedatectl status                # date/time
 ```
 
-# swapfile --> zram
-### swapfile remove
+# Swapfile --> Zram
+### Swapfile Remove
 ```bash
 swapoff /swapfile
 rm /swapfile
@@ -233,7 +233,8 @@ nano /etc/fstab
 > /swapfile    none    swap    defaults    0 0
 # DELETE that line
 ```
-### zram install
+
+### Zram Install
 ```bash
 pacman -S zram-generator
 nano /etc/systemd/zram-generator.conf
@@ -244,7 +245,7 @@ nano /etc/systemd/zram-generator.conf
 > fs-type = swap
 ```
 
-### reload
+### Reload
 ```bash
 systemctl daemon-reload
 systemctl start /dev/zram0
