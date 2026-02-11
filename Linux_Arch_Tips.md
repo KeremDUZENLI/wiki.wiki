@@ -196,3 +196,19 @@ exit
 umount -R /mnt/new_ssd
 reboot
 ```
+
+### test
+```bash
+lsblk -f        # Verify mounts
+findmnt         # Check mount tree
+
+swapon --show   # Show swap
+free -h         # RAM + swap
+zramctl         # ZRAM status
+
+cat /sys/module/zswap/parameters/compressor   # Should show: lz4
+
+locale                            # language
+localectl status                  # keyboard layout
+timedatectl status                # date/time
+```
