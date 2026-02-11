@@ -112,7 +112,7 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
 # HDD --> SSD
-### Partition the disks
+### 1- Partition the disks
 ##### Boot from Arch Linux ISO
 ```bash
 lsblk -f
@@ -138,7 +138,7 @@ mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
 mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
 ```
 
-### Migration (Cloning the System)
+### 2- Migration (Cloning the System)
 ##### Mount
 ```bash
 mkdir -p /mnt/new_ssd
@@ -168,7 +168,7 @@ nano /mnt/new_ssd/etc/fstab
 > UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
 ```
 
-### Bootloader
+### 3- Bootloader
 ##### Syslinux (MBR)
 ```bash
 arch-chroot /mnt/new_ssd
@@ -197,7 +197,7 @@ umount -R /mnt/new_ssd
 reboot
 ```
 
-### test
+### 4- test
 ```bash
 lsblk -f        # Verify mounts
 findmnt         # Check mount tree
