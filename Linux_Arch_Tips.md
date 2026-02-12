@@ -134,8 +134,8 @@ parted /dev/sdX --align optimal
 
 ##### Format the partitions
 ```bash
-mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1    # UEFI bios
-mkfs.ext4 /dev/sdX2 | mkfs.ext4 -c -c /dev/sdX2  # Bad-Sector Scan
+mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1   # UEFI bios
+mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2   # Slow Format & Bad-Sector Scan
 ```
 
 ### 2. Migration (Cloning the System)
