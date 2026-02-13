@@ -224,7 +224,7 @@ localectl status                  # keyboard layout
 timedatectl status                # date/time
 ```
 
-# Swapfile >> Zram
+# Swapfile >> zRAM
 ### 1. Swapfile Remove
 ```bash
 swapoff /swapfile
@@ -234,7 +234,7 @@ nano /etc/fstab
 # DELETE that line
 ```
 
-### 2. Zram Install
+### 2. zRAM Install
 ```bash
 pacman -S zram-generator
 nano /etc/systemd/zram-generator.conf
@@ -248,7 +248,29 @@ nano /boot/syslinux/syslinux.cfg
 > APPEND root=UUID=XXXX-XXXX rw zswap.enabled=0
 ```
 
-### 3. Reload
+### 3. zRAM + Swapfile (optional)
+##### swapfile
+```bash
+swapoff -a
+
+fallocate -l 6G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+
+nano /etc/fstab
+> /swapfile    none    swap    defaults,priority=0    0 0
+```
+
+##### swappiness (optional)
+```bash
+nano /etc/sysctl.d/99-swappiness.conf
+> vm.swappiness=10
+sysctl --system
+
+cat /proc/sys/vm/swappiness
+```
+
+### 4. Reload
 ```bash
 reboot
 
@@ -259,4 +281,7 @@ zramctl
 # output should be:
 NAME       ALGORITHM  DISKSIZE  DATA  COMPR  TOTAL  STREAMS  MOUNTPOINT
 /dev/zram0 lz4        2.5G      4K    74B    12K    2        [SWAP]
+
+swapon --show   # Show swap
+free -h         # RAM + swap
 ```
