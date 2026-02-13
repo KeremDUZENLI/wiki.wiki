@@ -290,6 +290,8 @@ mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD" /dev/sdX1
 nano /etc/fstab
 > # HDD
 > UUID=XXXX-XXXX  /home/kerem/Data_HDD  ext4  defaults,noatime  0  2   # lsblk -f
+
+systemctl daemon-reload
 ```
 
 ##### Permissions
