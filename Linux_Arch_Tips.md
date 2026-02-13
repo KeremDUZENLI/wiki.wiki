@@ -111,6 +111,18 @@ done
 rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
+
+# HDD Speed Test
+```bash
+cd /home/kerem/Data_HDD
+dd if=/dev/zero of=testfile bs=1G count=1 oflag=direct
+
+dd if=testfile of=/dev/null bs=1G count=1 iflag=direct
+
+rm testfile
+```
+
+
 # HDD >> SSD
 ### 1. Partition (Disks)
 ##### Boot from Arch Linux ISO
@@ -161,8 +173,6 @@ rsync -aAXv --delete --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/
 
 ##### Fstab
 ```bash
-parted /dev/sdX1 set 1 boot on  # MBR
-
 genfstab -U -p /mnt/new_ssd >> /mnt/new_ssd/etc/fstab
 cat /mnt/new_ssd/etc/fstab
 
@@ -215,6 +225,41 @@ locale                            # language
 localectl status                  # keyboard layout
 timedatectl status                # date/time
 ```
+
+### 5. HDD Extra
+##### Boot from SSD
+```bash
+sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
+wipefs --all /dev/sdX      # Removes RAID/LVM signatures
+```
+
+##### parted (MBR|GPT)
+```bash
+parted /dev/sdX --align optimal
+> mklabel gpt
+> mkpart primary ext4 1MiB 100%
+> quit
+```
+
+##### Format the partitions
+```bash
+mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD" /dev/sdX1
+```
+
+##### Fstab
+```bash
+nano /etc/fstab
+> # HDD
+> UUID=XXXX-XXXX  /home/kerem/Data_HDD  ext4  defaults,noatime  0  2   # lsblk -f
+```
+
+##### Permissions
+```bash
+mount -a
+chown -R kerem:users /home/kerem/Data_HDD
+chmod 755 /home/kerem/Data_HDD
+```
+
 
 # Swapfile >> zRAM
 ### 1. Swapfile Remove
