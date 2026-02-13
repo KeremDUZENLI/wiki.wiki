@@ -159,13 +159,6 @@ mount /dev/sdb1 /mnt/old_hdd/boot
 rsync -aAXv --delete --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/swapfile"} /mnt/old_hdd/ /mnt/new_ssd/
 ```
 
-##### Swapfile
-```bash
-fallocate -l 5G /mnt/new_ssd/swapfile
-chmod 600 /mnt/new_ssd/swapfile
-mkswap /mnt/new_ssd/swapfile
-```
-
 ##### Fstab
 ```bash
 parted /dev/sdX1 set 1 boot on  # MBR
@@ -176,7 +169,6 @@ cat /mnt/new_ssd/etc/fstab
 # Adding other disks
 nano /mnt/new_ssd/etc/fstab
 > UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
-> /swapfile       none         swap   defaults                            0  0
 ```
 
 ### 3. Bootloader
@@ -213,7 +205,7 @@ reboot
 lsblk -f        # Verify mounts
 findmnt         # Check mount tree
 
-swapon --show   # Show swap
+swapon --show   # Show swap (no swap now)
 free -h         # RAM + swap
 zramctl         # ZRAM status
 
