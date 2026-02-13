@@ -88,14 +88,15 @@ rclone sync /home/kerem/Data/OneDrive /mnt/hdd/OneDrive --progress
 ```bash
 pacman -S fastfetch
 pacman -S chromium
+pacman -S transmission-gtk  # .torrent
 
-pacman -S python         # python --version
-pacman -S python-pip     # pip --version
-pacman -S python-black   # formatter
-pacman -S go             # go version
+pacman -S python            # python --version
+pacman -S python-pip        # pip --version
+pacman -S python-black      # formatter
+pacman -S go                # go version
 
-pacman -S okular         # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
-pacman -S zip unzip      # zip myarchive.zip file1.txt file2.doc
+pacman -S okular            # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+pacman -S zip unzip         # zip myarchive.zip file1.txt file2.doc
 
 pacman -S texlive
 pacman -S texstudio
