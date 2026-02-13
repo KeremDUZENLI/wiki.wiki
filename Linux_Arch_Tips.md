@@ -147,7 +147,7 @@ smartctl -H /dev/sdX
 
 ##### 3. Detailed Percentage
 ```bash
-smartctl -H /dev/sdX
+smartctl -A /dev/sdX
 ```
 
 ##### 4. Results
