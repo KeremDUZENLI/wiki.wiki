@@ -268,6 +268,9 @@ timedatectl status                # date/time
 ### 5. HDD Extra
 ##### Boot from SSD
 ```bash
+# if ntfs
+sudo pacman -S ntfs-3g
+
 sgdisk --zap-all /dev/sdX  # Removes GPT + MBR tables only
 wipefs --all /dev/sdX      # Removes RAID/LVM signatures
 ```
@@ -276,20 +279,28 @@ wipefs --all /dev/sdX      # Removes RAID/LVM signatures
 ```bash
 parted /dev/sdX --align optimal
 > mklabel gpt
-> mkpart primary ext4 1MiB 100%
+> mkpart primary ext4|ntfs 1MiB 100%
 > quit
 ```
 
 ##### Format the partitions
 ```bash
-mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD" /dev/sdX1
+mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD1" /dev/sdX1
+
+mkfs.ntfs -c -L "HDD2" /dev/sdX1
 ```
 
 ##### Fstab
 ```bash
+lsblk -f
+
 nano /etc/fstab
-> # HDD
-> UUID=XXXX-XXXX  /home/kerem/Data_HDD  ext4  defaults,noatime  0  2   # lsblk -f
+> # HDD (ext4)
+> UUID=XXXX-XXXX  /home/kerem/Data_HDD  ext4      defaults,noatime  0  2
+
+> # HDD (ntfs)
+> UUID=XXXX-XXXX  /home/kerem/Data_PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
+> UUID=XXXX-XXXX  /home/kerem/Data_PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
 
 systemctl daemon-reload
 ```
