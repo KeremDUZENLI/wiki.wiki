@@ -276,6 +276,7 @@ reboot
 
 systemctl daemon-reload
 systemctl start /dev/zram0
+swapon -a
 
 zramctl
 # output should be:
