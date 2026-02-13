@@ -112,14 +112,53 @@ rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
 ```
 
 
-# HDD Speed Test
+# Disk Test
+### Speed Test
+##### 1. Path
 ```bash
-cd /home/kerem/Data_HDD
+cd /home/kerem/Desktop
+```
+
+##### 2. Write Speed
+```bash
 dd if=/dev/zero of=testfile bs=1G count=1 oflag=direct
+```
 
+##### 3. Read Speed
+```bash
 dd if=testfile of=/dev/null bs=1G count=1 iflag=direct
+```
 
+##### 4. Cleanup
+```bash
 rm testfile
+```
+
+### Health Test
+##### 1. Install
+```bash
+pacman -S smartmontools
+```
+
+##### 2. Health Summary
+```bash
+smartctl -H /dev/sdX
+```
+
+##### 3. Detailed Percentage
+```bash
+smartctl -H /dev/sdX
+```
+
+##### 4. Results
+```bash
+Media_Wearout_Indicator=
+100-90: Brand new/Healthy
+50-20: Old, but working
+Below 10: Critical
+
+Reallocated_Sector_Ct=
+should be 0
 ```
 
 
