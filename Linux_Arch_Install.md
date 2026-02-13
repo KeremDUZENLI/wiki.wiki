@@ -150,7 +150,7 @@ mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
 mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
 mkswap /dev/sdX3
 
-mkfs.ntfs -f /dev/sdY1 | mkfs.ntfs -c /dev/sdY1  # Slow Format & Bad-Sector Scan
+mkfs.ntfs -f /dev/sdY1 | mkfs.ntfs -cc /dev/sdY1  # Slow Format & Bad-Sector Scan
 ```
 
 ##### Encryption (optional)
