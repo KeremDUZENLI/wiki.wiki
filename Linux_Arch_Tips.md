@@ -239,8 +239,8 @@ nano /etc/fstab
 pacman -S zram-generator
 nano /etc/systemd/zram-generator.conf
 > [zram0]
-> zram-size = ram
-> compression-algorithm = lz4   # lz4 (less CPU) | zstd (high compress)
+> zram-size = 1536             # (1.5 GB x 1024 = 1536 MB)
+> compression-algorithm = lz4  # lz4 (less CPU) | zstd (high compress)
 > swap-priority = 100
 > fs-type = swap
 
