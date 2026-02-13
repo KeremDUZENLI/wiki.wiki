@@ -287,7 +287,7 @@ parted /dev/sdX --align optimal
 ```bash
 mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD1" /dev/sdX1
 
-mkfs.ntfs -c -L "HDD2" /dev/sdX1
+mkfs.ntfs -cc -L "HDD2" /dev/sdX1
 ```
 
 ##### Fstab
