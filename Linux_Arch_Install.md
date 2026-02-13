@@ -150,7 +150,7 @@ mkfs.ext4 /dev/sdX1 | mkfs.fat -F32 /dev/sdX1  # UEFI bios
 mkfs.ext4 /dev/sdX2 | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c /dev/sdX2  # Slow Format & Bad-Sector Scan
 mkswap /dev/sdX3
 
-mkfs.ntfs -f /dev/sdY1
+mkfs.ntfs -f /dev/sdY1 | mkfs.ntfs -c /dev/sdY1  # Slow Format & Bad-Sector Scan
 ```
 
 ##### Encryption (optional)
@@ -211,7 +211,8 @@ pacstrap -K /mnt base base-devel linux linux-firmware networkmanager network-man
 ```bash
 genfstab -U -p /mnt >> /mnt/etc/fstab
 nano /mnt/etc/fstab
-> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
+> UUID=XXXX-XXXX  /SharedDisk  ntfs-3g  defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
+> UUID=XXXX-XXXX  /SharedDisk  ntfs3    defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
 ```
 
 ```bash
