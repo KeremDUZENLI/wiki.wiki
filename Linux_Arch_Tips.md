@@ -285,9 +285,11 @@ parted /dev/sdX --align optimal
 
 ##### Format the partitions
 ```bash
-mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "HDD1" /dev/sdX1
-
-mkfs.ntfs -cc -L "HDD2" /dev/sdX1
+| Format | Fast Format                         | Slow Format & Bad-Sector Scan                                                        |
+| ------ | ----------------------------------- | ------------------------------------------------------------------------------------ |
+| ext4   | mkfs.ext4 -L "Label" /dev/sdX1      | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "Label" /dev/sdX1       |
+| ntfs   | mkfs.ntfs -Q -L "Label" /dev/sdX1   | badblocks -sv /dev/sdX1 > blocks.txt && mkfs.ntfs -L "Label" -l blocks.txt /dev/sdX1 |
+| fat32  | mkfs.fat -F 32 -L "Label" /dev/sdX1 | mkfs.fat -F 32 -c -L "Label" /dev/sdX1                                               |
 ```
 
 ##### Fstab
