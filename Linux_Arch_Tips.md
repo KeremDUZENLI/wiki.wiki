@@ -265,7 +265,7 @@ localectl status                  # keyboard layout
 timedatectl status                # date/time
 ```
 
-### 5. HDD Extra
+### 5. Add Other Disks
 ##### Boot from SSD
 ```bash
 # if ntfs
@@ -298,11 +298,11 @@ lsblk -f
 
 nano /etc/fstab
 > # HDD (ext4)
-> UUID=XXXX-XXXX  /home/kerem/Data_HDD  ext4      defaults,noatime  0  2
+> UUID=XXXX-XXXX  /mnt/HDD  ext4      defaults,noatime  0  2
 
 > # HDD (ntfs)
-> UUID=XXXX-XXXX  /home/kerem/Data_PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
-> UUID=XXXX-XXXX  /home/kerem/Data_PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
+> UUID=XXXX-XXXX  /mnt/PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
+> UUID=XXXX-XXXX  /mnt/PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
 
 systemctl daemon-reload
 mount -a
@@ -310,8 +310,49 @@ mount -a
 
 ##### Permissions (ext4)
 ```bash
-chown -R kerem:users /home/kerem/Data_HDD
-chmod 755 /home/kerem/Data_HDD
+chown -R kerem:users /mnt/HDD
+chmod 755 /mnt/HDD
+```
+
+# /home/kerem/HDD >> /mnt/HDD
+### 1. Create Folders
+```bash
+mkdir -p /mnt/HDD
+mkdir -p /mnt/PS3
+```
+
+### 2. Umount Disks
+```bash
+umount /home/kerem/Data_HDD
+umount /home/kerem/Data_PS3
+```
+
+### 3. Fstab
+```bash
+lsblk -f
+
+nano /etc/fstab
+> # HDD (ext4)
+> UUID=XXXX-XXXX  /mnt/HDD  ext4      defaults,noatime  0  2
+
+> # HDD (ntfs)
+> UUID=XXXX-XXXX  /mnt/PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
+> UUID=XXXX-XXXX  /mnt/PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
+
+systemctl daemon-reload
+mount -a
+```
+
+### 4. Permissions (ext4)
+```bash
+chown -R kerem:users /mnt/HDD
+chmod 755 /mnt/HDD
+```
+
+### 5. Delete Old Folders
+```bash
+rmdir /home/kerem/Data_HDD
+rmdir /home/kerem/Data_PS3
 ```
 
 
