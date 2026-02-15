@@ -305,11 +305,11 @@ nano /etc/fstab
 > UUID=XXXX-XXXX  /home/kerem/Data_PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
 
 systemctl daemon-reload
+mount -a
 ```
 
-##### Permissions
+##### Permissions (ext4)
 ```bash
-mount -a
 chown -R kerem:users /home/kerem/Data_HDD
 chmod 755 /home/kerem/Data_HDD
 ```
