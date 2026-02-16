@@ -238,3 +238,9 @@ Add
 > Command: pactl load-module module-loopback latency_msec=1
 > "Wait" unchecked
 ```
+```bash
+# Reset
+pactl unload-module module-loopback
+alsactl init
+rm -rf ~/.config/alsa
+```
