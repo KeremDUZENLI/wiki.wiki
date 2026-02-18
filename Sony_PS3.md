@@ -144,15 +144,18 @@ Game > webMAN Installer > L1 + X (Full)
 ```
 ```bash
 Game > webMAN Games > webMAN Setup > PS3 webMAN [Setup]
-
+--------------------------------------------------
 > Enable dynamic fan control (68°C)
 > PS2 Emulator (50%)
 > CPU/RSX/FAN Chart
-> Disable content scan on startup
-
+--------------------------------------------------
 webman MOD Setup
 > /dev_usb00x (uncheck)
 > BEEP (uncheck)
+--------------------------------------------------
+> Disable content scan on startup
+> Disable multiMAN covers : ICON0.PNG
+--------------------------------------------------
 ```
 ```bash
 Game > webMAN Games > webMAN Setup > Block PSN Servers
@@ -171,8 +174,14 @@ http://192.168.1.xxx/setup.ps3
 # SETTINGS
 ### XMB
 ##### System Settings
+Settings > Date and Time Settings > Set Automatically > On
+Settings > Date and Time Settings > Date and Time > Set via Internet
+```
 ```bash
+Settings > System Settings > Automatic Update > Off
 Settings > System Settings > System Name > PS3_20xx
+Settings > System Settings > Display [What's New] > Off
+Settings > System Settings > Disc Auto-Start > Off
 ```
 
 ### Custom Firmware Tools
