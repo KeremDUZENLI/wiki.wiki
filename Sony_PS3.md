@@ -1,5 +1,5 @@
-# Sony PS3 CFW
-### 4.92 Sony PS3 Official Firmware (~197MB)
+# SONY PS3 CFW
+### 1) 4.92 Sony PS3 Official Firmware (~197MB)
 ##### Download
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
@@ -18,7 +18,7 @@ Settings > System Update > Update via Storage Media
 ```
 
 
-### Patch
+### 2) Patch
 ##### Date and Time Settings
 ```bash
 Settings > Date and Time Settings > Set Automatically > On
@@ -60,7 +60,7 @@ Turn Off the System
 ``` 
 
 
-### 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
+### 3) 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MB)
 ##### Download
 ```bash
 https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
@@ -78,7 +78,7 @@ USB (Right Port)
 Settings > System Update > Update via Storage Media
 ```
 
-# Tools
+# TOOLS
 ### IRISMAN 4.91 (~24MB)
 ##### Download
 ```bash
@@ -168,7 +168,7 @@ http://192.168.1.xxx/setup.ps3
 ```
 
 
-# Settings
+# SETTINGS
 ### XMB
 ##### System Settings
 ```bash
@@ -184,7 +184,7 @@ xai_plugin Updater [PEX/DPEX][v1.24]
 ```
 
 
-# Linux
+# LINUX
 ### USB (MBR)(FAT32)
 ```bash
 sudo umount /dev/sdb1
@@ -217,7 +217,7 @@ sudo mkfs.ntfs -c -L "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
 ```
 
 
-### Sound
+### SOUND
 ```bash
 pactl load-module module-loopback latency_msec=1
 ```
