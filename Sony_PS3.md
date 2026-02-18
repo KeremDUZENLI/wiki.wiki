@@ -189,6 +189,30 @@ Settings > Date and Time Settings > Date Format > DD/MM/YYYY
 ```
 
 ### Custom Firmware Tools
+##### Basic Tools
+```bash
+xRegistry Tools
+> PS3 Region: USA
+> DVD Region: Region 1
+> BD Region: Region A
+> DVD TV System: NTSC
+
+Fix CBOMB
+```
+
+##### Cobra Tools
+```bash
+Toggle Gameboot > Disable
+Toggle Coldboot > Original
+Toggle Coldboot Animation > Disable
+Toggle XMB Waves > Enable   # Themes
+```
+
+##### PSN Tools
+```bash
+Toggle PSN Protection > Enable
+```
+
 ##### Updates
 ```bash
 Fixes 4.92 [v1.02]
