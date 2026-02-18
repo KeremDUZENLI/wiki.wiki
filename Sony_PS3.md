@@ -200,35 +200,42 @@ xai_plugin Updater [PEX/DPEX][v1.24]
 # LINUX
 ### USB (MBR)(FAT32)
 ```bash
-sudo umount /dev/sdb1
+sudo umount /dev/sdX1
 ```
 ```bash
-sudo parted /dev/sdb
+sudo parted /dev/sdX
 > mklabel msdos
 > mkpart primary fat32 1MiB 100%
 > set 1 lba on
 > quit
 ```
 ```bash
-sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdb1     # Fast Format
-sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
+sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdX1     # Fast Format
+sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 ```
 
 ### USB (MBR)(NTFS)
 ```bash
-sudo umount /dev/sdb1
+sudo umount /dev/sdX1
 ```
 ```bash
-sudo parted /dev/sdb
+sudo parted /dev/sdX
 > mklabel msdos
 > mkpart primary ntfs 1MiB 100%
 > quit
 ```
 ```bash
-sudo mkfs.ntfs -Q -L "Verbatim" /dev/sdb1  # Fast Format
-sudo mkfs.ntfs -c -L "Verbatim" /dev/sdb1  # Slow Format & Bad-Sector Scan
+sudo mkfs.ntfs -Q -L "Verbatim" /dev/sdX1  # Fast Format
+sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 ```
 
+### IMAGE
+```bash
+pacman -S imagemagick
+```
+```bash
+magick "XXX.jpg" -resize 400x400 -define jpeg:extent=95kb "XXX.jpg"
+```
 
 ### SOUND
 ```bash
