@@ -145,12 +145,14 @@ Game > webMAN Installer > L1 + X (Full)
 ```bash
 Game > webMAN Games > webMAN Setup > PS3 webMAN [Setup]
 --------------------------------------------------
+Scan for content
+> /dev_usb00x (uncheck)
+--------------------------------------------------
 > Enable dynamic fan control (68°C)
 > PS2 Emulator (50%)
 > CPU/RSX/FAN Chart
 --------------------------------------------------
 webman MOD Setup
-> /dev_usb00x (uncheck)
 > BEEP (uncheck)
 --------------------------------------------------
 > Disable content scan on startup
