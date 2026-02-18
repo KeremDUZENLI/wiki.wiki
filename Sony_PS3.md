@@ -176,14 +176,16 @@ http://192.168.1.xxx/setup.ps3
 # SETTINGS
 ### XMB
 ##### System Settings
-Settings > Date and Time Settings > Set Automatically > On
-Settings > Date and Time Settings > Date and Time > Set via Internet
-```
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > System Name > PS3_20xx
 Settings > System Settings > Display [What's New] > Off
 Settings > System Settings > Disc Auto-Start > Off
+```
+```bash
+Settings > Date and Time Settings > Date and Time > Set via Internet
+Settings > Date and Time Settings > Set Automatically > On
+Settings > Date and Time Settings > Date Format > DD/MM/YYYY
 ```
 
 ### Custom Firmware Tools
