@@ -356,6 +356,18 @@ pacman -S imagemagick
 magick "XXX.jpg" -resize 400x400 -define jpeg:extent=95kb "XXX.jpg"
 ```
 
+### FileZilla
+```bash
+pacman -S filezilla
+```
+```bash
+Host: 192.168.1.XXX
+Username:
+Password:
+Port: 21
+Quickconnect
+```
+
 ### SOUND
 ```bash
 pactl load-module module-loopback latency_msec=1
