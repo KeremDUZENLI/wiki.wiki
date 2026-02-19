@@ -154,6 +154,7 @@ Scan for content
 --------------------------------------------------
 webman MOD Setup
 > BEEP (uncheck)
+> Disable startup notification of WebMAN on the XMB (check)
 --------------------------------------------------
 > Disable content scan on startup
 > Disable multiMAN covers : ICON0.PNG
@@ -201,7 +202,12 @@ overlay:
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
         showPlayTime: On
+```
+```bash
+create 'boot_plugins.txt'
+> /dev_hdd0/tmp/wm_res/VshFpsCounter.sprx
 
+move '/dev_hdd0/'
 ```
 
 ##### Shortcuts
