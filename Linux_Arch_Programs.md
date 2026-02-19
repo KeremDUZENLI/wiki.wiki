@@ -100,6 +100,7 @@ pacman -S python-pip        # pip --version
 pacman -S python-black      # formatter
 pacman -S go                # go version
 
+pacman -S lximage-qt        # image
 pacman -S okular            # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
 pacman -S zip unzip         # zip myarchive.zip file1.txt file2.doc
 
