@@ -244,6 +244,7 @@ Font > Rounded
 Date and Time > Set via Internet
 Set Automatically > On
 Date Format > DD/MM/YYYY
+Time Format > 12-Hour Clock
 ```
 
 ### Custom Firmware Tools
@@ -290,12 +291,13 @@ Dump ERK        # hard drive password
 
 ##### CEX2DEX Tools
 ```bash
-Firmware: 4.92 CEX
-IDPS: Original
-TargetID: CEX
-VSH: CEX
-XMB Host: CEX
-Debug Settings: CEX
+Show Information
+> Firmware: 4.92 CEX
+> IDPS: Original
+> TargetID: CEX
+> VSH: CEX
+> XMB Host: CEX
+> Debug Settings: CEX
 ```
 
 ##### Service Tools
