@@ -186,7 +186,7 @@ overlay:
         showClockSpeeds: On
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
-        showPlayTime: On
+        showPlayTime: Off
 
       game:
         position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
@@ -201,6 +201,7 @@ overlay:
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
         showPlayTime: On
+
 ```
 
 ##### Shortcuts
