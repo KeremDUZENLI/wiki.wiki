@@ -359,7 +359,7 @@ pacman -S imagemagick
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 
-### FileZilla
+### FILEZILLA
 ```bash
 pacman -S filezilla
 ```
