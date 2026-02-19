@@ -166,7 +166,7 @@ Game > webMAN Games > webMAN Setup > Block PSN Servers
 
 ##### WEB
 ```bash
-http://192.168.1.xxx/setup.ps3
+http://192.168.1.XXX/setup.ps3
 ```
 ```bash
 # edit [/dev_hdd0/tmp/wm_res/VshFpsCounter.yaml]
