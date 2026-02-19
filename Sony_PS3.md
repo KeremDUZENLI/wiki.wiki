@@ -160,6 +160,9 @@ webman MOD Setup
 > Disable content scan on startup
 > Disable multiMAN covers : ICON0.PNG
 --------------------------------------------------
+XMB/In-Game PAD SHORTCUTS
+> GAME MENU : START / L2+R2 (uncheck)
+--------------------------------------------------
 ```
 ```bash
 Game > webMAN Games > webMAN Setup > Block PSN Servers
@@ -246,6 +249,11 @@ Date and Time > Set via Internet
 Set Automatically > On
 Date Format > DD/MM/YYYY
 Time Format > 12-Hour Clock
+```
+
+##### Network Settings
+```bash
+Internet Connection Settings
 ```
 
 ### Custom Firmware Tools
@@ -370,6 +378,11 @@ Username: XXX
 Password: XXX
 Port: 21
 Quickconnect
+```
+
+### LAN
+```bash
+
 ```
 
 ### SOUND
