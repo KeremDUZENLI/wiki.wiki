@@ -356,7 +356,7 @@ sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 pacman -S imagemagick
 ```
 ```bash
-magick "XXX.jpg" -resize 400x400 -define jpeg:extent=95kb "XXX.jpg"
+magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 
 ### FileZilla
