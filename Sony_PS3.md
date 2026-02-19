@@ -212,9 +212,11 @@ move it to '/dev_hdd0/'
 
 ##### Shortcuts
 ```bash
-SELECT + START   = Tempereture
+SELECT + START   = System Info
+SELECT + L3      = Refresh XML
 L3 + R3          = FPS
-R2 + L2 + CIRCLE = File Manager
+
+L2 + R2 + CIRCLE = File Manager
 R2 + TRIANGLE    = Disable Syscalls 
 ```
 
