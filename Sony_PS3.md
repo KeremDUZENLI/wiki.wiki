@@ -381,8 +381,39 @@ Quickconnect
 ```
 
 ### LAN
+##### PC
 ```bash
+# CHECK IP
+ip link
+```
+```bash
+# TO ACTIVATE
+nmcli connection add type ethernet ifname enp0s25 con-name "PS3_Direct" ip4 10.1.1.1/24
 
+nmcli connection up "PS3_Direct"
+```
+```bash
+# TO DELETE
+nmcli connection delete "PS3_Direct"
+```
+
+##### PS3
+```bash
+IP Address     : 10.1.1.2
+Subnet Mask    : 255.255.255.0
+Default Router : 10.1.1.1
+Primary DNS    : 10.1.1.1
+Secondary DNS  : (Leave blank)
+UPnP           : Disable
+```
+
+##### FILEZILLA
+```bash
+Host     : 10.1.1.2
+Username : XXX
+Password : XXX
+Port     : 21
+Quickconnect
 ```
 
 ### SOUND
