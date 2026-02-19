@@ -213,6 +213,17 @@ Toggle XMB Waves > Enable   # Themes
 Toggle PSN Protection > Enable
 ```
 
+##### Account Tools
+```bash
+# offline mode
+Create accountID
+Activate account
+
+# online mode
+Remove accountID
+Disable account
+```
+
 ##### Updates
 ```bash
 Fixes 4.92 [v1.02]
