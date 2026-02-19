@@ -162,14 +162,53 @@ webman MOD Setup
 ```bash
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 ```
+
+##### WEB
+```bash
+http://192.168.1.xxx/setup.ps3
+```
+```bash
+# edit [/dev_hdd0/tmp/wm_res/VshFpsCounter.yaml]
+
+version: 3
+overlay:
+    displayMode: XMB_GAME # Available options XMB_GAME, XMB, GAME 
+    type:
+      xmb:
+        position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+        showFPS: On
+        showCpuInfo: On
+        showGpuInfo: On
+        showRamInfo: On
+        showFanSpeed: On
+        showFirmware: On
+        showAppName: Off
+        showClockSpeeds: On
+        temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
+        textSize: 12.0
+        showPlayTime: Off
+
+      game:
+        position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+        showFPS: On
+        showCpuInfo: On
+        showGpuInfo: On
+        showRamInfo: Off
+        showFanSpeed: On
+        showFirmware: Off
+        showAppName: On
+        showClockSpeeds: On
+        temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
+        textSize: 12.0
+        showPlayTime: On
+```
+
+##### Shortcuts
 ```bash
 SELECT + START   = Tempereture
 L3 + R3          = FPS
 R2 + L2 + CIRCLE = File Manager
 R2 + TRIANGLE    = Disable Syscalls 
-```
-```bash
-http://192.168.1.xxx/setup.ps3
 ```
 
 
