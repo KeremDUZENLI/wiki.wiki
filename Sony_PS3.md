@@ -155,6 +155,7 @@ Scan for content
 webman MOD Setup
 > BEEP (uncheck)
 > Disable startup notification of WebMAN on the XMB (check)
+> Pwd: XXX
 --------------------------------------------------
 > Disable content scan on startup
 > Disable multiMAN covers : ICON0.PNG
@@ -365,8 +366,8 @@ pacman -S filezilla
 ```
 ```bash
 Host: 192.168.1.XXX
-Username:
-Password:
+Username: XXX
+Password: XXX
 Port: 21
 Quickconnect
 ```
