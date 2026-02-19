@@ -214,18 +214,28 @@ R2 + TRIANGLE    = Disable Syscalls
 
 
 # SETTINGS
-### XMB
+### Settings
 ##### System Settings
 ```bash
-Settings > System Settings > Automatic Update > Off
-Settings > System Settings > System Name > PS3_20xx
-Settings > System Settings > Display [What's New] > Off
-Settings > System Settings > Disc Auto-Start > Off
+Automatic Update > Off
+System Name > PS3_20xx
+Display [What's New] > Off
+Disc Auto-Start > Off
 ```
+
+##### Theme Settings
 ```bash
-Settings > Date and Time Settings > Date and Time > Set via Internet
-Settings > Date and Time Settings > Set Automatically > On
-Settings > Date and Time Settings > Date Format > DD/MM/YYYY
+Theme > Classic
+Color > ...
+Background > Classic
+Font > Rounded
+```
+
+##### Date and Time Settings
+```bash
+Date and Time > Set via Internet
+Set Automatically > On
+Date Format > DD/MM/YYYY
 ```
 
 ### Custom Firmware Tools
