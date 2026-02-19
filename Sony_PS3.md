@@ -224,11 +224,38 @@ Remove accountID
 Disable account
 ```
 
+##### Dump Tools
+```bash
+Clean Log File  # optional
+Dump ERK        # hard drive password
+```
+
+##### CEX2DEX Tools
+```bash
+Firmware: 4.92 CEX
+IDPS: Original
+TargetID: CEX
+VSH: CEX
+XMB Host: CEX
+Debug Settings: CEX
+```
+
+##### Service Tools
+```bash
+Advanced Service Tools
+> Toogle HDD Space  # %8 extra total space
+```
+
 ##### Updates
 ```bash
 Fixes 4.92 [v1.02]
 PS1/PS2 EMU Updater Cobra [v1.0]
 xai_plugin Updater [PEX/DPEX][v1.24]
+```
+
+##### Factory Reset
+```bash
+/dev_flash2/etc/xRegistry.sys  # delete
 ```
 
 
