@@ -205,6 +205,7 @@ overlay:
 ```
 ```bash
 create 'boot_plugins.txt'
+> /dev_hdd0/plugins/webftp_server.sprx
 > /dev_hdd0/tmp/wm_res/VshFpsCounter.sprx
 
 move '/dev_hdd0/'
