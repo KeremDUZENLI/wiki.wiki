@@ -202,13 +202,12 @@ overlay:
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
         showPlayTime: On
+
 ```
 ```bash
-create 'boot_plugins.txt'
-> /dev_hdd0/plugins/webftp_server.sprx
-> /dev_hdd0/tmp/wm_res/VshFpsCounter.sprx
+printf "/dev_hdd0/plugins/webftp_server.sprx\n/dev_hdd0/tmp/wm_res/VshFpsCounter.sprx\n" > boot_plugins.txt
 
-move '/dev_hdd0/'
+move it to '/dev_hdd0/'
 ```
 
 ##### Shortcuts
