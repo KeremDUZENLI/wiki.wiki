@@ -181,22 +181,22 @@ overlay:
         showGpuInfo: On
         showRamInfo: On
         showFanSpeed: On
-        showFirmware: On
+        showFirmware: Off
         showAppName: Off
         showClockSpeeds: On
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
-        showPlayTime: Off
+        showPlayTime: On
 
       game:
         position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
         showFPS: On
         showCpuInfo: On
         showGpuInfo: On
-        showRamInfo: Off
+        showRamInfo: On
         showFanSpeed: On
         showFirmware: Off
-        showAppName: On
+        showAppName: Off
         showClockSpeeds: On
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
