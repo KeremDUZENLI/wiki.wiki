@@ -162,7 +162,8 @@ sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 
 ### IMAGE
 ```bash
-pacman -S imagemagick
+pacman -S imagemagick  # resize
+pacman -S gthumb       # crop
 ```
 ```bash
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
