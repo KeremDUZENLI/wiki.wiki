@@ -373,6 +373,9 @@ magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 pacman -S filezilla
 ```
 ```bash
+Edit > Settings > Transfers > Maximum simultaneous transfers: 1
+```
+```bash
 Host: 192.168.1.XXX
 Username: XXX
 Password: XXX
@@ -403,7 +406,9 @@ IP Address     : 10.1.1.2
 Subnet Mask    : 255.255.255.0
 Default Router : 10.1.1.1
 Primary DNS    : 10.1.1.1
-Secondary DNS  : (Leave blank)
+Secondary DNS  : 0.0.0.0
+MTU            : Automatic
+Proxy Server   : Do Not Use
 UPnP           : Disable
 ```
 
