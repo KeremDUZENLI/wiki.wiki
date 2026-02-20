@@ -75,12 +75,15 @@ rm -rf ~/.cache/xxx
 pacman -S pacman-contrib
 ```
 ```bash
-paccache -ruk0        # Remove all cache from uninstalled packages
-paccache -rk0         # Remove all recent versions per packages
+paccache -ruk0         # Remove all cache from uninstalled packages
+paccache -rk0          # Remove all recent versions per packages
 ```
 ```bash
-yay -Sc                    # Cleans old cached package versions and builds
-rm -rf ~/.cache/yay/*      # Purge build/source files
+yay -Sc                # Cleans old cached package versions and builds
+rm -rf ~/.cache/yay/*  # Purge build/source files
+```
+```bash
+pacman -Syyu gthumb    # Refresh all package databases
 ```
 
 ### Purge Leftovers
