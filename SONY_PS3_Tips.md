@@ -217,7 +217,7 @@ Port     : 21
 Quickconnect
 ```
 
-##### Reset
+##### RESET
 ```bash
 nmcli connection delete "PS3_Direct"
 ```
@@ -245,7 +245,7 @@ Add
 > "Wait" unchecked
 ```
 
-##### Reset
+##### RESET
 ```bash
 pactl unload-module module-loopback
 alsactl init
