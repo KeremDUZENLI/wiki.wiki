@@ -168,6 +168,28 @@ pacman -S imagemagick
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 
+### PSX
+##### Download
+```bash
+git clone https://github.com/putnam/binmerge
+```
+```bash
+cd binmerge
+chmod +x binmerge
+```
+```bash
+sudo mv binmerge /usr/local/bin/
+```
+```bash
+cd ..
+rm -rf binmerge
+```
+
+##### Merge
+```bash
+binmerge 'XXX.cue' 'XXX_Merged'
+```
+
 ### FILEZILLA
 ```bash
 pacman -S filezilla
