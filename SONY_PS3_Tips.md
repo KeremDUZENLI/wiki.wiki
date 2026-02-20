@@ -72,12 +72,14 @@ Toggle PSN Protection > Enable
 
 
 ### Account Tools
+##### Offline
 ```bash
-# offline mode
 Create accountID
 Activate account
+```
 
-# online mode
+##### Online
+```bash
 Remove accountID
 Disable account
 ```
@@ -189,14 +191,9 @@ ip link
 ip route
 ```
 ```bash
-# TO ACTIVATE
 nmcli connection add type ethernet ifname enp0s25 con-name "PS3_Direct" ip4 10.1.1.1/24
 
 nmcli connection up "PS3_Direct"
-```
-```bash
-# TO DELETE
-nmcli connection delete "PS3_Direct"
 ```
 
 ##### PS3
@@ -220,6 +217,12 @@ Port     : 21
 Quickconnect
 ```
 
+##### Reset
+```bash
+nmcli connection delete "PS3_Direct"
+```
+
+
 ### SOUND
 ```bash
 pactl load-module module-loopback latency_msec=1
@@ -241,8 +244,9 @@ Add
 > Command: pactl load-module module-loopback latency_msec=1
 > "Wait" unchecked
 ```
+
+##### Reset
 ```bash
-# Reset
 pactl unload-module module-loopback
 alsactl init
 rm -rf ~/.config/alsa
