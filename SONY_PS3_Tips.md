@@ -88,7 +88,8 @@ Disable account
 ### Dump Tools
 ```bash
 Clean Log File  # optional
-Dump ERK        # hard drive password
+Dump Flash      # dump.bin (16MiB)
+Dump ERK        # eid_root_key (hard drive password)
 ```
 
 
