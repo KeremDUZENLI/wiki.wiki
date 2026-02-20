@@ -1,0 +1,249 @@
+# Settings
+### System Settings
+```bash
+Automatic Update > Off
+System Name > PS3_20xx
+Display [What's New] > Off
+Disc Auto-Start > Off
+```
+
+
+### Theme Settings
+```bash
+Theme > Classic
+Color > ...
+Background > Classic
+Font > Rounded
+```
+
+
+### Date and Time Settings
+```bash
+Date and Time > Set via Internet
+Set Automatically > On
+Date Format > DD/MM/YYYY
+Time Format > 12-Hour Clock
+```
+
+
+### Network Settings
+```bash
+Internet Connection Settings > Custom > Wireless > Scan
+Ip Address Setting > Manual
+
+IP Address     : 192.168.1.XXX
+Subnet Mask    : 255.255.255.0
+Default Router : 192.168.1.254  # ip route
+Primary DNS    : 94.140.14.14   # AdGuard DNS - Primary
+Secondary DNS  : 94.140.14.15   # AdGuard DNS - Secondary
+MTU            : Automatic
+Proxy Server   : Do Not Use
+UPnP           : Enable
+```
+
+
+
+# Custom Firmware Tools
+### Basic Tools
+```bash
+xRegistry Tools
+> PS3 Region: USA
+> DVD Region: Region 1
+> BD Region: Region A
+> DVD TV System: NTSC
+
+Fix CBOMB
+```
+
+
+### Cobra Tools
+```bash
+Toggle Gameboot > Disable
+Toggle Coldboot > Original
+Toggle Coldboot Animation > Disable
+Toggle XMB Waves > Enable   # Themes
+```
+
+
+### PSN Tools
+```bash
+Toggle PSN Protection > Enable
+```
+
+
+### Account Tools
+```bash
+# offline mode
+Create accountID
+Activate account
+
+# online mode
+Remove accountID
+Disable account
+```
+
+
+### Dump Tools
+```bash
+Clean Log File  # optional
+Dump ERK        # hard drive password
+```
+
+
+### CEX2DEX Tools
+```bash
+Show Information
+> Firmware: 4.92 CEX
+> IDPS: Original
+> TargetID: CEX
+> VSH: CEX
+> XMB Host: CEX
+> Debug Settings: CEX
+```
+
+
+### Service Tools
+```bash
+Advanced Service Tools
+> Toogle HDD Space  # %8 extra total space
+```
+
+
+### Updates
+```bash
+Fixes 4.92 [v1.02]
+PS1/PS2 EMU Updater Cobra [v1.0]
+xai_plugin Updater [PEX/DPEX][v1.24]
+```
+
+
+### Factory Reset
+```bash
+/dev_flash2/etc/xRegistry.sys  # delete
+```
+
+
+
+# Linux
+### USB (MBR)(FAT32)
+```bash
+sudo umount /dev/sdX1
+```
+```bash
+sudo parted /dev/sdX
+> mklabel msdos
+> mkpart primary fat32 1MiB 100%
+> set 1 lba on
+> quit
+```
+```bash
+sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdX1     # Fast Format
+sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
+```
+
+### USB (MBR)(NTFS)
+```bash
+sudo umount /dev/sdX1
+```
+```bash
+sudo parted /dev/sdX
+> mklabel msdos
+> mkpart primary ntfs 1MiB 100%
+> quit
+```
+```bash
+sudo mkfs.ntfs -Q -L "Verbatim" /dev/sdX1  # Fast Format
+sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
+```
+
+### IMAGE
+```bash
+pacman -S imagemagick
+```
+```bash
+magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
+```
+
+### FILEZILLA
+```bash
+pacman -S filezilla
+```
+```bash
+Edit > Settings > Transfers > Maximum simultaneous transfers: 1
+```
+```bash
+Host: 192.168.1.XXX
+Username: XXX
+Password: XXX
+Port: 21
+Quickconnect
+```
+
+### LAN
+##### PC
+```bash
+# CHECK IP
+ip link
+
+# Check IP Route
+ip route
+```
+```bash
+# TO ACTIVATE
+nmcli connection add type ethernet ifname enp0s25 con-name "PS3_Direct" ip4 10.1.1.1/24
+
+nmcli connection up "PS3_Direct"
+```
+```bash
+# TO DELETE
+nmcli connection delete "PS3_Direct"
+```
+
+##### PS3
+```bash
+IP Address     : 10.1.1.2
+Subnet Mask    : 255.255.255.0
+Default Router : 10.1.1.1
+Primary DNS    : 10.1.1.1
+Secondary DNS  : 0.0.0.0
+MTU            : Automatic
+Proxy Server   : Do Not Use
+UPnP           : Disable
+```
+
+##### FILEZILLA
+```bash
+Host     : 10.1.1.2
+Username : XXX
+Password : XXX
+Port     : 21
+Quickconnect
+```
+
+### SOUND
+```bash
+pactl load-module module-loopback latency_msec=1
+```
+```bash
+alsamixer
+```
+```bash
+Line = 40%
+Line Boost = 0%
+Line Out = 100%
+# Monitor = 100%
+```
+```bash
+LXQt Settings > Session Settings
+Autostart
+Add
+> Name: PS3 Audio
+> Command: pactl load-module module-loopback latency_msec=1
+> "Wait" unchecked
+```
+```bash
+# Reset
+pactl unload-module module-loopback
+alsactl init
+rm -rf ~/.config/alsa
+```
