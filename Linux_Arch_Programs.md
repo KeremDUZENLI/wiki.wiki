@@ -102,7 +102,10 @@ pacman -S go                # go version
 
 pacman -S lximage-qt        # image
 pacman -S okular            # echo "application/pdf=okularApplication_pdf.desktop" >> ~/.config/mimeapps.list
+
 pacman -S zip unzip         # zip myarchive.zip file1.txt file2.doc
+pacman -S p7zip unrar       # which 7z
+pacman -S lxqt-archiver
 
 pacman -S texlive
 pacman -S texstudio
@@ -116,6 +119,23 @@ pacman -S blender
 ```bash
 yay -S neofetch
 yay -S google-chrome
+```
+
+### git
+##### peazip
+```bash
+git clone https://aur.archlinux.org/peazip-qt-bin.git
+cd peazip-qt-bin
+makepkg -si
+```
+```bash
+cd ..
+rm -rf peazip-qt-bin
+```
+
+### servers
+```bash
+pacman -Syyu gthumb    # Refresh all package databases
 ```
 
 
