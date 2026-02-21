@@ -246,6 +246,13 @@ picom &
 nano /etc/xdg/openbox/rc.xml
 ```
 ```bash
+<desktops>
+  <number>1</number>
+  <names>
+    <name>Desktop 1</name>
+  </names>
+</desktops>
+
 <keyboard>
   <!-- Define the key to quit chain mode -->
   <chainQuitKey>Escape</chainQuitKey>
