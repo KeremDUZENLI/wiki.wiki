@@ -263,6 +263,27 @@ pacman -S gthumb       # crop
 ```bash
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
+```bash
+find /mnt/PS3 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
+  # Get the folder path and the file name without the extension
+  dir=$(dirname "$img")
+  filename=$(basename "$img")
+  basename="${filename%.*}"
+  
+  # Set the output to always be a lowercase .jpg
+  out="$dir/$basename.jpg"
+  
+  # Run your optimization command
+  magick "$img" -resize 300x300 -define jpeg:extent=90kb "$out"
+  
+  # If the original file wasn't a lowercase .jpg (like a .png or .JPG), delete it
+  if [ "$img" != "$out" ]; then
+    rm "$img"
+  fi
+  
+  echo "Optimized: $out"
+done
+```
 
 
 ### FILEZILLA
