@@ -170,7 +170,7 @@ magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 
 ### PSX
-##### Download
+##### BINMERGE
 ```bash
 git clone https://github.com/putnam/binmerge
 ```
@@ -179,17 +179,34 @@ cd binmerge
 chmod +x binmerge
 ```
 ```bash
-sudo mv binmerge /usr/local/bin/
+mv binmerge /usr/local/bin/
 ```
 ```bash
 cd ..
 rm -rf binmerge
 ```
-
-##### Merge
 ```bash
-binmerge 'XXX.cue' 'XXX_Merged'
+binmerge 'Disc.cue' 'Disc_Merged'
 ```
+
+##### POP-FE
+```bash
+pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
+pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
+```
+```bash
+git clone https://github.com/sahlberg/pop-fe
+mv pop-fe /opt/
+```
+```bash
+chmod +x /opt/pop-fe/pop-fe.py
+ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
+```
+```bash
+# GUI
+python /opt/pop-fe/pop-fe-ps3.py
+```
+
 
 ### FILEZILLA
 ```bash
