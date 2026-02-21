@@ -82,9 +82,7 @@ paccache -rk0          # Remove all recent versions per packages
 yay -Sc                # Cleans old cached package versions and builds
 rm -rf ~/.cache/yay/*  # Purge build/source files
 ```
-```bash
-pacman -Syyu gthumb    # Refresh all package databases
-```
+
 
 ### Purge Leftovers
 ```bash
