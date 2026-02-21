@@ -188,6 +188,10 @@ rm -rf binmerge
 ```bash
 binmerge 'Disc.cue' 'Disc_Merged'
 ```
+```bash
+# if later change names manually
+for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
+```
 
 ##### POP-FE
 ```bash
@@ -205,6 +209,9 @@ ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
 ```bash
 # GUI
 python /opt/pop-fe/pop-fe-ps3.py
+```
+```bash
+pop-fe --psp-dir . "Disc 1.cue" "Disc 2.cue"
 ```
 
 
