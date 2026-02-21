@@ -128,47 +128,7 @@ xai_plugin Updater [PEX/DPEX][v1.24]
 
 
 
-# Linux
-### USB (MBR)(FAT32)
-```bash
-sudo umount /dev/sdX1
-```
-```bash
-sudo parted /dev/sdX
-> mklabel msdos
-> mkpart primary fat32 1MiB 100%
-> set 1 lba on
-> quit
-```
-```bash
-sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdX1     # Fast Format
-sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
-```
-
-### USB (MBR)(NTFS)
-```bash
-sudo umount /dev/sdX1
-```
-```bash
-sudo parted /dev/sdX
-> mklabel msdos
-> mkpart primary ntfs 1MiB 100%
-> quit
-```
-```bash
-sudo mkfs.ntfs -Q -L "Verbatim" /dev/sdX1  # Fast Format
-sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
-```
-
-### IMAGE
-```bash
-pacman -S imagemagick  # resize
-pacman -S gthumb       # crop
-```
-```bash
-magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
-```
-
+# Emulators
 ### PSX
 ##### BINMERGE
 ```bash
@@ -231,6 +191,80 @@ python /opt/pop-fe/pop-fe-ps3.py
 ```
 
 
+
+# Linux
+### USB (MBR)(FAT32)
+```bash
+sudo umount /dev/sdX1
+```
+```bash
+sudo parted /dev/sdX
+> mklabel msdos
+> mkpart primary fat32 1MiB 100%
+> set 1 lba on
+> quit
+```
+```bash
+sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdX1     # Fast Format
+sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
+```
+
+### USB (MBR)(NTFS)
+```bash
+sudo umount /dev/sdX1
+```
+```bash
+sudo parted /dev/sdX
+> mklabel msdos
+> mkpart primary ntfs 1MiB 100%
+> quit
+```
+```bash
+sudo mkfs.ntfs -Q -L "Verbatim" /dev/sdX1  # Fast Format
+sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
+```
+
+### SOUND
+```bash
+pactl load-module module-loopback latency_msec=1
+```
+```bash
+alsamixer
+```
+```bash
+Line = 40%
+Line Boost = 0%
+Line Out = 100%
+# Monitor = 100%
+```
+```bash
+LXQt Settings > Session Settings
+Autostart
+Add
+> Name: PS3 Audio
+> Command: pactl load-module module-loopback latency_msec=1
+> "Wait" unchecked
+```
+
+##### RESET
+```bash
+pactl unload-module module-loopback
+alsactl init
+rm -rf ~/.config/alsa
+```
+
+
+# File Transfer
+### IMAGE
+```bash
+pacman -S imagemagick  # resize
+pacman -S gthumb       # crop
+```
+```bash
+magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
+```
+
+
 ### FILEZILLA
 ```bash
 pacman -S filezilla
@@ -245,6 +279,7 @@ Password: XXX
 Port: 21
 Quickconnect
 ```
+
 
 ### LAN
 ##### PC
@@ -285,34 +320,4 @@ Quickconnect
 ##### RESET
 ```bash
 nmcli connection delete "PS3_Direct"
-```
-
-
-### SOUND
-```bash
-pactl load-module module-loopback latency_msec=1
-```
-```bash
-alsamixer
-```
-```bash
-Line = 40%
-Line Boost = 0%
-Line Out = 100%
-# Monitor = 100%
-```
-```bash
-LXQt Settings > Session Settings
-Autostart
-Add
-> Name: PS3 Audio
-> Command: pactl load-module module-loopback latency_msec=1
-> "Wait" unchecked
-```
-
-##### RESET
-```bash
-pactl unload-module module-loopback
-alsactl init
-rm -rf ~/.config/alsa
 ```
