@@ -248,9 +248,10 @@ nano /etc/xdg/openbox/rc.xml
 ```bash
 <desktops>
   <number>1</number>
+  <firstdesk>1</firstdesk>
   <names>
-    <name>Desktop 1</name>
   </names>
+  <popupTime>0</popupTime>
 </desktops>
 
 <keyboard>
