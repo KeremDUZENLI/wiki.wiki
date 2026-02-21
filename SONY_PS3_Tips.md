@@ -207,10 +207,6 @@ chmod +x /opt/pop-fe/pop-fe.py
 ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
 ```
 ```bash
-# GUI
-python /opt/pop-fe/pop-fe-ps3.py
-```
-```bash
 pop-fe --psp-dir . \
 --title "XXX" \
 --game_id "SLUS00000" \
@@ -228,6 +224,10 @@ pop-fe --psp-dir . \
 --game_id "SLUS00000" \
 "Disc 1/Disc 1.cue" \
 "Disc 2/Disc 2.cue"
+```
+```bash
+# GUI
+python /opt/pop-fe/pop-fe-ps3.py
 ```
 
 
