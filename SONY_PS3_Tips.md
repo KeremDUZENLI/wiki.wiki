@@ -186,7 +186,7 @@ cd ..
 rm -rf binmerge
 ```
 ```bash
-binmerge 'Disc.cue' 'Disc_Merged'
+binmerge 'Disc1.cue' 'Disc1_Merged'
 ```
 ```bash
 # if later change names manually
@@ -211,7 +211,23 @@ ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
 python /opt/pop-fe/pop-fe-ps3.py
 ```
 ```bash
-pop-fe --psp-dir . "Disc 1.cue" "Disc 2.cue"
+pop-fe --psp-dir . \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc1.cue" \
+"Disc2.cue"
+```
+```bash
+# struct.error: 'I'
+mkdir -p binmerge
+ln -s /usr/local/bin/binmerge binmerge/binmerge
+chmod +x binmerge/binmerge
+
+pop-fe --psp-dir . \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc 1/Disc 1.cue" \
+"Disc 2/Disc 2.cue"
 ```
 
 
