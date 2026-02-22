@@ -127,11 +127,14 @@ XMB/In-Game PAD SHORTCUTS
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 
 Game > webMAN Games > webMAN Setup > Update webMAN MOD
-> PS2 CONFIG Database
-> PSP Minis Launcher
-> PSP Remasters Launcher
-> multiMAN MOD  # mmCM > Settings > Theme Audio > Disable
-> IRISMAN       # Game > IRISMAN v4.91 > Start > Tools > File Manager
+> prepISO 1.33           # NTFS read
+> PS2 CONFIG Database    # PS2 emulator configs
+> PSP Minis Launcher     # PSP emulator standard
+> PSP Remasters Launcher # PSP emulator stronger
+> multiMAN MOD           # mmCM > Settings > Theme Audio > Disable
+> IRISMAN                # Game > IRISMAN v4.91 > Start > Tools > File Manager
+> Apollo Save Tool MOD   # Game save files
+> Artemis GUI [Cheats]   # Game cheats
 ```
 
 ### WEB
