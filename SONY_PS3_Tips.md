@@ -286,6 +286,59 @@ done
 ```
 
 
+### DKEY
+```bash
+pacman -S rust
+```
+```bash
+git clone https://github.com/Redrrx/ps3dec.git
+```
+```bash
+cd ps3dec
+cargo build --release
+```
+```bash
+cp target/release/ps3decrs /usr/local/bin/ps3dec
+```
+```bash
+cd ..
+rm -rf ps3dec
+```
+```bash
+ps3dec "XXX.iso" --output-name "XXX_dec.iso" --dk "32_CHAR_DKEY"
+```
+```bash
+for keyfile in *.dkey; do
+    basename="${keyfile%.dkey}"
+    isofile="${basename}.iso"
+    dec_isofile="${basename}_dec.iso"
+
+    if [ ! -f "$isofile" ]; then
+        continue
+    fi
+
+    echo "======================================"
+    echo "Starting decryption: $isofile"
+    
+    # Read the key securely
+    key=$(cat "$keyfile" | tr -d '\n' | tr -d '\r')
+    
+    # Your preferred order: ISO first, then the output name, then the key
+    ps3dec "$isofile" --output_name "$dec_isofile" --dk "$key"
+    
+    # Clean up and rename if successful
+    if [ -f "$dec_isofile" ]; then
+        echo "Success! Deleting encrypted ISO and key file..."
+        rm "$isofile" "$keyfile"
+        mv "$dec_isofile" "$isofile"
+        echo "Finished: $isofile"
+    else
+        echo "ERROR: Decryption failed for $isofile."
+    fi
+done
+```
+
+
 ### FILEZILLA
 ```bash
 pacman -S filezilla
