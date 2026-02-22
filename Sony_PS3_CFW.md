@@ -105,7 +105,12 @@ Game > webMAN Installer > L1 + X (Full)
 Game > webMAN Games > webMAN Setup > PS3 webMAN [Setup]
 --------------------------------------------------
 Scan for content
-> /dev_usb00x (uncheck)
+> /dev_ntfs
+> PLAYSTATION3 (/app_home, GAMEI)
+> PLAYSTATION2 (Auto CONFIG)
+> PLAYSTATION  (ps1_netemu, ps1_bios.bin)
+> PLAYSTATIONPORTABLE
+> ROMS  
 --------------------------------------------------
 > Enable dynamic fan control (68°C)
 > PS2 Emulator (50%)
