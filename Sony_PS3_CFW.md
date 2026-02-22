@@ -122,7 +122,7 @@ webman MOD Setup
 > Pwd: XXX
 --------------------------------------------------
 > Disable content scan on startup
-> Disable multiMAN covers : ICON0.PNG
+> PARAM.SFO > Info : Path + ID
 --------------------------------------------------
 XMB/In-Game PAD SHORTCUTS
 > GAME MENU : START / L2+R2 (uncheck)
