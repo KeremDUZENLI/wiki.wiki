@@ -1,16 +1,16 @@
 # 1- 4.92 Sony PS3 Official Firmware (~197MiB)
-##### Download
+### Download
 ```bash
 http://dus01.ps3.update.playstation.net/update/ps3/image/us/2025_0305_c179ad173bbc08b55431d30947725a4b/PS3UPDAT.PUP
 ```
 
-##### PC
+### PC
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
-##### PS3
+### PS3
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
@@ -19,42 +19,42 @@ Settings > System Update > Update via Storage Media
 
 
 # 2- Patch (7MiB)
-##### Date and Time Settings
+### Date and Time Settings
 ```bash
 Settings > Date and Time Settings > Set Automatically > On
 Settings > Date and Time Settings > Date and Time > Set via Internet
 ```
 
-##### System Settings
+### System Settings
 ```bash
 Settings > System Settings > Automatic Update > Off
 Settings > System Settings > Display [What's New] > Off
 ```
 
-##### Internet Browser
+### Internet Browser
 ```bash
 Internet Browser > Tools > Confirm Browser Close > Off
 Internet Browser > Tools > Home Page > Use Blank Page
 Internet Browser > Tools > Delete...
 ```
 
-##### Internet
+### Internet
 ```bash
 https://ps3toolset.com
 ```
 
-##### Flash Memory [dump.bin] (16MiB)
+### Flash Memory [dump.bin] (16MiB)
 ```bash
 System Manager > Flash Memory > Save Flash Memory Backup > /dev_usb000
 ```
 
-##### Flash Memory Patch [nofsm_patch_492.bin] (7MiB)
+### Flash Memory Patch [nofsm_patch_492.bin] (7MiB)
 ```bash
 System Manager > Flash Memory Patch > Load Patch via HTTP
 System Manager > Flash Memory Patch > Apply loaded Patch
 ```
 
-##### Reboot
+### Reboot
 ```bash
 Turn Off the System
 ``` 
@@ -62,18 +62,18 @@ Turn Off the System
 
 
 # 3- 4.92.2 Evilnat Cobra 8.5 [PEX] (~200MiB)
-##### Download
+### Download
 ```bash
 https://www.psx-place.com/threads/4-92-2-evilnat-w-cobra-v8-5-cex-pex-d-pex.39743/
 ```
 
-##### PC
+### PC
 ```bash
 USB (MBR)(FAT32)
 PS3/UPDATE/PS3UPDAT.PUP
 ```
 
-##### PS3
+### PS3
 ```bash
 USB (Right Port)
 Settings > System Update > Update via Storage Media
@@ -81,65 +81,19 @@ Settings > System Update > Update via Storage Media
 
 
 
-# 4- Tools
-### IRISMAN 4.91 (~24MiB)
-##### Download
-```bash
-https://store.brewology.com/ahomebrew.php?brewid=250
-```
-
-##### PC
-```bash
-USB (MBR)(FAT32)
-/IRISMAN 4.91.pkg
-```
-
-##### PS3
-```bash
-USB (Right Port)
-Game > Package Manager > Install Package Files > Standard > IRISMAN 4.91.pkg
-```
-```bash
-Game > IRISMAN v4.91 > Start > Tools > File Manager  # manuel copy
-Game > IRISMAN v4.91 > Game X > Copy Game > from[/dev_usb000/PS3ISO] to[/dev_hdd0/PS3ISO]
-```
-
-
-### multiMAN 4.91 (~32MiB)
-##### Download
-```bash
-https://store.brewology.com/multiman.php
-```
-
-##### PC
-```bash
-USB (MBR)(FAT32)
-/multiMAN 4.91.pkg
-```
-
-##### PS3
-```bash
-USB (Right Port)
-Game > Package Manager > Install Package Files > Standard > multiMAN 4.91.pkg
-```
-```bash
-mmCM > Settings > Theme Audio > Disable
-```
-
-
-### webMAN 1.47.48n (~14MiB)
-##### Download
+# 4- webMAN 1.47.48n (~14MiB)
+### Download
 ```bash
 https://store.brewology.com/ahomebrew.php?brewid=310
 ```
 
-##### PC
+### PC
 ```bash
 USB (MBR)(FAT32)
 /webMAN 1.47.48n.pkg
 ```
 
-##### PS3
+### PS3
 ```bash
 USB (Right Port)
 Game > Package Manager > Install Package Files > Standard > webMAN 1.47.48n.pkg
@@ -172,12 +126,15 @@ XMB/In-Game PAD SHORTCUTS
 ```bash
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 
-Game > webMAN Games > webMAN Setup > Update webMAN MOD > Addons 
-> PSP_Minis_Launcher.pkg
-> PSP_Remasters_Launcher.pkg 
+Game > webMAN Games > webMAN Setup > Update webMAN MOD
+> PS2 CONFIG Database
+> PSP Minis Launcher
+> PSP Remasters Launcher
+> multiMAN MOD  # mmCM > Settings > Theme Audio > Disable
+> IRISMAN       # Game > IRISMAN v4.91 > Start > Tools > File Manager
 ```
 
-##### WEB
+### WEB
 ```bash
 http://192.168.1.XXX/setup.ps3
 ```
@@ -223,7 +180,7 @@ printf "/dev_hdd0/plugins/webftp_server.sprx\n/dev_hdd0/tmp/wm_res/VshFpsCounter
 move it to '/dev_hdd0/'
 ```
 
-##### Shortcuts
+### Shortcuts
 ```bash
 SELECT + START   = System Info
 SELECT + L3      = Refresh XML
