@@ -199,7 +199,7 @@ overlay:
         showPlayTime: Off
 
       game:
-        position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+        position: TOP_RIGHT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
         showFPS: On
         showCpuInfo: On
         showGpuInfo: On
