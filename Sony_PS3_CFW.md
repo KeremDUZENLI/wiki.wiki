@@ -171,6 +171,10 @@ XMB/In-Game PAD SHORTCUTS
 ```
 ```bash
 Game > webMAN Games > webMAN Setup > Block PSN Servers
+
+Game > webMAN Games > webMAN Setup > Update webMAN MOD > Addons 
+> PSP_Minis_Launcher.pkg
+> PSP_Remasters_Launcher.pkg 
 ```
 
 ##### WEB
