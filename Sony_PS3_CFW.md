@@ -136,7 +136,7 @@ Game > webMAN Games > webMAN Setup > Update webMAN MOD
 > PSP Minis Launcher           # PSP emulator simple
 > PSP Remasters Launcher       # PSP emulator advanced
 > PS3 Covers Pack              # /dev_hdd0/game/BLES80608/USRDIR/covers       + /dev_hdd0/tmp/wmtmp/
-> PSX & PS2 Covers Pack 3D     # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
+> PSX & PS2 Covers Pack        # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
 > RetroArch Community Edition  # /dev_hdd0/ROMS/ + GBA | GENESIS | NES | SNES
 > multiMAN MOD                 # mmCM > Settings > Theme Audio > Disable
 > IRISMAN                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
