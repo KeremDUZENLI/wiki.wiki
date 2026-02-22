@@ -1,30 +1,52 @@
 # Settings
-### System Settings
+### Game Settings
 ```bash
-Automatic Update > Off
-System Name > PS3_20xx
-Display [What's New] > Off
-Disc Auto-Start > Off
+PS - Upscaler  : Normal
+PS - Smoothing : On
+
+PSP Remaster - Screen Mode : Normal
+PSP Remaster - 3D Display  : Off
+PSP Remaster - Ad Hoc Mode : Off
 ```
 
+### System Settings
+```bash
+Automatic Update     : Off
+System Name          : PS3_20xx
+Display [What's New] : Off
+Disc Auto-Start      : Off
+```
 
 ### Theme Settings
 ```bash
-Theme > Classic
-Color > ...
-Background > Classic
-Font > Rounded
+Theme      : Classic
+Color      : ...
+Background : Classic
+Font       : Rounded
 ```
-
 
 ### Date and Time Settings
 ```bash
-Date and Time > Set via Internet
-Set Automatically > On
-Date Format > DD/MM/YYYY
-Time Format > 12-Hour Clock
+Date and Time     : Set via Internet
+Set Automatically : On
+Date Format       : DD/MM/YYYY
+Time Format       : 12-Hour Clock
 ```
 
+### Power Save Settings
+```bash
+Controller Auto-Off : After 10 Minutes
+```
+
+### Display Settings
+```bash
+Video Output Settings            : 480p|720p|1080p
+Screensaver                      : After 5 Minutes
+Cross Color Reduction Filter     : Off
+RGB Full Range (HDMI)            : Full
+Y Pb/Cb Pr/Cr Super-White (HDMI) : On
+Deep Color Output (HDMI)         : Off
+```
 
 ### Network Settings
 ```bash
@@ -47,10 +69,10 @@ UPnP           : Enable
 ### Basic Tools
 ```bash
 xRegistry Tools
-> PS3 Region: USA
-> DVD Region: Region 1
-> BD Region: Region A
-> DVD TV System: NTSC
+> PS3 Region    : USA
+> DVD Region    : Region 1
+> BD Region     : Region A
+> DVD TV System : NTSC
 
 Fix CBOMB
 ```
@@ -58,16 +80,16 @@ Fix CBOMB
 
 ### Cobra Tools
 ```bash
-Toggle Gameboot > Disable
-Toggle Coldboot > Original
-Toggle Coldboot Animation > Disable
-Toggle XMB Waves > Enable   # Themes
+Toggle Gameboot           : Disable
+Toggle Coldboot           : Original
+Toggle Coldboot Animation : Disable
+Toggle XMB Waves          : Enable   # Themes
 ```
 
 
 ### PSN Tools
 ```bash
-Toggle PSN Protection > Enable
+Toggle PSN Protection : Enable
 ```
 
 
@@ -97,12 +119,12 @@ Dump ERK        # eid_root_key (hard drive password)
 ### CEX2DEX Tools
 ```bash
 Show Information
-> Firmware: 4.92 CEX
-> IDPS: Original
-> TargetID: CEX
-> VSH: CEX
-> XMB Host: CEX
-> Debug Settings: CEX
+> Firmware       : 4.92 CEX
+> IDPS           : Original
+> TargetID       : CEX
+> VSH            : CEX
+> XMB Host       : CEX
+> Debug Settings : CEX
 ```
 
 
@@ -232,18 +254,18 @@ pactl load-module module-loopback latency_msec=1
 alsamixer
 ```
 ```bash
-Line = 40%
-Line Boost = 0%
-Line Out = 100%
-# Monitor = 100%
+Line       : 40%
+Line Boost : 0%
+Line Out   : 100%
+# Monitor  : 100%
 ```
 ```bash
 LXQt Settings > Session Settings
 Autostart
 Add
-> Name: PS3 Audio
-> Command: pactl load-module module-loopback latency_msec=1
-> "Wait" unchecked
+> Name    : PS3 Audio
+> Command : pactl load-module module-loopback latency_msec=1
+> "Wait"  : unchecked
 ```
 
 ##### RESET
