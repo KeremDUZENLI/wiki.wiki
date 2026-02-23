@@ -247,14 +247,6 @@ nano /etc/xdg/openbox/rc.xml   # system-wide
 nano ~/.config/openbox/rc.xml  # current-user
 ```
 ```bash
-<desktops>
-  <number>1</number>
-  <firstdesk>1</firstdesk>
-  <names>
-  </names>
-  <popupTime>0</popupTime>
-</desktops>
-
 <keyboard>
   <!-- Define the key to quit chain mode -->
   <chainQuitKey>Escape</chainQuitKey>
@@ -360,10 +352,21 @@ openbox --reconfigure
 
 ### Disable Desktop Scrolling
 ```bash
+pacman -S wmctrl
+wmctrl -n 1
+```
+```bash
 nano /etc/xdg/openbox/rc.xml   # system-wide
 nano ~/.config/openbox/rc.xml  # current-user
 ```
 ```bash
+<desktops>
+  <number>1</number>
+  <firstdesk>1</firstdesk>
+  <names></names>
+  <popupTime>0</popupTime>
+</desktops>
+
 <mouse>
   <!--
   <context name="Desktop">
