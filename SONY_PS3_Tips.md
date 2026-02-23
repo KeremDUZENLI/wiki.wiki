@@ -152,7 +152,7 @@ xai_plugin Updater [PEX/DPEX][v1.24]
 
 # Prepare Data
 ### PS3
-### DKEY
+##### DKEY
 ```bash
 pacman -S rust
 ```
