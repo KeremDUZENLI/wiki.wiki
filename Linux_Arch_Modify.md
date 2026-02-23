@@ -243,7 +243,8 @@ picom &
 
 ### Windows Tiling
 ```bash
-nano /etc/xdg/openbox/rc.xml
+nano /etc/xdg/openbox/rc.xml   # system-wide
+nano ~/.config/openbox/rc.xml  # current-user
 ```
 ```bash
 <desktops>
