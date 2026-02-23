@@ -180,17 +180,15 @@ for iso in *.iso; do
         continue
     fi
 
-    # 2. Extract the base name (removes the .iso extension)
+    # 2. Extract the base name
     base="${iso%.iso}"
     dkey_file="${base}.dkey"
+    out_iso="${base}_dec"
 
     # 3. Check if the matching .dkey file exists
     if [[ -f "$dkey_file" ]]; then
-        # Read the key and strip any invisible newlines (fixes the 33-byte issue)
+        # Read the key and strip any invisible newlines
         dk_hex=$(tr -d '\n\r ' < "$dkey_file")
-        
-        # Set the output name to "OriginalName_dec.iso"
-        out_iso="${base}_dec"
         
         echo -e "\n======================================"
         echo "Decrypting: $iso"
@@ -198,8 +196,8 @@ for iso in *.iso; do
         echo "Output:     $out_iso"
         echo "======================================"
         
-        # Run ps3dec
-        ps3dec "$iso" --output-name "$out_iso" --dk "$dk_hex"
+        # Run ps3dec with --skip to bypass the "press any button" prompt
+        ps3dec "$iso" --output-name "$out_iso" --dk "$dk_hex" --skip
     else
         echo "Skipping $iso (No matching .dkey file found)"
     fi
