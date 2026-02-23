@@ -1,4 +1,4 @@
-# Prepare Data
+# DATA PREPARE
 ### IMAGE
 ```bash
 pacman -S imagemagick  # resize
@@ -147,7 +147,7 @@ python /opt/pop-fe/pop-fe-ps3.py
 
 
 
-# File Transfer
+# FILE TRANSFER
 ### LAN
 ##### PC
 ```bash
@@ -208,7 +208,7 @@ Quickconnect
 
 
 
-# Linux
+# LINUX
 ### USB (MBR)(FAT32)
 ```bash
 sudo umount /dev/sdX1
