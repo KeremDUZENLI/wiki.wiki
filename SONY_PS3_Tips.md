@@ -190,7 +190,7 @@ for iso in *.iso; do
         dk_hex=$(tr -d '\n\r ' < "$dkey_file")
         
         # Set the output name to "OriginalName_dec.iso"
-        out_iso="${base}_dec.iso"
+        out_iso="${base}_dec"
         
         echo -e "\n======================================"
         echo "Decrypting: $iso"
