@@ -84,7 +84,7 @@ rclone sync /home/kerem/Data/OneDrive /mnt/HDD/[BACKUP]/OneDrive --progress
 
 ### Find File
 ```bash
-find /home/kerem/Data/OneDrive -iname "*Fujitsu*"
+find -iname "*Fujitsu*"
 ```
 
 
