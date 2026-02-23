@@ -368,6 +368,8 @@ nano ~/.config/openbox/rc.xml  # current-user
 </desktops>
 
 <mouse>
+  <screenEdgeWarpTime>0</screenEdgeWarpTime>
+
   <!--
   <context name="Desktop">
     <mousebind button="Up" action="Click">
@@ -379,6 +381,11 @@ nano ~/.config/openbox/rc.xml  # current-user
   </context>
   -->
 </mouse>
+
+<screen>
+  <desktopChangeLoop>no</desktopChangeLoop>
+</screen>
+</openbox_config>
 ```
 ```bash
 openbox --reconfigure
