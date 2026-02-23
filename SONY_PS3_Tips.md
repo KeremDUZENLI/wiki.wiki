@@ -150,7 +150,63 @@ xai_plugin Updater [PEX/DPEX][v1.24]
 
 
 
-# Emulators
+# Prepare Data
+### PS3
+### DKEY
+```bash
+pacman -S rust
+```
+```bash
+git clone https://github.com/Redrrx/ps3dec.git
+```
+```bash
+cd ps3dec
+cargo build --release
+```
+```bash
+cp target/release/ps3decrs /usr/local/bin/ps3dec
+```
+```bash
+cd ..
+rm -rf ps3dec
+```
+```bash
+ps3dec "XXX.iso" --output-name "XXX_dec" --dk "32_CHAR_DKEY"
+```
+```bash
+for iso in *.iso; do
+    # 1. Exclude anything with .trash in the name
+    if [[ "$iso" == *".trash"* ]]; then
+        continue
+    fi
+
+    # 2. Extract the base name (removes the .iso extension)
+    base="${iso%.iso}"
+    dkey_file="${base}.dkey"
+
+    # 3. Check if the matching .dkey file exists
+    if [[ -f "$dkey_file" ]]; then
+        # Read the key and strip any invisible newlines (fixes the 33-byte issue)
+        dk_hex=$(tr -d '\n\r ' < "$dkey_file")
+        
+        # Set the output name to "OriginalName_dec.iso"
+        out_iso="${base}_dec.iso"
+        
+        echo -e "\n======================================"
+        echo "Decrypting: $iso"
+        echo "Using Key:  $dk_hex"
+        echo "Output:     $out_iso"
+        echo "======================================"
+        
+        # Run ps3dec
+        ps3dec "$iso" --output-name "$out_iso" --dk "$dk_hex"
+    else
+        echo "Skipping $iso (No matching .dkey file found)"
+    fi
+done
+```
+
+
 ### PSX
 ##### BINMERGE
 ```bash
@@ -305,29 +361,6 @@ find /mnt/PS3 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o 
   
   echo "Optimized: $out"
 done
-```
-
-
-### DKEY
-```bash
-pacman -S rust
-```
-```bash
-git clone https://github.com/Redrrx/ps3dec.git
-```
-```bash
-cd ps3dec
-cargo build --release
-```
-```bash
-cp target/release/ps3decrs /usr/local/bin/ps3dec
-```
-```bash
-cd ..
-rm -rf ps3dec
-```
-```bash
-ps3dec "XXX.iso" --output-name "XXX_dec" --dk "32_CHAR_DKEY"
 ```
 
 
