@@ -133,9 +133,12 @@ cd ..
 rm -rf peazip-qt-bin
 ```
 
-### servers
+### tips
 ```bash
-pacman -Syyu gthumb    # Refresh all package databases
+pacman -Syyu gthumb  # Refresh all package databases
+```
+```bash
+chmod +x XXX         # Make it executable 
 ```
 
 
