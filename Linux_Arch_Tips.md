@@ -3,7 +3,6 @@
 ```bash
 nano /etc/pacman.conf
 ```
-
 ```bash
 [options]
 IgnorePkg = blender
@@ -19,17 +18,24 @@ cd yay
 makepkg -si
 rm -rf ~/yay
 ```
-
 ```bash
 nano ~/.config/yay/config.json
 ```
-
 ```bash
 {
   "QUIET": true,
   "CLEAN_AFTER": true
 }
 ```
+
+### tips
+```bash
+pacman -Syyu gthumb  # Refresh all package databases
+```
+```bash
+chmod +x XXX         # Make it executable 
+```
+
 
 # Installed Packages
 ### Check Packages
