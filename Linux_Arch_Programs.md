@@ -133,14 +133,6 @@ cd ..
 rm -rf peazip-qt-bin
 ```
 
-### tips
-```bash
-pacman -Syyu gthumb  # Refresh all package databases
-```
-```bash
-chmod +x XXX         # Make it executable 
-```
-
 
 # Programs Extended
 ### VSCode
