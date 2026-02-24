@@ -34,6 +34,8 @@ pacman -Syyu gthumb  # Refresh all package databases
 ```
 ```bash
 chmod +x XXX         # Make it executable 
+
+./XXX                # Run
 ```
 
 
