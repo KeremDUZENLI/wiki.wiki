@@ -31,10 +31,19 @@ done
 
 
 ### PS3
-##### DKEY
+##### DKEY | KEY
 ```bash
+pacman -S vim
 pacman -S rust
 ```
+```bash
+cat "XXX.dkey"
+```
+```bash
+xxd -p -c 16 "XXX.key"
+```
+
+##### DECRYPT
 ```bash
 git clone https://github.com/Redrrx/ps3dec.git
 ```
@@ -85,7 +94,7 @@ for iso in *.iso; do
 done
 ```
 
-##### VERIFY SCE
+##### VERIFY 
 ```bash
 mkdir -p /mnt/DISCX
 ```
@@ -102,16 +111,53 @@ umount /mnt/DISCX
 
 rmdir /mnt/DISCX
 ```
+```bash
+# Define our temporary mount folder
+mnt_dir="/mnt/DISCX"
 
-##### VERIFY KEY
-```bash
-pacman -S vim
-```
-```bash
-cat "XXX.dkey"
-```
-```bash
-xxd -p -c 16 "XXX.key"
+for iso in *.iso; do
+    # 1. Skip the encrypted originals! We only want to test the new files.
+    if [[ "$iso" == *"_encrypted.iso"* ]]; then
+        continue
+    fi
+
+    echo -e "\n======================================"
+    echo "🔍 Verifying: $iso"
+    echo "======================================"
+
+    # 2. Create the temporary mount folder
+    sudo mkdir -p "$mnt_dir"
+
+    # 3. Mount the ISO (The 2>/dev/null hides the "read-only" warning to keep the terminal clean)
+    sudo mount -t udf -o loop "$iso" "$mnt_dir" 2>/dev/null
+
+    # Check if it mounted successfully before trying to read it
+    if mountpoint -q "$mnt_dir"; then
+        
+        # 4. Show the directory contents (just to prove it mounted)
+        echo "📂 Disc Contents:"
+        ls -l "$mnt_dir"
+        echo ""
+
+        # 5. Read the EBOOT.BIN header (We grab 3 bytes to look exactly for 'SCE')
+        header=$(sudo head -c 3 "$mnt_dir/PS3_GAME/USRDIR/EBOOT.BIN")
+        
+        echo -n "📝 EBOOT Header: "
+        if [[ "$header" == "SCE" ]]; then
+            echo -e "\e[32m$header (✅ SUCCESS - Perfectly Decrypted!)\e[0m"
+        else
+            echo -e "\e[31m$header (❌ FAILED - Still Scrambled!)\e[0m"
+        fi
+
+        # 6. Unmount the ISO
+        sudo umount "$mnt_dir"
+    else
+        echo -e "\e[31m❌ ERROR: Could not mount $iso\e[0m"
+    fi
+
+    # 7. Delete the temporary folder
+    sudo rmdir "$mnt_dir"
+done
 ```
 
 
