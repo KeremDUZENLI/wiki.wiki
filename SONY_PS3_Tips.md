@@ -59,10 +59,10 @@ for iso in *.iso; do
         continue
     fi
 
-    # 2. Extract the base name (everything before .iso)
-    base="${iso%.iso}"
+    # 2. Extract the base name (everything before _encrypted.iso)
+    base="${iso%_encrypted.iso}"
     key_file="${base}.key"
-    out_iso="${base}_dec"
+    out_iso="${base}"
 
     # 3. Check if the matching .key file actually exists
     if [[ -f "$key_file" ]]; then
