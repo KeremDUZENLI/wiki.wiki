@@ -8,7 +8,7 @@ pacman -S gthumb       # crop
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 ```bash
-find /mnt/PS3 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
+find /mnt/PS3 -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
   # Get the folder path and the file name without the extension
   dir=$(dirname "$img")
   filename=$(basename "$img")
@@ -59,26 +59,28 @@ for iso in *.iso; do
         continue
     fi
 
-    # 2. Extract the base name
+    # 2. Extract the base name (everything before .iso)
     base="${iso%.iso}"
-    dkey_file="${base}.dkey"
+    key_file="${base}.key"
     out_iso="${base}_dec"
 
-    # 3. Check if the matching .dkey file exists
-    if [[ -f "$dkey_file" ]]; then
-        # Read the key and strip any invisible newlines
-        dk_hex=$(tr -d '\n\r ' < "$dkey_file")
+    # 3. Check if the matching .key file actually exists
+    if [[ -f "$key_file" ]]; then
+
+        # 4. Extract the 32-character hex string from the 16-byte binary .key file
+        dk_hex=$(xxd -p -c 16 "$key_file")
         
         echo -e "\n======================================"
-        echo "Decrypting: $iso"
-        echo "Using Key:  $dk_hex"
-        echo "Output:     $out_iso"
+        echo "🎮 Encrypted: $iso"
+        echo "🔑 Key      : $dk_hex"
+        echo "💾 Decrypted: $out_iso"
         echo "======================================"
         
-        # Run ps3dec with --skip to bypass the "press any button" prompt
+        # 5. Run ps3dec to do the magic
         ps3dec "$iso" --output-name "$out_iso" --dk "$dk_hex" --skip
+
     else
-        echo "Skipping $iso (No matching .dkey file found)"
+        echo "⏭️  Skipping: $iso (No matching .key file found)"
     fi
 done
 ```
