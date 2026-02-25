@@ -83,6 +83,30 @@ for iso in *.iso; do
 done
 ```
 
+##### VERIFY
+```bash
+mkdir -p /mnt/DISC1
+```
+```bash
+mount -t udf -o loop "XXX_enc.iso" /mnt/DISC1
+```
+```bash
+ls -l /mnt/DISC1
+
+head -c 4 /mnt/DISC1/PS3_GAME/USRDIR/EBOOT.BIN
+```
+
+##### VERIFY KEY
+```bash
+pacman -S vim
+```
+```bash
+cat "XXX.dkey"
+```
+```bash
+xxd -p -c 16 "XXX.key"
+```
+
 
 ### PSX
 ##### BINMERGE
