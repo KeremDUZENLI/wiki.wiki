@@ -1,5 +1,15 @@
 # Build & Test Tools
 ## Python
+### Version Check
+```bash
+python --version
+
+py -0
+```
+```bash
+Get-Command python
+```
+
 ### Build Executable
 ```bash
 # Single executable
