@@ -85,20 +85,20 @@ done
 
 ##### VERIFY SCE
 ```bash
-mkdir -p /mnt/DISC1
+mkdir -p /mnt/DISCX
 ```
 ```bash
-mount -t udf -o loop "XXX_enc.iso" /mnt/DISC1
+mount -t udf -o loop "XXX_encypted.iso" /mnt/DISCX
 ```
 ```bash
-ls -l /mnt/DISC1
+ls -l /mnt/DISCX
 
-head -c 4 /mnt/DISC1/PS3_GAME/USRDIR/EBOOT.BIN
+head -c 4 /mnt/DISCX/PS3_GAME/USRDIR/EBOOT.BIN
 ```
 ```bash
-umount /mnt/DISC1
+umount /mnt/DISCX
 
-rmdir /mnt/DISC1
+rmdir /mnt/DISCX
 ```
 
 ##### VERIFY KEY
