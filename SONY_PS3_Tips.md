@@ -83,7 +83,7 @@ for iso in *.iso; do
 done
 ```
 
-##### VERIFY
+##### VERIFY SCE
 ```bash
 mkdir -p /mnt/DISC1
 ```
@@ -94,6 +94,11 @@ mount -t udf -o loop "XXX_enc.iso" /mnt/DISC1
 ls -l /mnt/DISC1
 
 head -c 4 /mnt/DISC1/PS3_GAME/USRDIR/EBOOT.BIN
+```
+```bash
+umount /mnt/DISC1
+
+rmdir /mnt/DISC1
 ```
 
 ##### VERIFY KEY
