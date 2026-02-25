@@ -158,9 +158,9 @@ ip link
 ip route
 ```
 ```bash
-nmcli connection add type ethernet ifname enp0s25 con-name "PS3" ip4 10.1.1.1/24
+nmcli connection add type ethernet ifname enp0s25 con-name "PS3_LAN" ip4 10.1.1.1/24
 
-nmcli connection up "PS3"
+nmcli connection up "PS3_LAN"
 ```
 
 ##### PS3
@@ -186,7 +186,7 @@ Quickconnect
 
 ##### DELETE
 ```bash
-nmcli connection delete "PS3"
+nmcli connection delete "PS3_LAN"
 ```
 
 
