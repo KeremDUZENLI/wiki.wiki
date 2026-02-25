@@ -77,9 +77,9 @@ onedrive --resync --sync --verbose                                         # ful
 ### Local
 ```bash
 # one-way mirroring (ssd --> hdd)
-rclone sync /home/kerem/Data/GitHub /mnt/HDD/[BACKUP]/GitHub --progress
-rclone sync /home/kerem/Data/GoogleDrive /mnt/HDD/[BACKUP]/GoogleDrive --progress
-rclone sync /home/kerem/Data/OneDrive /mnt/HDD/[BACKUP]/OneDrive --progress
+rclone sync /home/kerem/Data/GitHub /mnt/HDD/[Data]/GitHub --progress
+rclone sync /home/kerem/Data/GoogleDrive /mnt/HDD/[Data]/GoogleDrive --progress
+rclone sync /home/kerem/Data/OneDrive /mnt/HDD/[Data]/OneDrive --progress
 ```
 
 ### Find File
