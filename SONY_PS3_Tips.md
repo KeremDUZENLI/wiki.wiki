@@ -325,7 +325,7 @@ pactl load-module module-loopback latency_msec=50
 alsamixer
 ```
 ```bash
-# Monitor  : 10%
+# Monitor  : 20%
 # Speaker  : 40%
 
 Headphone  : 0%   (MM)
@@ -333,7 +333,7 @@ Speaker    : 0%   (MM)
 
 Line       : 0%   (MM)
 Line Boost : 0%
-Line Out   : 75%
+Line Out   : 70%
 
 Capture    : 70%  # F5
 ```
@@ -341,10 +341,10 @@ Capture    : 70%  # F5
 alsactl store
 ```
 ```bash
-Easy Effects > Input > input.loopback-804-13 : Exclude
+Easy Effects > Input > input.loopback-000-00 : Exclude
 
 PulseAudio Volume Control > Recording > from : Built-in Audio Analog Stereo
-PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 70%
+PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 25%
 ```
 ```bash
 LXQt Settings > Session Settings
