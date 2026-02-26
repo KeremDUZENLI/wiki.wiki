@@ -137,7 +137,7 @@ Game > webMAN Games > webMAN Setup > Update webMAN MOD
 > PS3 Covers Pack              # /dev_hdd0/game/BLES80608/USRDIR/covers       + /dev_hdd0/tmp/wmtmp/
 > PSX & PS2 Covers Pack        # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
 > RetroArch Community Edition  # /dev_hdd0/ROMS/                              + GBA | GENESIS | NES | SNES
-> multiMAN MOD                 # mmCM > Settings > Theme Audio > Disable
+> multiMAN MOD                 # mmCM > Settings > Download Game Covers: No | Theme Audio: Disable
 > IRISMAN                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
 > Apollo Save Tool MOD         # Game save files
 > Artemis GUI [Cheats]         # Game cheats
