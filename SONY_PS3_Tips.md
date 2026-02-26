@@ -29,8 +29,7 @@ find . -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" 
 done
 ```
 
-
-### PLAYSTATION
+##### PLAYSTATION
 ```bash
 /dev_hdd0/game/BLES80608/USRDIR/covers/
 ```
@@ -38,8 +37,7 @@ done
 
 ```
 
-
-### RETRO
+##### RETRO
 ```bash
 /dev_hdd0/game/BLES80608/USRDIR/covers_retro/
 ```
