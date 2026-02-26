@@ -322,6 +322,10 @@ sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 pactl load-module module-loopback latency_msec=50
 ```
 ```bash
+# If Easy Effects Active
+pw-loopback -n "PS3_Audio" -l 50
+```
+```bash
 alsamixer
 ```
 ```bash
@@ -341,7 +345,7 @@ Capture    : 70%  # F5
 alsactl store
 ```
 ```bash
-Easy Effects > Input > input.loopback-000-00 : Exclude
+Easy Effects > Input > input.PS3_Audio : Exclude
 
 PulseAudio Volume Control > Recording > from : Built-in Audio Analog Stereo
 PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 25%
@@ -350,16 +354,16 @@ PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 25%
 LXQt Settings > Session Settings
 Autostart
 Add
-> Name    : PS3 Audio
-> Command : pactl load-module module-loopback latency_msec=50
+> Name    : PS3_Audio
+> Command : pw-loopback -n "PS3_Audio" -l 50
 > "Wait"  : unchecked
 ```
 
 ##### RESET
 ```bash
 pactl unload-module module-loopback
-alsactl init
 rm -rf ~/.config/alsa
+alsactl init
 ```
 
 ### FTP
