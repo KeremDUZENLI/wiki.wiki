@@ -56,8 +56,8 @@ Ip Address Setting > Manual
 IP Address     : 192.168.1.XXX
 Subnet Mask    : 255.255.255.0
 Default Router : 192.168.1.254  # ip route
-Primary DNS    : 94.140.14.14   # AdGuard DNS - Primary
-Secondary DNS  : 94.140.14.15   # AdGuard DNS - Secondary
+Primary DNS    : 1.1.1.1        # DNS Cloudflare
+Secondary DNS  : 8.8.8.8        # DNS Google
 MTU            : Automatic
 Proxy Server   : Do Not Use
 UPnP           : Enable
