@@ -319,16 +319,22 @@ sudo mkfs.ntfs -c -L "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 
 ### SOUND
 ```bash
-pactl load-module module-loopback latency_msec=1
+pactl load-module module-loopback latency_msec=50
 ```
 ```bash
 alsamixer
 ```
 ```bash
-Line       : 40%
+# Monitor  : 10%
+# Speaker  : 40%
+
+Headphone  : 0%
+Speaker    : 0%
+
+Line       : 0%
 Line Boost : 0%
-Line Out   : 100%
-# Monitor  : 100%
+Line Out   : 75%
+Capture    : 70%   # F5
 ```
 ```bash
 LXQt Settings > Session Settings
