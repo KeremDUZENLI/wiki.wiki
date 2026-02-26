@@ -338,6 +338,15 @@ Line Out   : 75%
 Capture    : 70%  # F5
 ```
 ```bash
+alsactl store
+```
+```bash
+Easy Effects > Input > input.loopback-804-13 : Exclude
+
+PulseAudio Volume Control > Recording > from : Built-in Audio Analog Stereo
+PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 70%
+```
+```bash
 LXQt Settings > Session Settings
 Autostart
 Add
