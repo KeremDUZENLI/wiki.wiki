@@ -8,7 +8,7 @@ pacman -S gthumb       # crop
 magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
 ```
 ```bash
-find /mnt/PS3 -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
+find . -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
   # Get the folder path and the file name without the extension
   dir=$(dirname "$img")
   filename=$(basename "$img")
@@ -17,7 +17,7 @@ find /mnt/PS3 -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*
   # Set the output to always be a lowercase .jpg
   out="$dir/$basename.jpg"
   
-  # Run your optimization command
+  # Run your optimization command (using ImageMagick v7 'magick')
   magick "$img" -resize 300x300 -define jpeg:extent=90kb "$out"
   
   # If the original file wasn't a lowercase .jpg (like a .png or .JPG), delete it
