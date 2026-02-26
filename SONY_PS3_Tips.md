@@ -199,7 +199,7 @@ chmod +x /opt/pop-fe/pop-fe.py
 ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
 ```
 ```bash
-pop-fe --psp-dir . \
+pop-fe --ps3-pkg="XXX.pkg" \
 --title "XXX" \
 --game_id "SLUS00000" \
 "Disc1.cue" \
@@ -211,11 +211,11 @@ mkdir -p binmerge
 ln -s /usr/local/bin/binmerge binmerge/binmerge
 chmod +x binmerge/binmerge
 
-pop-fe --psp-dir . \
+pop-fe --ps3-pkg="XXX.pkg" \
 --title "XXX" \
 --game_id "SLUS00000" \
-"Disc 1/Disc 1.cue" \
-"Disc 2/Disc 2.cue"
+"Disc1.cue" \
+"Disc2.cue"
 ```
 ```bash
 # GUI
