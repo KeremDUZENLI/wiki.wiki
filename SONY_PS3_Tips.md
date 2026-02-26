@@ -328,12 +328,13 @@ alsamixer
 # Monitor  : 10%
 # Speaker  : 40%
 
-Headphone  : 0%
-Speaker    : 0%
+Headphone  : 0%  (MM)
+Speaker    : 0%  (MM)
 
-Line       : 0%
+Line       : 0%  (MM)
 Line Boost : 0%
 Line Out   : 75%
+
 Capture    : 70%   # F5
 ```
 ```bash
