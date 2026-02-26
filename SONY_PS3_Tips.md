@@ -341,7 +341,7 @@ LXQt Settings > Session Settings
 Autostart
 Add
 > Name    : PS3 Audio
-> Command : pactl load-module module-loopback latency_msec=1
+> Command : pactl load-module module-loopback latency_msec=50
 > "Wait"  : unchecked
 ```
 
