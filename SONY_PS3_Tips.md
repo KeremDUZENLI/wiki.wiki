@@ -93,6 +93,8 @@ rm -rf ps3dec
 ps3dec "XXX.iso" --output-name "XXX_dec" --dk "32_CHAR_DKEY"
 ```
 ```bash
+out_dir="/home/kerem/Desktop/decrypted"
+
 for iso in *.iso; do
     # 1. Exclude anything with .trash in the name
     if [[ "$iso" == *".trash"* ]]; then
@@ -102,7 +104,7 @@ for iso in *.iso; do
     # 2. Extract the base name (everything before _encrypted.iso)
     base="${iso%_encrypted.iso}"
     key_file="${base}.key"
-    out_iso="${base}"
+    out_iso="$out_dir/${base}"
 
     # 3. Check if the matching .key file actually exists
     if [[ -f "$key_file" ]]; then
