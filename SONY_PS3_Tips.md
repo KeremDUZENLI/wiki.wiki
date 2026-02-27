@@ -26,6 +26,14 @@ io.github.Snaggly.PS2_Pnacher
 cp /usr/local/share/applications/io.github.Snaggly.PS2_Pnacher.desktop ~/.local/share/applications/
 ```
 
+##### PNACH
+```bash
+nano ~/Desktop/XXX.pnach
+```
+```bash
+md5sum "XXX.iso"
+```
+
 
 ### PS3
 ##### DKEY | KEY
