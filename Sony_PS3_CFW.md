@@ -139,6 +139,7 @@ Game > webMAN Games > webMAN Setup > Update webMAN MOD
 > RetroArch Community Edition  # /dev_hdd0/ROMS/                              + GBA | GENESIS | NES | SNES
 > multiMAN MOD                 # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
 > IRISMAN                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
+> Movian M7                    # /dev_hdd0/video/
 > Apollo Save Tool MOD         # Game save files
 > Artemis GUI [Cheats]         # Game cheats
 ```
