@@ -280,19 +280,19 @@ done
 ```
 ```bash
 • PS2 [Sony PlayStation 2]
-YEAR : 2000
-CPU  : 128-bit "Emotion Engine" @ 294.9 MHz
-GAME : /dev_hdd0/PS2ISO
+  YEAR : 2000
+  CPU  : 128-bit "Emotion Engine" @ 294.9 MHz
+  GAME : /dev_hdd0/PS2ISO
 
 • PSP [Sony PlayStation Portable]
-YEAR : 2004
-CPU  : 32-bit MIPS R4000-based (1~333 MHz)
-GAME : /dev_hdd0/PSPISO
+  YEAR : 2004
+  CPU  : 32-bit MIPS R4000-based (1~333 MHz)
+  GAME : /dev_hdd0/PSPISO
 
 • PS3 [Sony PlayStation 3]
-YEAR : 2006
-CPU  : 64-bit Cell Broadband Engine @ 3.2 GHz
-GAME : /dev_hdd0/PS3ISO
+  YEAR : 2006
+  CPU  : 64-bit Cell Broadband Engine @ 3.2 GHz
+  GAME : /dev_hdd0/PS3ISO
 ```
 
 
