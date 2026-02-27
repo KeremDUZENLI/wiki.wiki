@@ -95,7 +95,7 @@ ps3dec "XXX.iso" --output-name "XXX_dec" --dk "32_CHAR_DKEY"
 ```bash
 out_dir="/home/kerem/Desktop/decrypted"
 
-for iso in *.iso; do
+for iso in *_encrypted.iso; do
     # 1. Exclude anything with .trash in the name
     if [[ "$iso" == *".trash"* ]]; then
         continue
