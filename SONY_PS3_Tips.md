@@ -1,104 +1,4 @@
-# DATA PREPARE
-### IMAGE
-```bash
-pacman -S imagemagick  # resize
-pacman -S gthumb       # crop
-```
-```bash
-magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
-```
-```bash
-find . -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
-  # Get the folder path and the file name without the extension
-  dir=$(dirname "$img")
-  filename=$(basename "$img")
-  basename="${filename%.*}"
-  
-  # Set the output to always be a lowercase .jpg
-  out="$dir/$basename.jpg"
-  
-  # Run your optimization command (using ImageMagick v7 'magick')
-  magick "$img" -resize 300x300 -define jpeg:extent=90kb "$out"
-  
-  # If the original file wasn't a lowercase .jpg (like a .png or .JPG), delete it
-  if [ "$img" != "$out" ]; then
-    rm "$img"
-  fi
-  
-  echo "Optimized: $out"
-done
-```
-
-##### RETRO
-```bash
-/dev_hdd0/game/BLES80608/USRDIR/covers_retro/
-```
-```bash
-• FBA [FinalBurn Alpha / Arcade]
-  YEAR : 1980 (Approximate start of supported hardware)
-  CPU  : Varies (Commonly Motorola 68000 @ 12 MHz)
-  DIR  : fba
-
-• NES [Nintendo Entertainment System]
-  YEAR : 1983
-  CPU  : 8-bit Ricoh 2A03 @ 1.79 MHz
-  DIR  : fceu
-
-• PCE [PC Engine / TurboGrafx-16]
-  YEAR : 1987
-  CPU  : 8-bit Hudson Soft HuC6280 @ 7.16 MHz
-  DIR  : pce
-
-• GENESIS [Sega Genesis / Mega Drive]
-  YEAR : 1988
-  CPU  : 16-bit Motorola 68000 @ 7.6 MHz
-  DIR  : gen
-
-• SNES [Super Nintendo]
-  YEAR : 1990
-  CPU  : 16-bit Ricoh 5A22 @ 3.58 MHz
-  DIR  : snes
-
-• PRB [PrBoom / DOOM Engine]
-  YEAR : 1993
-  CPU  : 32-bit Intel 386 @ 25 MHz
-  DIR  : prb
-
-• PSX [Sony PlayStation 1]
-  YEAR : 1994
-  CPU  : 32-bit MIPS R3000A @ 33.8 MHz
-  DIR  : psx
-
-• WSW [WonderSwan]
-  YEAR : 1999
-  CPU  : 16-bit NEC V30MZ @ 3.07 MHz
-  DIR  : wsw
-
-• GBA [Nintendo - Game Boy Advance]
-  YEAR : 2001
-  CPU  : 32-bit ARM7TDMI @ 16.78 MHz
-  DIR  : vba
-```
-
-##### PLAYSTATION
-```bash
-/dev_hdd0/game/BLES80608/USRDIR/covers/
-```
-```bash
-• PS2 [Sony PlayStation 2]
-YEAR : 2000
-CPU  : 128-bit "Emotion Engine" @ 294.9 MHz
-
-• PSP [Sony PlayStation Portable]
-YEAR : 2004
-CPU  : 32-bit MIPS R4000-based (1~333 MHz)
-
-• PS3 [Sony PlayStation 3]
-YEAR : 2006
-CPU  : 64-bit Cell Broadband Engine @ 3.2 GHz
-```
-
-
+# GAME PREPARE
 ### GAME PSX
 ##### BINMERGE
 ```bash
@@ -289,6 +189,110 @@ for iso in *.iso; do
     # 7. Delete the temporary folder
     sudo rmdir "$mnt_dir"
 done
+```
+
+
+
+# IMAGE PREPARE
+```bash
+pacman -S imagemagick  # resize
+pacman -S gthumb       # crop
+```
+```bash
+magick "XXX.jpg" -resize 300x300 -define jpeg:extent=90kb "XXX.jpg"
+```
+```bash
+find . -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | while read -r img; do
+  # Get the folder path and the file name without the extension
+  dir=$(dirname "$img")
+  filename=$(basename "$img")
+  basename="${filename%.*}"
+  
+  # Set the output to always be a lowercase .jpg
+  out="$dir/$basename.jpg"
+  
+  # Run your optimization command (using ImageMagick v7 'magick')
+  magick "$img" -resize 300x300 -define jpeg:extent=90kb "$out"
+  
+  # If the original file wasn't a lowercase .jpg (like a .png or .JPG), delete it
+  if [ "$img" != "$out" ]; then
+    rm "$img"
+  fi
+  
+  echo "Optimized: $out"
+done
+```
+
+### RETRO
+```bash
+/dev_hdd0/game/BLES80608/USRDIR/covers_retro/
+```
+```bash
+• FBA [FinalBurn Alpha / Arcade]
+  YEAR : 1980 (Approximate start of supported hardware)
+  CPU  : Varies (Commonly Motorola 68000 @ 12 MHz)
+  DIR  : fba
+
+• NES [Nintendo Entertainment System]
+  YEAR : 1983
+  CPU  : 8-bit Ricoh 2A03 @ 1.79 MHz
+  DIR  : fceu
+
+• PCE [PC Engine / TurboGrafx-16]
+  YEAR : 1987
+  CPU  : 8-bit Hudson Soft HuC6280 @ 7.16 MHz
+  DIR  : pce
+
+• GENESIS [Sega Genesis / Mega Drive]
+  YEAR : 1988
+  CPU  : 16-bit Motorola 68000 @ 7.6 MHz
+  DIR  : gen
+
+• SNES [Super Nintendo]
+  YEAR : 1990
+  CPU  : 16-bit Ricoh 5A22 @ 3.58 MHz
+  DIR  : snes
+
+• PRB [PrBoom / DOOM Engine]
+  YEAR : 1993
+  CPU  : 32-bit Intel 386 @ 25 MHz
+  DIR  : prb
+
+• PSX [Sony PlayStation 1]
+  YEAR : 1994
+  CPU  : 32-bit MIPS R3000A @ 33.8 MHz
+  DIR  : psx
+
+• WSW [WonderSwan]
+  YEAR : 1999
+  CPU  : 16-bit NEC V30MZ @ 3.07 MHz
+  DIR  : wsw
+
+• GBA [Nintendo - Game Boy Advance]
+  YEAR : 2001
+  CPU  : 32-bit ARM7TDMI @ 16.78 MHz
+  DIR  : vba
+```
+
+### PLAYSTATION
+```bash
+/dev_hdd0/game/BLES80608/USRDIR/covers/
+```
+```bash
+• PS2 [Sony PlayStation 2]
+YEAR : 2000
+CPU  : 128-bit "Emotion Engine" @ 294.9 MHz
+GAME : /dev_hdd0/PS2ISO
+
+• PSP [Sony PlayStation Portable]
+YEAR : 2004
+CPU  : 32-bit MIPS R4000-based (1~333 MHz)
+GAME : /dev_hdd0/PSPISO
+
+• PS3 [Sony PlayStation 3]
+YEAR : 2006
+CPU  : 64-bit Cell Broadband Engine @ 3.2 GHz
+GAME : /dev_hdd0/PS3ISO
 ```
 
 
