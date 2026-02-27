@@ -237,8 +237,8 @@ done
 • NES [Nintendo Entertainment System]
   YEAR : 1983
   CPU  : 8-bit Ricoh 2A03 @ 1.79 MHz
-  DIR  : fceu
-  GAME : /dev_hdd0/ROMS/fceu
+  DIR  : nes
+  GAME : /dev_hdd0/ROMS/nes
 
 • PCE [PC Engine / TurboGrafx-16]
   YEAR : 1987
@@ -249,8 +249,8 @@ done
 • GENESIS [Sega Genesis / Mega Drive]
   YEAR : 1988
   CPU  : 16-bit Motorola 68000 @ 7.6 MHz
-  DIR  : gen
-  GAME : /dev_hdd0/ROMS/gen
+  DIR  : genesis
+  GAME : /dev_hdd0/ROMS/genesis
 
 • SNES [Super Nintendo]
   YEAR : 1990
@@ -279,8 +279,8 @@ done
 • GBA [Nintendo - Game Boy Advance]
   YEAR : 2001
   CPU  : 32-bit ARM7TDMI @ 16.78 MHz
-  DIR  : vba
-  GAME : /dev_hdd0/ROMS/vba
+  DIR  : gba
+  GAME : /dev_hdd0/ROMS/gba
 ```
 
 ### PLAYSTATION
