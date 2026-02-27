@@ -229,49 +229,58 @@ done
 ```
 ```bash
 • FBA [FinalBurn Alpha / Arcade]
-  YEAR : 1980 (Approximate start of supported hardware)
-  CPU  : Varies (Commonly Motorola 68000 @ 12 MHz)
+  YEAR : 1980
+  CPU  : 16-bit Motorola 68000 @ 12 MHz
   DIR  : fba
+  GAME : /dev_hdd0/ROMS/fba
 
 • NES [Nintendo Entertainment System]
   YEAR : 1983
   CPU  : 8-bit Ricoh 2A03 @ 1.79 MHz
   DIR  : fceu
+  GAME : /dev_hdd0/ROMS/fceu
 
 • PCE [PC Engine / TurboGrafx-16]
   YEAR : 1987
   CPU  : 8-bit Hudson Soft HuC6280 @ 7.16 MHz
   DIR  : pce
+  GAME : /dev_hdd0/ROMS/pce
 
 • GENESIS [Sega Genesis / Mega Drive]
   YEAR : 1988
   CPU  : 16-bit Motorola 68000 @ 7.6 MHz
   DIR  : gen
+  GAME : /dev_hdd0/ROMS/gen
 
 • SNES [Super Nintendo]
   YEAR : 1990
   CPU  : 16-bit Ricoh 5A22 @ 3.58 MHz
   DIR  : snes
+  GAME : /dev_hdd0/ROMS/snes
 
 • PRB [PrBoom / DOOM Engine]
   YEAR : 1993
   CPU  : 32-bit Intel 386 @ 25 MHz
   DIR  : prb
+  GAME : /dev_hdd0/ROMS/prb
 
 • PSX [Sony PlayStation 1]
   YEAR : 1994
   CPU  : 32-bit MIPS R3000A @ 33.8 MHz
   DIR  : psx
+  GAME : /dev_hdd0/PSXISO
 
 • WSW [WonderSwan]
   YEAR : 1999
   CPU  : 16-bit NEC V30MZ @ 3.07 MHz
   DIR  : wsw
+  GAME : /dev_hdd0/ROMS/wsw
 
 • GBA [Nintendo - Game Boy Advance]
   YEAR : 2001
   CPU  : 32-bit ARM7TDMI @ 16.78 MHz
   DIR  : vba
+  GAME : /dev_hdd0/ROMS/vba
 ```
 
 ### PLAYSTATION
