@@ -1,67 +1,33 @@
 # GAME PREPARE
-### GAME PSX
-##### BINMERGE
+### PS2
+##### PS2 PNACHER
 ```bash
-git clone https://github.com/putnam/binmerge
+pacman -S base-devel meson ninja gtk4 glib2 libcdio
 ```
 ```bash
-cd binmerge
-chmod +x binmerge
+git clone https://github.com/Snaggly/PS2_Pnacher.git
 ```
 ```bash
-mv binmerge /usr/local/bin/
+cd PS2_Pnacher
+meson setup build
 ```
 ```bash
-cd ..
-rm -rf binmerge
-```
-```bash
-binmerge 'Disc1.cue' 'Disc1_Merged'
-```
-```bash
-# if later change names manually
-for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
-```
+cd build
+sed -i '4i #include <cstdint>' ../include/PnachTools.h
 
-##### POP-FE
-```bash
-pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
-pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
+ninja
+ninja install
 ```
 ```bash
-git clone https://github.com/sahlberg/pop-fe
-mv pop-fe /opt/
-```
-```bash
-chmod +x /opt/pop-fe/pop-fe.py
-ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
-```
-```bash
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# struct.error: 'I'
-mkdir -p binmerge
-ln -s /usr/local/bin/binmerge binmerge/binmerge
-chmod +x binmerge/binmerge
+# Terminal Launch
+io.github.Snaggly.PS2_Pnacher
 
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# GUI
-python /opt/pop-fe/pop-fe-ps3.py
+# Start Menu Shortcut
+cp /usr/local/share/applications/io.github.Snaggly.PS2_Pnacher.desktop ~/.local/share/applications/
 ```
 
 
-### GAME PS3
+### PS3
 ##### DKEY | KEY
 ```bash
 pacman -S vim
@@ -191,6 +157,68 @@ for iso in *.iso; do
     # 7. Delete the temporary folder
     sudo rmdir "$mnt_dir"
 done
+```
+
+
+### PSX
+##### BINMERGE
+```bash
+git clone https://github.com/putnam/binmerge
+```
+```bash
+cd binmerge
+chmod +x binmerge
+```
+```bash
+mv binmerge /usr/local/bin/
+```
+```bash
+cd ..
+rm -rf binmerge
+```
+```bash
+binmerge 'Disc1.cue' 'Disc1_Merged'
+```
+```bash
+# if later change names manually
+for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
+```
+
+##### POP-FE
+```bash
+pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
+pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
+```
+```bash
+git clone https://github.com/sahlberg/pop-fe
+mv pop-fe /opt/
+```
+```bash
+chmod +x /opt/pop-fe/pop-fe.py
+ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
+```
+```bash
+pop-fe --ps3-pkg="XXX.pkg" \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc1.cue" \
+"Disc2.cue"
+```
+```bash
+# struct.error: 'I'
+mkdir -p binmerge
+ln -s /usr/local/bin/binmerge binmerge/binmerge
+chmod +x binmerge/binmerge
+
+pop-fe --ps3-pkg="XXX.pkg" \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc1.cue" \
+"Disc2.cue"
+```
+```bash
+# GUI
+python /opt/pop-fe/pop-fe-ps3.py
 ```
 
 
