@@ -132,16 +132,16 @@ XMB/In-Game PAD SHORTCUTS
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 
 Game > webMAN Games > webMAN Setup > Update webMAN MOD
-> PSP Minis Launcher           # PSP emulator simple
-> PSP Remasters Launcher       # PSP emulator advanced
-> PS3 Covers Pack              # /dev_hdd0/game/BLES80608/USRDIR/covers       + /dev_hdd0/tmp/wmtmp/
-> PSX & PS2 Covers Pack        # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
-> RetroArch Community Edition  # /dev_hdd0/ROMS/                              + GBA | GENESIS | NES | SNES
-> multiMAN MOD                 # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
-> IRISMAN                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
-> Movian M7                    # /dev_hdd0/video/
-> Apollo Save Tool MOD         # Game save files
-> Artemis GUI [Cheats]         # Game cheats
+> PSP Minis Launcher [MINI00000]           # PSP emulator simple
+> PSP Remasters Launcher [REMA00000]       # PSP emulator advanced
+> PS3 Covers Pack                          # /dev_hdd0/game/BLES80608/USRDIR/covers       + /dev_hdd0/tmp/wmtmp/
+> PSX & PS2 Covers Pack                    # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
+> RetroArch Community Edition [SSNE10000]  # /dev_hdd0/ROMS/                              + GBA | GENESIS | NES | SNES
+> multiMAN MOD [BLES80608]                 # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
+> IRISMAN [BLES80608]                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
+> Movian M7 [HTSS00003]                    # /dev_hdd0/video/
+> Apollo Save Tool MOD [NP0APOLLO]         # Game save files
+> Artemis GUI [Cheats] [ARTEMIS00]         # Game cheats
 ```
 
 ### WEB
