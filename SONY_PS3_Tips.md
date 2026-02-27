@@ -89,7 +89,7 @@ done
 ```
 
 
-### PS3
+### GAME PS3
 ##### DKEY | KEY
 ```bash
 pacman -S vim
@@ -220,7 +220,7 @@ done
 ```
 
 
-### PSX
+### GAME PSX
 ##### BINMERGE
 ```bash
 git clone https://github.com/putnam/binmerge
