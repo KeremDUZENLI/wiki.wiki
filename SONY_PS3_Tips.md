@@ -103,7 +103,7 @@ for iso in *_encrypted.iso; do
 
     # 2. Extract the base name (everything before _encrypted.iso)
     base="${iso%_encrypted.iso}"
-    key_file="${base}.key"
+    key_file="${iso%.iso}.key"
     out_iso="$out_dir/${base}"
 
     # 3. Check if the matching .key file actually exists
