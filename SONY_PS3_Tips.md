@@ -284,22 +284,29 @@ python /opt/pop-fe/pop-fe-ps3.py
 
 
 # FILE TRANSFER
-### LAN
-##### PC
+### PC
 ```bash
-# CHECK IP
+# Check IP
 ip link
 
 # Check IP Route
 ip route
 ```
+
+##### LAN
 ```bash
 nmcli connection add type ethernet ifname enp0s25 con-name "PS3_LAN" ip4 10.1.1.1/24
 
 nmcli connection up "PS3_LAN"
 ```
 
-##### PS3
+##### DELETE
+```bash
+nmcli connection delete "PS3_LAN"
+```
+
+### PS3
+##### LAN
 ```bash
 IP Address     : 10.1.1.2
 Subnet Mask    : 255.255.255.0
@@ -311,7 +318,28 @@ Proxy Server   : Do Not Use
 UPnP           : Disable
 ```
 
-##### FILEZILLA
+##### WIFI
+```bash
+IP Address     : 192.168.1.XXX
+Subnet Mask    : 255.255.255.0
+Default Router : 192.168.1.254  # ip route
+Primary DNS    : 1.1.1.1        # DNS Cloudflare
+Secondary DNS  : 8.8.8.8        # DNS Google
+MTU            : Automatic
+Proxy Server   : Do Not Use
+UPnP           : Enable
+```
+
+
+### FILEZILLA
+```bash
+pacman -S filezilla
+```
+```bash
+Edit > Settings > Transfers > Maximum simultaneous transfers: 1
+```
+
+##### LAN
 ```bash
 Host     : 10.1.1.2
 Username : XXX
@@ -320,25 +348,12 @@ Port     : 21
 Quickconnect
 ```
 
-##### DELETE
+##### WIFI
 ```bash
-nmcli connection delete "PS3_LAN"
-```
-
-
-### WLAN
-##### FILEZILLA
-```bash
-pacman -S filezilla
-```
-```bash
-Edit > Settings > Transfers > Maximum simultaneous transfers: 1
-```
-```bash
-Host: 192.168.1.XXX
-Username: XXX
-Password: XXX
-Port: 21
+Host     : 192.168.1.XXX
+Username : XXX
+Password : XXX
+Port     : 21
 Quickconnect
 ```
 
@@ -360,6 +375,7 @@ sudo parted /dev/sdX
 sudo mkfs.vfat -F 32 -n "Verbatim" /dev/sdX1     # Fast Format
 sudo mkfs.vfat -c -F 32 -n "Verbatim" /dev/sdX1  # Slow Format & Bad-Sector Scan
 ```
+
 
 ### USB (MBR)(NTFS)
 ```bash
