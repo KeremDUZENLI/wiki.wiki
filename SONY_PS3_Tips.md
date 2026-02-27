@@ -29,14 +29,6 @@ find . -path "*/.Trash*" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" 
 done
 ```
 
-##### PLAYSTATION
-```bash
-/dev_hdd0/game/BLES80608/USRDIR/covers/
-```
-```bash
-
-```
-
 ##### RETRO
 ```bash
 /dev_hdd0/game/BLES80608/USRDIR/covers_retro/
@@ -86,6 +78,86 @@ done
   YEAR : 2001
   CPU  : 32-bit ARM7TDMI @ 16.78 MHz
   DIR  : vba
+```
+
+##### PLAYSTATION
+```bash
+/dev_hdd0/game/BLES80608/USRDIR/covers/
+```
+```bash
+• PS2 [Sony PlayStation 2]
+YEAR : 2000
+CPU  : 128-bit "Emotion Engine" @ 294.9 MHz
+
+• PSP [Sony PlayStation Portable]
+YEAR : 2004
+CPU  : 32-bit MIPS R4000-based (1~333 MHz)
+
+• PS3 [Sony PlayStation 3]
+YEAR : 2006
+CPU  : 64-bit Cell Broadband Engine @ 3.2 GHz
+```
+
+
+### GAME PSX
+##### BINMERGE
+```bash
+git clone https://github.com/putnam/binmerge
+```
+```bash
+cd binmerge
+chmod +x binmerge
+```
+```bash
+mv binmerge /usr/local/bin/
+```
+```bash
+cd ..
+rm -rf binmerge
+```
+```bash
+binmerge 'Disc1.cue' 'Disc1_Merged'
+```
+```bash
+# if later change names manually
+for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
+```
+
+##### POP-FE
+```bash
+pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
+pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
+```
+```bash
+git clone https://github.com/sahlberg/pop-fe
+mv pop-fe /opt/
+```
+```bash
+chmod +x /opt/pop-fe/pop-fe.py
+ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
+```
+```bash
+pop-fe --ps3-pkg="XXX.pkg" \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc1.cue" \
+"Disc2.cue"
+```
+```bash
+# struct.error: 'I'
+mkdir -p binmerge
+ln -s /usr/local/bin/binmerge binmerge/binmerge
+chmod +x binmerge/binmerge
+
+pop-fe --ps3-pkg="XXX.pkg" \
+--title "XXX" \
+--game_id "SLUS00000" \
+"Disc1.cue" \
+"Disc2.cue"
+```
+```bash
+# GUI
+python /opt/pop-fe/pop-fe-ps3.py
 ```
 
 
@@ -217,68 +289,6 @@ for iso in *.iso; do
     # 7. Delete the temporary folder
     sudo rmdir "$mnt_dir"
 done
-```
-
-
-### GAME PSX
-##### BINMERGE
-```bash
-git clone https://github.com/putnam/binmerge
-```
-```bash
-cd binmerge
-chmod +x binmerge
-```
-```bash
-mv binmerge /usr/local/bin/
-```
-```bash
-cd ..
-rm -rf binmerge
-```
-```bash
-binmerge 'Disc1.cue' 'Disc1_Merged'
-```
-```bash
-# if later change names manually
-for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
-```
-
-##### POP-FE
-```bash
-pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
-pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
-```
-```bash
-git clone https://github.com/sahlberg/pop-fe
-mv pop-fe /opt/
-```
-```bash
-chmod +x /opt/pop-fe/pop-fe.py
-ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
-```
-```bash
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# struct.error: 'I'
-mkdir -p binmerge
-ln -s /usr/local/bin/binmerge binmerge/binmerge
-chmod +x binmerge/binmerge
-
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# GUI
-python /opt/pop-fe/pop-fe-ps3.py
 ```
 
 
