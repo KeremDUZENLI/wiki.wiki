@@ -148,7 +148,8 @@ ARandR > Layout > Save As > Monitor_Setup.sh
 ```
 ```bash
 chmod +x ~/.screenlayout/Monitor_Setup.sh
-
+```
+```bash
 rm ~/.config/lxqt/lxqt-config-monitor.conf
 ```
 ```bash
