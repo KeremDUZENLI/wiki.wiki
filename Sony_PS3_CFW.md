@@ -129,19 +129,21 @@ XMB/In-Game PAD SHORTCUTS
 --------------------------------------------------
 ```
 ```bash
+Game > webMAN Games > webMAN Setup > PS3 webMAN [Cache]  # /dev_hdd0/tmp/wmtmp
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 
 Game > webMAN Games > webMAN Setup > Update webMAN MOD
-> PSP Minis Launcher [PSPM66820]           # PSP emulator simple
-> PSP Remasters Launcher [PSPC66820]       # PSP emulator advanced
-> PS3 Covers Pack                          # /dev_hdd0/game/BLES80608/USRDIR/covers       + /dev_hdd0/tmp/wmtmp/
-> PSX & PS2 Covers Pack                    # /dev_hdd0/game/BLES80608/USRDIR/covers_retro + /dev_hdd0/tmp/wmtmp/
-> RetroArch Community Edition [RETROARCH]  # /dev_hdd0/ROMS/                              + GBA | GENESIS | NES | SNES
-> multiMAN MOD [BLES80608]                 # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
-> IRISMAN [IRISMAN00]                      # Game > IRISMAN v4.91 > Start > Tools > File Manager
-> Movian M7 [HTSS00003]                    # /dev_hdd0/video/
-> Apollo Save Tool MOD [NP0APOLLO]         # Game save files
-> Artemis GUI [Cheats] [ARTPS3001]         # Game cheats
+> PSP Minis Launcher [PSPM66820]          # PSP emulator simple
+> PSP Remasters Launcher [PSPC66820]      # PSP emulator advanced
+> PS3 Covers Pack [BLES80608]             # /dev_hdd0/game/BLES80608/USRDIR/covers
+> PSX & PS2 Covers Pack [BLES80608]       # /dev_hdd0/game/BLES80608/USRDIR/covers_retro
+> RetroArch Community Edition [RETROARCH] # /dev_hdd0/ROMS/ + gba + genesis + nes + snes
+> multiMAN MOD [BLES80608]                # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
+> IRISMAN [IRISMAN00]                     # Game > IRISMAN v4.91 > Start > Tools > File Manager
+> Simple File Manager MOD [PS3SFM001]     # File manager
+> Movian M7 [HTSS00003]                   # /dev_hdd0/VIDEO/ + SUBTITLES
+> Apollo Save Tool MOD [NP0APOLLO]        # Game save files
+> Artemis GUI [Cheats] [ARTPS3001]        # Game cheats
 ```
 
 ### WEB
