@@ -139,14 +139,32 @@ xrandr --output HDMI-0 --brightness 1.0
 xrandr --output VGA-0 --brightness 1.0
 ```
 
+### Monitors
+```bash
+pacman -S arandr
+```
+```bash
+ARandR > Layout > Save As > monitor_setup.sh
+```
+```bash
+chmod +x ~/.screenlayout/monitor_setup.sh
+```
+```bash
+Preferences > LXQt Settings > Session Settings > Autostart
+> Name    : Monitors
+> Command : /home/YOUR_USERNAME/.screenlayout/monitor_setup.sh
+```
+
+
+
 # Shortcuts
 Preferences > LXQt Settings > Shortcut Keys
 
 ### Meta + F
 ```bash
-> Shortcut:    Meta + F
-> Description: File Manager
-> Command:     pcmanfm-qt
+> Shortcut    : Meta + F
+> Description : File Manager
+> Command     : pcmanfm-qt
 ```
 
 ### Meta + L
@@ -154,16 +172,16 @@ Preferences > LXQt Settings > Shortcut Keys
 pacman -S i3lock
 ```
 ```bash
-> Shortcut:    windows + l
-> Description: Lock Screen
-> Command:     i3lock --color=000000
+> Shortcut    : windows + l
+> Description : Lock Screen
+> Command     : i3lock --color=000000
 ```
 
 ### Meta + S
 ```bash
-> Shortcut:    Meta + S
-> Description: Launcher
-> Command:     lxqt-runner
+> Shortcut    : Meta + S
+> Description : Launcher
+> Command     : lxqt-runner
 ```
 
 ### Meta + V
@@ -172,21 +190,21 @@ pacman -S copyq
 ```
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
-> Name: CopyQ
-> Command: copyq
+> Name    : CopyQ
+> Command : copyq
 > Wait for system tray
 ```
 ```bash
-> Shortcut:    Meta + V
-> Description: CopyQ
-> Command:     copyq toggle
+> Shortcut    : Meta + V
+> Description : CopyQ
+> Command     : copyq toggle
 ```
 
 ### Shift + Meta + S
 ```bash
-> Shortcut:    Shift + Meta + S
-> Description: Screenshot
-> Command:     screengrab --region
+> Shortcut    : Shift + Meta + S
+> Description : Screenshot
+> Command     : screengrab --region
 ```
 
 # LXQT
