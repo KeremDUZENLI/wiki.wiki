@@ -144,15 +144,15 @@ xrandr --output VGA-0 --brightness 1.0
 pacman -S arandr
 ```
 ```bash
-ARandR > Layout > Save As > monitor_setup.sh
+ARandR > Layout > Save As > Monitor_Setup.sh
 ```
 ```bash
-chmod +x ~/.screenlayout/monitor_setup.sh
+chmod +x ~/.screenlayout/Monitor_Setup.sh
 ```
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
-> Name    : Monitors
-> Command : /home/YOUR_USERNAME/.screenlayout/monitor_setup.sh
+> Name    : Monitor_Setup
+> Command : /home/kerem/.screenlayout/Monitor_Setup.sh
 ```
 
 
