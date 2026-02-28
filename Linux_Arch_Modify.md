@@ -139,7 +139,7 @@ xrandr --output HDMI-0 --brightness 1.0
 xrandr --output VGA-0 --brightness 1.0
 ```
 
-### Monitors
+### Monitor Setup
 ```bash
 pacman -S arandr
 ```
@@ -153,6 +153,8 @@ chmod +x ~/.screenlayout/Monitor_Setup.sh
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name    : Monitor_Setup
 > Command : /home/kerem/.screenlayout/Monitor_Setup.sh
+
+! LXQt Autostart > Monitor Settings : Off
 ```
 
 
