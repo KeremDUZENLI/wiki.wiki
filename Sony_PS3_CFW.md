@@ -137,11 +137,11 @@ Game > webMAN Games > webMAN Setup > Update webMAN MOD
 > PSP Remasters Launcher [PSPC66820]      # PSP emulator advanced
 > PS3 Covers Pack [BLES80608]             # /dev_hdd0/game/BLES80608/USRDIR/covers
 > PSX & PS2 Covers Pack [BLES80608]       # /dev_hdd0/game/BLES80608/USRDIR/covers_retro
-> RetroArch Community Edition [RETROARCH] # /dev_hdd0/ROMS/ + gba + genesis + nes + snes
+> RetroArch Community Edition [RETROARCH] # /dev_hdd0/ROMS/ + gba/ + genesis/ + nes/ + snes/
 > multiMAN MOD [BLES80608]                # mmCM > Settings > Download Game Covers : No  |  Theme Audio : Disable
 > IRISMAN [IRISMAN00]                     # Game > IRISMAN v4.91 > Start > Tools > File Manager
 > Simple File Manager MOD [PS3SFM001]     # File manager
-> Movian M7 [HTSS00003]                   # /dev_hdd0/VIDEO/ + SUBTITLES
+> Movian M7 [HTSS00003]                   # /dev_hdd0/video/ + subtitles/
 > Apollo Save Tool MOD [NP0APOLLO]        # Game save files
 > Artemis GUI [Cheats] [ARTPS3001]        # Game cheats
 ```
