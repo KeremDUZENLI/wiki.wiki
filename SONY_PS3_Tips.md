@@ -483,10 +483,12 @@ fusermount -u /mnt/FTP
 
 ### SOUND
 ```bash
-pactl load-module module-loopback latency_msec=50
+pactl load-module module-loopback latency_msec=50 \
+  source_output_properties="'node.name=\"PS3_AUDIO\" media.name=\"PS3_AUDIO\" application.name=\"PS3_AUDIO\"'" \
+  sink_input_properties="'node.name=\"PS3_AUDIO\" media.name=\"PS3_AUDIO\" application.name=\"PS3_AUDIO\"'"
 ```
 ```bash
-# If Easy Effects Active
+# If pactl fails
 pw-loopback -n "PS3_Audio" -l 50
 ```
 ```bash
@@ -518,8 +520,8 @@ PulseAudio Volume Control > Input Devices > Built-in Audio Analog Stereo : 25%
 LXQt Settings > Session Settings
 Autostart
 Add
-> Name    : PS3_Audio
-> Command : pw-loopback -n "PS3_Audio" -l 50
+> Name    : PS3_AUDIO
+> Command : pactl load-module module-loopback latency_msec=50 source_output_properties="'node.name=\"PS3_AUDIO\" media.name=\"PS3_AUDIO\" application.name=\"PS3_AUDIO\"'" sink_input_properties="'node.name=\"PS3_AUDIO\" media.name=\"PS3_AUDIO\" application.name=\"PS3_AUDIO\"'"
 > "Wait"  : unchecked
 ```
 
