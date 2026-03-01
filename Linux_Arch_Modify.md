@@ -161,6 +161,20 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ! LXQt Autostart > Monitor Settings : Off
 ```
 
+##### Lock Screen (lightdm)
+```bash
+sudo cp ~/.screenlayout/Monitor_Setup.sh /usr/bin/Monitor_Setup
+```
+```bash
+sudo chmod +x /usr/bin/Monitor_Setup
+```
+```bash
+[Seat:*]
+...
+display-setup-script=/usr/bin/Monitor_Setup
+...
+```
+
 
 
 # Shortcuts
