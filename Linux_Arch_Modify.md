@@ -156,6 +156,7 @@ rm ~/.config/lxqt/lxqt-config-monitor.conf
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name    : Monitor_Setup
 > Command : /home/kerem/.screenlayout/Monitor_Setup.sh
+> "Wait"  : unchecked
 
 ! LXQt Autostart > Monitor Settings : Off
 ```
@@ -197,7 +198,7 @@ pacman -S copyq
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name    : CopyQ
 > Command : copyq
-> Wait for system tray
+> "Wait"  : checked
 ```
 ```bash
 > Shortcut    : Meta + V
