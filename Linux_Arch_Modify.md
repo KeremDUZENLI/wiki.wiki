@@ -181,6 +181,8 @@ nano ~/.config/lxqt/panel.conf
 # copy
 
 > [fancymenu2]
+type=fancymenu
+alignment=Left
 # paste
 ```
 
