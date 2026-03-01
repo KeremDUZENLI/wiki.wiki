@@ -291,7 +291,7 @@ picom &
 ### Windows Tiling
 ```bash
 nano /etc/xdg/openbox/rc.xml   # system-wide
-nano ~/.config/openbox/rc.xml  # current-user
+nano ~/.config/openbox/rc.xml  # current-user (dominant)
 ```
 ```bash
 <keyboard>
@@ -400,11 +400,12 @@ openbox --reconfigure
 ### Disable Desktop Scrolling
 ```bash
 pacman -S wmctrl
+
 wmctrl -n 1
 ```
 ```bash
 nano /etc/xdg/openbox/rc.xml   # system-wide
-nano ~/.config/openbox/rc.xml  # current-user
+nano ~/.config/openbox/rc.xml  # current-user (dominant)
 ```
 ```bash
 <desktops>
