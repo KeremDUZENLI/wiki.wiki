@@ -169,10 +169,9 @@ sudo cp ~/.screenlayout/Monitor_Setup.sh /usr/bin/Monitor_Setup
 sudo chmod +x /usr/bin/Monitor_Setup
 ```
 ```bash
-[Seat:*]
-...
-display-setup-script=/usr/bin/Monitor_Setup
-...
+nano /etc/lightdm/lightdm.conf
+> [Seat:*]
+> display-setup-script=/usr/bin/Monitor_Setup
 ```
 
 
