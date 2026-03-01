@@ -174,6 +174,16 @@ nano /etc/lightdm/lightdm.conf
 > display-setup-script=/usr/bin/Monitor_Setup
 ```
 
+##### LXQt (Fancy Application Menu)
+```bash
+nano ~/.config/lxqt/panel.conf
+> [fancymenu]
+# copy
+
+> [fancymenu2]
+# paste
+```
+
 
 
 # Shortcuts
