@@ -158,29 +158,29 @@ overlay:
     displayMode: XMB_GAME # Available options XMB_GAME, XMB, GAME 
     type:
       xmb:
-        position: TOP_LEFT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+        position: TOP_RIGHT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
         showFPS: On
         showCpuInfo: On
         showGpuInfo: On
-        showRamInfo: On
+        showRamInfo: Off
         showFanSpeed: On
         showFirmware: Off
         showAppName: Off
-        showClockSpeeds: On
+        showClockSpeeds: Off
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
-        showPlayTime: Off
+        showPlayTime: On
 
       game:
         position: TOP_RIGHT # Available options TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
         showFPS: On
         showCpuInfo: On
         showGpuInfo: On
-        showRamInfo: On
+        showRamInfo: Off
         showFanSpeed: On
         showFirmware: Off
         showAppName: Off
-        showClockSpeeds: On
+        showClockSpeeds: Off
         temperatureType: CELSIUS # Available options BOTH, CELSIUS, FAHRENHEIT
         textSize: 12.0
         showPlayTime: On
