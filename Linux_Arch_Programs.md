@@ -119,6 +119,7 @@ pacman -S blender
 ```bash
 yay -S neofetch
 yay -S google-chrome
+yay -S ddcui                # monitor settings (monitorian)
 ```
 
 ### git
