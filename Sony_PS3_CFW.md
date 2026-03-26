@@ -113,7 +113,7 @@ Scan for content
 > ROMS  
 --------------------------------------------------
 > Enable dynamic fan control (68°C)
-> PS2 Emulator (50%)
+> PS2 Emulator (40%)
 > CPU/RSX/FAN Chart
 --------------------------------------------------
 webman MOD Setup
