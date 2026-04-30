@@ -16,3 +16,27 @@ nmcli connection modify "dell-server" ipv4.method manual
 nmcli connection up "dell-server"
 
 
+
+ssh-copy-id -i ~/.ssh/id_rsa.pub Kerem@172.22.204.241
+ssh Kerem@172.22.204.241
+
+
+
+pacman -S tigervnc
+vncpasswd            # view-only password (n)
+
+
+
+mkdir -p ~/.vnc
+
+nano ~/.vnc/xstartup
+> #!/bin/sh
+> unset SESSION_MANAGER
+> unset DBUS_SESSION_BUS_ADDRESS
+> exec startlxqt
+
+
+
+chmod +x ~/.vnc/xstartup
+
+vncserver :1 -geometry 1680x1050 -depth 24
