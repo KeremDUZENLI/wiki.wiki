@@ -239,6 +239,7 @@ locale-gen
 
 nano /etc/locale.conf
 > LANG=en_US.UTF-8
+> LC_COLLATE=tr_TR.UTF-8
 > LC_NUMERIC=tr_TR.UTF-8
 > LC_TIME=tr_TR.UTF-8
 > LC_MONETARY=tr_TR.UTF-8
@@ -538,10 +539,17 @@ systemctl daemon-reexec
 ```bash
 sudo timedatectl set-ntp true
 sudo localectl set-keymap --no-convert trq
-sudo localectl set-x11-keymap --no-convert tr qwerty
+sudo localectl set-x11-keymap tr
 
+source /etc/profile
 locale
 localectl status
+```
+
+```bash
+cat /etc/locale.conf
+cat /etc/vconsole.conf
+cat /etc/X11/xorg.conf.d/00-keyboard.conf
 ```
 
 ```bash
