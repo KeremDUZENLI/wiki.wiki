@@ -203,7 +203,7 @@ Preferences > LXQt Settings > Shortcut Keys
 pacman -S i3lock
 ```
 ```bash
-> Shortcut    : windows + l
+> Shortcut    : Meta + l
 > Description : Lock Screen
 > Command     : i3lock --color=000000
 ```
