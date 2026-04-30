@@ -530,11 +530,6 @@ sysctl --system
 cat /proc/sys/vm/swappiness
 ```
 
-##### activate
-```bash
-systemctl daemon-reexec
-```
-
 ### 3.11 Initramfs
 ```bash
 sudo timedatectl set-ntp true
