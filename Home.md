@@ -4,6 +4,7 @@
 ## [Linux_Arch_Install](Linux_Arch_Install) 
 ## [Linux_Arch_Modify](Linux_Arch_Modify)
 ## [Linux_Arch_Programs](Linux_Arch_Programs)
+## [Linux_Arch_Server](Linux_Arch_Server)
 ## [Linux_Arch_Tips](Linux_Arch_Tips)
 ## [Linux_Ubuntu_Tips](Linux_Ubuntu_Tips) 
 ## [Sony_PS3](Sony_PS3)
