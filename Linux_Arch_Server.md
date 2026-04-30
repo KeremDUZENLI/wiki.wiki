@@ -18,15 +18,19 @@ nmcli connection up "dell-server"
 
 
 # SSH
-### SSH Activate
+### Activate
 ```bash
 pacman -S openssh
 systemctl enable --now sshd
 ```
 
-### SSH Copy
+### Copy
 ```bash
 ssh-copy-id -i ~/.ssh/id_rsa.pub Kerem@172.22.204.241
+```
+
+### Connect
+```bash
 ssh Kerem@172.22.204.241
 ```
 
