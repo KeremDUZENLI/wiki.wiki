@@ -12,7 +12,7 @@ PSP Remaster - Ad Hoc Mode : Off
 ### System Settings
 ```bash
 Automatic Update     : Off
-System Name          : PS3_20xx
+System Name          : CECH-2503B
 Display [What's New] : Off
 Disc Auto-Start      : Off
 ```
