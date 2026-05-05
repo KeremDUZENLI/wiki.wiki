@@ -133,6 +133,7 @@ Game > webMAN Games > webMAN Setup > PS3 webMAN [Cache]  # /dev_hdd0/tmp/wmtmp
 Game > webMAN Games > webMAN Setup > Block PSN Servers
 
 Game > webMAN Games > webMAN Setup > Update webMAN MOD
+> PS2 CONFIG Database [PS2CONFIG]         # PS2 Configs
 > PSP Minis Launcher [PSPM66820]          # PSP emulator simple
 > PSP Remasters Launcher [PSPC66820]      # PSP emulator advanced
 > PS3 Covers Pack [BLES80608]             # /dev_hdd0/game/BLES80608/USRDIR/covers
