@@ -33,6 +33,9 @@ nano ~/Desktop/XXX.pnach
 ```bash
 md5sum "XXX.iso"
 ```
+```bash
+curl -L -o ~/Desktop/SLUS-20362_1D2818AF.pnach https://raw.githubusercontent.com/PCSX2/pcsx2_patches/main/patches/SLUS-20362_1D2818AF.pnach
+```
 
 
 ### PS3
