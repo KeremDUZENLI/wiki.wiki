@@ -195,43 +195,6 @@ binmerge 'Disc1.cue' 'Disc1_Merged'
 for f in *.cue; do binfile=$(ls *.bin | head -1); sed -i "s/FILE \".*\" BINARY/FILE \"$binfile\" BINARY/" "$f"; done
 ```
 
-##### POP-FE
-```bash
-pacman -S python-pillow python-pycryptodome python-requests python-pypdf python-opencv python-gobject cairo mame-tools libsndfile tk
-pip install rarfile PyPDF2 pygubu tkinterdnd2 --break-system-packages
-```
-```bash
-git clone https://github.com/sahlberg/pop-fe
-mv pop-fe /opt/
-```
-```bash
-chmod +x /opt/pop-fe/pop-fe.py
-ln -s /opt/pop-fe/pop-fe.py /usr/local/bin/pop-fe
-```
-```bash
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# struct.error: 'I'
-mkdir -p binmerge
-ln -s /usr/local/bin/binmerge binmerge/binmerge
-chmod +x binmerge/binmerge
-
-pop-fe --ps3-pkg="XXX.pkg" \
---title "XXX" \
---game_id "SLUS00000" \
-"Disc1.cue" \
-"Disc2.cue"
-```
-```bash
-# GUI
-python /opt/pop-fe/pop-fe-ps3.py
-```
-
 
 
 # IMAGE PREPARE
