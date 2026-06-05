@@ -5,7 +5,7 @@ PSP Remaster - Screen Mode : Normal
 PSP Remaster - 3D Display  : Off
 PSP Remaster - Ad Hoc Mode : Off
 
-PS - Upscaler              : Normal
+PS - Upscaler              : Full Screen
 PS - Smoothing             : On
 ```
 
