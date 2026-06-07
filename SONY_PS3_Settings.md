@@ -83,7 +83,7 @@ Fix CBOMB
 Toggle Gameboot           : Disable
 Toggle Coldboot           : Original
 Toggle Coldboot Animation : Disable
-Toggle XMB Waves          : Enable   # Themes
+Toggle XMB Waves          : Disable   # Themes
 ```
 
 
