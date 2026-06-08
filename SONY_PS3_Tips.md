@@ -447,7 +447,7 @@ fusermount -u /mnt/FTP
 ```
 
 
-### SOUND
+### AUDIO
 ```bash
 pactl load-module module-loopback latency_msec=50 \
   source_output_properties="'node.name=\"PS3_AUDIO\" media.name=\"PS3_AUDIO\" application.name=\"PS3_AUDIO\"'" \
