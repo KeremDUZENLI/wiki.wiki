@@ -222,11 +222,8 @@ rsync -aAXv --delete --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/
 ##### Fstab
 ```bash
 genfstab -U -p /mnt/new_ssd >> /mnt/new_ssd/etc/fstab
-cat /mnt/new_ssd/etc/fstab
-
-# Adding other disks
 nano /mnt/new_ssd/etc/fstab
-> UUID=XXXX-XXXX  /SharedDisk  ntfs3  defaults,noatime,uid=1000,gid=1000  0  0
+> # Comment out old ones
 ```
 
 ### 3. Bootloader
@@ -306,12 +303,12 @@ parted /dev/sdX --align optimal
 lsblk -f
 
 nano /etc/fstab
-> # HDD (ext4)
-> UUID=XXXX-XXXX  /mnt/HDD  ext4      defaults,noatime  0  2
+> # HDD (000GB)
+> UUID=XX-XX-XX-XX-XX    /mnt/XXX  ext4     defaults,noatime                                                    0  2
+> UUID=XXXX-XXXX         /mnt/XXX  exfat    defaults,nofail,uid=1000,gid=1000,dmask=022,fmask=133               0  0
+> UUID=XXXXXXXXXXXXXXXX  /mnt/XXX  ntfs3    defaults,noatime,uid=1000,gid=1000,umask=000                        0  0  # New-Fast
+> UUID=XXXXXXXXXXXXXXXX  /mnt/XXX  ntfs-3g  defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133  0  0  # Stable-Slow
 
-> # HDD (ntfs)
-> UUID=XXXX-XXXX  /mnt/PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
-> UUID=XXXX-XXXX  /mnt/PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
 
 systemctl daemon-reload
 mount -a
@@ -341,12 +338,11 @@ umount /home/kerem/Data_PS3
 lsblk -f
 
 nano /etc/fstab
-> # HDD (ext4)
-> UUID=XXXX-XXXX  /mnt/HDD  ext4      defaults,noatime  0  2
-
-> # HDD (ntfs)
-> UUID=XXXX-XXXX  /mnt/PS3  ntfs-3g   defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133    0  0  # Stable-Slow
-> UUID=XXXX-XXXX  /mnt/PS3  ntfs3     defaults,noatime,uid=1000,gid=1000,umask=000                          0  0  # New-Fast
+> # HDD (000GB)
+> UUID=XX-XX-XX-XX-XX    /mnt/XXX  ext4     defaults,noatime                                                    0  2
+> UUID=XXXX-XXXX         /mnt/XXX  exfat    defaults,nofail,uid=1000,gid=1000,dmask=022,fmask=133               0  0
+> UUID=XXXXXXXXXXXXXXXX  /mnt/XXX  ntfs3    defaults,noatime,uid=1000,gid=1000,umask=000                        0  0  # New-Fast
+> UUID=XXXXXXXXXXXXXXXX  /mnt/XXX  ntfs-3g  defaults,nosuid,nodev,nofail,uid=1000,gid=1000,dmask=022,fmask=133  0  0  # Stable-Slow
 
 systemctl daemon-reload
 mount -a
@@ -371,8 +367,7 @@ rmdir /home/kerem/Data_PS3
 swapoff /swapfile
 rm /swapfile
 nano /etc/fstab
-> /swapfile    none    swap    defaults    0 0
-# DELETE that line
+> /swapfile    none    swap    defaults    0 0  # DELETE that line
 ```
 
 ### 2. zRAM Install
