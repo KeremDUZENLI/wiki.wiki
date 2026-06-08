@@ -121,6 +121,7 @@ webman MOD Setup
 > Disable startup notification of WebMAN on the XMB (check)
 > Pwd: XXX
 --------------------------------------------------
+> WebMAN Games (uncheck)
 > Disable content scan on startup
 > PARAM.SFO > Info : Path + ID
 --------------------------------------------------
