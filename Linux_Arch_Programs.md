@@ -33,15 +33,15 @@ e/n/d/r/c/s/q> q
 ```
 
 ```bash
-rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress --dry-run   # safe run
-rclone bisync --resync gdrive:/ /home/kerem/Data/GoogleDrive --progress             # config modification
+rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress --dry-run   # safe run
+rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress             # config modification
 rclone config reconnect gdrive:                                                     # re-authenticate
 ```
 
 ```bash
-rclone sync gdrive:/ /home/kerem/Data/GoogleDrive --progress     # download from drive
-rclone sync /home/kerem/Data/GoogleDrive gdrive:/ --progress     # upload local changes
-rclone bisync gdrive:/ /home/kerem/Data/GoogleDrive --progress   # sync
+rclone sync gdrive:/ /home/kerem/DATA/GoogleDrive --progress     # download from drive
+rclone sync /home/kerem/DATA/GoogleDrive gdrive:/ --progress     # upload local changes
+rclone bisync gdrive:/ /home/kerem/DATA/GoogleDrive --progress   # sync
 ```
 
 ### OneDrive
@@ -59,7 +59,7 @@ nano ~/.config/onedrive/sync_list
 > /FOLDER2/*
 
 nano ~/.config/onedrive/config
-> sync_dir = "/home/kerem/Data/OneDrive"
+> sync_dir = "/home/kerem/DATA/OneDrive"
 > threads = "2"
 ```
 
@@ -77,9 +77,9 @@ onedrive --resync --sync --verbose                                         # ful
 ### Local
 ```bash
 # one-way mirroring (ssd --> hdd)
-rclone sync /home/kerem/Data/GitHub /mnt/HDD/[Data]/GitHub --progress
-rclone sync /home/kerem/Data/GoogleDrive /mnt/HDD/[Data]/GoogleDrive --progress
-rclone sync /home/kerem/Data/OneDrive /mnt/HDD/[Data]/OneDrive --progress
+rclone sync /home/kerem/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
+rclone sync /home/kerem/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
+rclone sync /home/kerem/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ```
 
 ### Find File
