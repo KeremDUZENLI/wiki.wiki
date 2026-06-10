@@ -294,7 +294,7 @@ parted /dev/sdX --align optimal
 | Format | Fast Format                         | Slow Format & Bad-Sector Scan                                                  |
 | ------ | ----------------------------------- | ------------------------------------------------------------------------------ |
 | ext4   | mkfs.ext4 -L "Label" /dev/sdX1      | mkfs.ext4 -E lazy_itable_init=0,lazy_journal_init=0 -c -c -L "Label" /dev/sdX1 |
-| ntfs   | mkfs.ntfs -Q -L "Label" /dev/sdX1   | sudo mkfs.ntfs -L "Label" /dev/sdX1                                            |
+| ntfs   | mkfs.ntfs -Q -L "Label" /dev/sdX1   | mkfs.ntfs -L "Label" /dev/sdX1                                                 |
 | fat32  | mkfs.fat -F 32 -L "Label" /dev/sdX1 | mkfs.fat -F 32 -c -L "Label" /dev/sdX1                                         |
 ```
 
