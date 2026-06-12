@@ -438,7 +438,8 @@ rclone config create PS3_FTP ftp host 192.168.1.XXX user XXX pass XXX
 rclone mount PS3_FTP: /mnt/FTP --vfs-cache-mode off --no-modtime --no-checksum --transfers=1 &
 ```
 ```bash
-tree -L 2 /mnt/FTP   # 2 levels deep
+tree -L 2 /mnt/FTP                     # 2 levels deep
+du -h --max-depth=1 /mnt/FTP/dev_hdd0  # file size (or check by WebMAN)
 ```
 
 ##### TURN OFF
