@@ -347,6 +347,7 @@ UPnP           : Disable
 ```
 
 ##### WIFI
+```bash
 IP Address     : 192.168.1.XXX
 Subnet Mask    : 255.255.255.0
 Default Router : 192.168.1.254  # ip route
