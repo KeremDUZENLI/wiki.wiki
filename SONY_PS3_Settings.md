@@ -44,7 +44,7 @@ Video Output Settings            : 480p|720p|1080p
 Screensaver                      : After 5 Minutes
 Cross Color Reduction Filter     : Off
 RGB Full Range (HDMI)            : Full
-Y Pb/Cb Pr/Cr Super-White (HDMI) : On
+Y Pb/Cb Pr/Cr Super-White (HDMI) : Off
 Deep Color Output (HDMI)         : Off
 ```
 
