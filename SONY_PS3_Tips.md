@@ -366,23 +366,22 @@ pacman -S filezilla
 ```bash
 Edit > Settings > Transfers > Maximum simultaneous transfers: 1
 ```
-
-##### LAN
 ```bash
-Host     : 10.1.1.2
-Username : XXX
-Password : XXX
-Port     : 21
-Quickconnect
-```
+Site Manager > General >
+Protocol   : FTP
+Host (LAN) : 10.1.1.2 | Host (WIFI) : 192.168.1.251
+Port: 21
+Encryption : Only use plain FTP
+-----
+Logon Type : Normal
+Username   : XXX
+Password   : XXX
 
-##### WIFI
-```bash
-Host     : 192.168.1.XXX
-Username : XXX
-Password : XXX
-Port     : 21
-Quickconnect
+Site Manager > Transfer Settings >
+Limit Number of Connections : 1
+
+Site Manager > Charset >
+Use custom charset: cp1252
 ```
 
 
