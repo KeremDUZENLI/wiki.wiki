@@ -22,6 +22,22 @@ git config --local --list
 Command Plate > GitLab: Add Account to VS Code
 ```
 
+### MacOS
+```bash
+# configure line ending
+git config --global core.autocrlf input
+
+# ignore file permission
+git config --global core.filemode false
+```
+
+```bash
+# ignore .DS_Store
+echo ".DS_Store" >> ~/.gitignore_global
+echo "._.DS_Store" >> ~/.gitignore_global
+git config --global core.excludesfile ~/.gitignore_global
+```
+
 ---
 
 ## SSH KEY MANAGEMENT
