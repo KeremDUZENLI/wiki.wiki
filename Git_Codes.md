@@ -22,7 +22,7 @@ git config --local --list
 Command Plate > GitLab: Add Account to VS Code
 ```
 
-### MacOS
+### Cross-Platform Issues
 ```bash
 # configure line ending
 git config --global core.autocrlf input
