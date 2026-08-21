@@ -76,10 +76,15 @@ onedrive --resync --sync --verbose                                         # ful
 
 ### Local
 ```bash
-# one-way mirroring (ssd --> hdd)
+# one-way mirroring (linux ssd --> external ssd)
 rclone sync /home/kerem/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
 rclone sync /home/kerem/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
 rclone sync /home/kerem/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
+
+# one-way mirroring (mac ssd --> external ssd)
+rclone sync /Users/krmdznl/DATA/GitHub /Volumes/ExternalSSD/DATA/GitHub --progress
+rclone sync /Users/krmdznl/DATA/GoogleDrive /Volumes/ExternalSSD/DATA/GoogleDrive --progress
+rclone sync "/Users/krmdznl/DATA/OneDrive - Debreceni Egyetem" "/Volumes/ExternalSSD/DATA/OneDrive - Debreceni Egyetem" --progress
 ```
 
 ### Find File
