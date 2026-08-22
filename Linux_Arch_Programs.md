@@ -75,12 +75,16 @@ onedrive --resync --sync --verbose                                         # ful
 ```
 
 ### Local
+##### Linux
 ```bash
 # one-way mirroring (linux ssd --> external ssd)
 rclone sync /home/kerem/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
 rclone sync /home/kerem/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
 rclone sync /home/kerem/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
+```
 
+##### MacOS
+```bash
 # one-way mirroring (mac ssd --> external ssd)
 rclone sync /Users/krmdznl/Documents/GitHub /Volumes/SanDisk/DATA/GitHub --progress --exclude "**/._*" --exclude "**/.DS_Store" --exclude "Icon\r" --exclude ".Trash/**"
 rclone sync "/Users/krmdznl/My Drive" /Volumes/SanDisk/DATA/GoogleDrive --progress --exclude "**/._*" --exclude "**/.DS_Store" --exclude "Icon\r" --exclude ".Trash/**"
