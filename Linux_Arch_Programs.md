@@ -82,10 +82,9 @@ rclone sync /home/kerem/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
 rclone sync /home/kerem/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 
 # one-way mirroring (mac ssd --> external ssd)
-rclone sync /Users/krmdznl/Documents/GitHub /Volumes/SanDisk/DATA/GitHub --progress
-rclone sync "/Users/krmdznl/My Drive" /Volumes/SanDisk/DATA/GoogleDrive --progress
-
-rclone sync "/Users/krmdznl/DATA/OneDrive - Debreceni Egyetem" "/Volumes/SanDisk/DATA/OneDrive - Debreceni Egyetem" --progress
+rclone sync /Users/krmdznl/Documents/GitHub /Volumes/SanDisk/DATA/GitHub --progress --exclude "**/._*" --exclude "**/.DS_Store" --exclude "Icon\r" --exclude ".Trash/**"
+rclone sync "/Users/krmdznl/My Drive" /Volumes/SanDisk/DATA/GoogleDrive --progress --exclude "**/._*" --exclude "**/.DS_Store" --exclude "Icon\r" --exclude ".Trash/**"
+rclone sync /Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem '/Volumes/SanDisk/DATA/OneDrive - Debreceni Egyetem' --progress --exclude "**/._*" --exclude "**/.DS_Store" --exclude "Icon\r" --exclude ".Trash/**"
 ```
 
 ### Find File
