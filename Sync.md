@@ -105,5 +105,5 @@ find -iname "*Fujitsu*"
 
 ### MacOS
 ```bash
-find /Volumes/SanDisk/DATA/ \( -name "._*" -o -name ".DS_Store" -o -name $'Icon\r' -o -name ".Trash" \) -delete
+find /Volumes/SanDisk/DATA/ -depth \( -name "._*" -o -name ".DS_Store" -o -name $'Icon\r' -o -name ".Trash" \) -delete
 ```
