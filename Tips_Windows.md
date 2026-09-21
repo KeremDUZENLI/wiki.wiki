@@ -47,12 +47,13 @@ hh:mm tt
 ```
 
 ### Time Sync
-regedit
 ```bash
 HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
 New DWORD (32-bit): RealTimeIsUniversal
 Set value: 1
 ```
+
+
 
 # OneDrive
 1. purge leftovers
@@ -74,6 +75,8 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OneDrive
 HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\OneDrive
 New > DWORD (32-bit): DisableFileSyncNGSC | Value: 0   # create only if it doesn’t exist
 ```
+
+
 
 # System
 ### Turn Off Hibernate
