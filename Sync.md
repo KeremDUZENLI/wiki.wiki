@@ -95,6 +95,15 @@ rclone sync "/Users/krmdznl/My Drive" "/Volumes/SanDisk/DATA/GoogleDrive" -v --e
 rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
 ```
 
+### Windows
+```bash
+rclone sync "C:\Users\kerem\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+
+rclone sync "C:\Users\kerem\My Drive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+
+rclone sync "C:\Users\kerem\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+```
+
 
 
 # Find File
@@ -106,4 +115,9 @@ find -iname "*Fujitsu*"
 ### MacOS
 ```bash
 find /Volumes/SanDisk/DATA/ -depth \( -name "._*" -o -name ".DS_Store" -o -name $'Icon\r' -o -name ".Trash" \) -delete
+```
+
+### Windows
+```bash
+Get-ChildItem -Path ".\*" -Include "desktop.ini", "Thumbs.db" -Recurse -Force -ErrorAction SilentlyContinue | Remove-Item -Force
 ```
