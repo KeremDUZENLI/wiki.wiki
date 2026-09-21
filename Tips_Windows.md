@@ -102,7 +102,7 @@ Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uni
 # Backup
 ### SSH
 ```bash
-Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.shh" -Recurse -Force
+Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
 ```
 ```bash
 # 1. Create the .ssh directory in your new user profile
@@ -120,13 +120,16 @@ icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
 
 ### Thunderbird
 ```bash
-Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:APPDATA\Thunderbird" -Recurse -Force
+Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
 ```
 ```bash
-Copy-Item -Path "D:\BACKUP\Thunderbird_Backup\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
+Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
 ```
 
 ### Postgres
 ```bash
 & "C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > "$env:USERPROFILE\Desktop\Postgres.sql"
+```
+```bash
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f "D:\BACKUP\Postgres.sql"
 ```
