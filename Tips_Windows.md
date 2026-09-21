@@ -91,3 +91,42 @@ powercfg -h off
 ```cmd
 Set-WindowsReservedStorageState -State disabled
 ```
+
+### Installed Apps
+```bash
+Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Select-Object DisplayName | Where-Object { $_.DisplayName -ne $null } | Sort-Object DisplayName | Out-File "$env:USERPROFILE\Desktop\Installed_Apps.txt"
+```
+
+
+
+# Backup
+### SSH
+```bash
+Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.shh" -Recurse -Force
+```
+```bash
+# 1. Create the .ssh directory in your new user profile
+New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
+
+# 2. Copy the key files from the external SSD
+Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+
+# 3. Strip inherited permissions from the private key
+icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
+
+# 4. Grant read-only access strictly to the current user
+icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
+```
+
+### Thunderbird
+```bash
+Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:APPDATA\Thunderbird" -Recurse -Force
+```
+```bash
+Copy-Item -Path "D:\BACKUP\Thunderbird_Backup\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
+```
+
+### Postgres
+```bash
+& "C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > "$env:USERPROFILE\Desktop\Postgres.sql"
+```
