@@ -79,11 +79,11 @@ onedrive --resync --sync --verbose                                         # ful
 # Local
 ### Linux
 ```bash
-rclone sync /home/kerem/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
+rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
 
-rclone sync /home/kerem/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
+rclone sync /home/krmdznl/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
 
-rclone sync /home/kerem/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
+rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ```
 
 ### MacOS
@@ -97,11 +97,11 @@ rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Vo
 
 ### Windows
 ```bash
-rclone sync "C:\Users\kerem\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 
-rclone sync "C:\Users\kerem\My Drive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\My Drive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 
-rclone sync "C:\Users\kerem\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 ```
 
 
