@@ -55,6 +55,27 @@ Set value: 1
 
 
 
+# System
+### Turn Off Hibernate
+cmd (admin):
+```cmd
+powercfg -h off
+```
+
+### Free up disk
+1. Disk Cleanup
+2. PowerShell (admin)
+```cmd
+Set-WindowsReservedStorageState -State disabled
+```
+
+### Installed Apps
+```bash
+Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Select-Object DisplayName | Where-Object { $_.DisplayName -ne $null } | Sort-Object DisplayName | Out-File "$env:USERPROFILE\Desktop\Installed_Apps.txt"
+```
+
+
+
 # OneDrive
 1. purge leftovers
 ```bash
@@ -74,27 +95,6 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OneDrive
 ```bash
 HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\OneDrive
 New > DWORD (32-bit): DisableFileSyncNGSC | Value: 0   # create only if it doesn’t exist
-```
-
-
-
-# System
-### Turn Off Hibernate
-cmd (admin):
-```cmd
-powercfg -h off
-```
-
-### Free up disk
-1. Disk Cleanup
-2. PowerShell (admin)
-```cmd
-Set-WindowsReservedStorageState -State disabled
-```
-
-### Installed Apps
-```bash
-Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Select-Object DisplayName | Where-Object { $_.DisplayName -ne $null } | Sort-Object DisplayName | Out-File "$env:USERPROFILE\Desktop\Installed_Apps.txt"
 ```
 
 
@@ -132,4 +132,20 @@ Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird
 ```
 ```bash
 & "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f "D:\BACKUP\Postgres.sql"
+```
+
+
+
+# Rufus
+```bash
+Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
+Checked   : Remove requirement for an online Microsoft account   
+Checked   : Create a local account with username: krmdznl   
+Checked   : Set regional options to the same values as this user's   
+Checked   : Disable data collection (Skip privacy questions)   
+Unchecked : ⚠️ SILENTLY ⚠️ erase disk and install: Windows 11 Education   
+Checked   : Disable BitLocker automatic device encryption   
+Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
+Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
+Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
 ```
