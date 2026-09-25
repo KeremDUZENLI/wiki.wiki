@@ -41,14 +41,6 @@ Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Deskto
 Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
 ```
 
-### Postgres
-```bash
-& "C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > "$env:USERPROFILE\Desktop\Postgres.sql"
-```
-```bash
-& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f "D:\BACKUP\Postgres.sql"
-```
-
 
 
 # Regedit
