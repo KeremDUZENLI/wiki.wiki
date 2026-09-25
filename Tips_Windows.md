@@ -1,3 +1,56 @@
+# Rufus
+```bash
+Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
+Checked   : Remove requirement for an online Microsoft account   
+Checked   : Create a local account with username: krmdznl   
+Checked   : Set regional options to the same values as this user's   
+Checked   : Disable data collection (Skip privacy questions)   
+Unchecked : ⚠️ SILENTLY ⚠️ erase disk and install: Windows 11 Education   
+Checked   : Disable BitLocker automatic device encryption   
+Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
+Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
+Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
+```
+
+
+
+# Backup
+### SSH
+```bash
+Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
+```
+```bash
+# 1. Create the .ssh directory in your new user profile
+New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
+
+# 2. Copy the key files from the external SSD
+Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+
+# 3. Strip inherited permissions from the private key
+icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
+
+# 4. Grant read-only access strictly to the current user
+icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
+```
+
+### Thunderbird
+```bash
+Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
+```
+```bash
+Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
+```
+
+### Postgres
+```bash
+& "C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > "$env:USERPROFILE\Desktop\Postgres.sql"
+```
+```bash
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f "D:\BACKUP\Postgres.sql"
+```
+
+
+
 # Regedit
 ### Classic Right-Click Menu
 ```bash
@@ -95,57 +148,4 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OneDrive
 ```bash
 HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\OneDrive
 New > DWORD (32-bit): DisableFileSyncNGSC | Value: 0   # create only if it doesn’t exist
-```
-
-
-
-# Backup
-### SSH
-```bash
-Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
-```
-```bash
-# 1. Create the .ssh directory in your new user profile
-New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
-
-# 2. Copy the key files from the external SSD
-Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
-
-# 3. Strip inherited permissions from the private key
-icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
-
-# 4. Grant read-only access strictly to the current user
-icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
-```
-
-### Thunderbird
-```bash
-Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
-```
-```bash
-Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
-```
-
-### Postgres
-```bash
-& "C:\Program Files\PostgreSQL\17\bin\pg_dumpall.exe" -U postgres > "$env:USERPROFILE\Desktop\Postgres.sql"
-```
-```bash
-& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f "D:\BACKUP\Postgres.sql"
-```
-
-
-
-# Rufus
-```bash
-Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
-Checked   : Remove requirement for an online Microsoft account   
-Checked   : Create a local account with username: krmdznl   
-Checked   : Set regional options to the same values as this user's   
-Checked   : Disable data collection (Skip privacy questions)   
-Unchecked : ⚠️ SILENTLY ⚠️ erase disk and install: Windows 11 Education   
-Checked   : Disable BitLocker automatic device encryption   
-Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
-Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
-Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
 ```
