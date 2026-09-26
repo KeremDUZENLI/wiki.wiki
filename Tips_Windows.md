@@ -71,14 +71,15 @@ reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDri
 echo      - [OK] Hardware driver exclusivity enforced.
 
 :: 2. UI, Keyboard Layout, and Regional Culture Initialization
-echo [*] Applying English UI, Turkish-Q layout, and Turkish culture...
+echo [*] Enforcing English UI with exclusive Turkish Q layout and Turkish regional formats...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
     "$l = New-WinUserLanguageList 'en-US'; " ^
     "$l[0].InputMethodTips.Clear(); " ^
     "$l[0].InputMethodTips.Add('0409:0000041F'); " ^
     "Set-WinUserLanguageList -LanguageList $l -Force; " ^
     "Set-Culture -CultureInfo 'tr-TR'; " ^
-    "Set-WinUILanguageOverride -Language 'en-US'" >nul
+    "Set-WinUILanguageOverride -Language 'en-US'; " ^
+    "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue" >nul
 echo      - [OK] Language, input, and regional formats configured.
 
 :: 3. Kernel Power & Storage Footprint
