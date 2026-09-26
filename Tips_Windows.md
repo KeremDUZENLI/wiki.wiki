@@ -4,7 +4,6 @@
 ```bash
 Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
 ```
-
 ##### After Format
 ```bash
 # 1. Create the .ssh directory in your new user profile
@@ -25,7 +24,6 @@ icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
 ```bash
 Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
 ```
-
 ##### After Format
 ```bash
 Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
@@ -130,7 +128,6 @@ choice /c YN /m "Would you like to restart now, or wait until after debloating? 
 if errorlevel 2 exit /b
 if errorlevel 1 shutdown /r /t 5 /c "Restarting workstation in 5 seconds..."
 ```
-
 
 
 
