@@ -65,13 +65,13 @@ git config --global init.defaultBranch main
 # GIT CONFIGURATION
 ### Global Configuration
 ```bash
-git config --global user.name "UserNAME"
+git config --global user.name "User NAME"
 git config --global user.email "...@gmail.com"
 ````
 
 ### Local Configuration
 ```bash
-git config --local user.name "UserNAME"
+git config --local user.name "User NAME"
 git config --local user.email "...@gmail.com"
 ```
 
