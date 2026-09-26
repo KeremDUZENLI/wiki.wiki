@@ -1,4 +1,68 @@
-## GIT CONFIGURATION
+# GIT INSTALL
+### Windows GUI
+```bash
+### SCREEN 1: Select Components
+# [ ] Additional icons -> On the Desktop             (Unchecked)
+# [X] Windows Explorer integration -> Open Git Bash  (Checked)
+# [ ] Windows Explorer integration -> Open Git GUI   (Unchecked)
+# [X] Git LFS (Large File Support)                   (Checked)
+# [X] Associate .git* configuration files            (Checked)
+# [X] Associate .sh files to be run with Bash        (Checked)
+# [ ] Check daily for Git for Windows updates        (Unchecked)
+# [X] Add a Git Bash Profile to Windows Terminal     (Checked)
+# [X] Scalar (Git add-on for large-scale repos)      (Checked)
+
+### SCREEN 2: Default Editor
+# (*) Use the Nano editor by default                 (Selected)
+
+# SCREEN 3: Adjusting PATH Environment
+# (*) Git from the command line and also from 3rd-party software (Option 2)
+
+# SCREEN 4: HTTPS Transport Backend
+# (*) Use the native Windows Secure Channel library  (Selected)
+
+# SCREEN 5: Line Ending Conversions
+# (*) Checkout as-is, commit Unix-style line endings (Option 2: core.autocrlf = input)
+
+# SCREEN 6: Terminal Emulator
+# (*) Use MinTTY (the default terminal of MSYS2)     (Selected)
+
+# SCREEN 7: Default `git pull` Behavior
+# (*) Merge (or Rebase depending on your workflow)   (Selected)
+
+# SCREEN 8: Credential Helper
+# (*) Git Credential Manager                         (Selected)
+
+# SCREEN 9: Extra Options
+# [X] Enable file system caching                     (Checked: core.fscache = true)
+# [ ] Enable symbolic links                          (Unchecked: core.symlinks = false)
+```
+
+### Windows
+```bash
+git config --global core.editor "nano"
+git config --global http.sslBackend "schannel"
+git config --global core.autocrlf "input"
+git config --global pull.rebase "false"
+git config --global credential.helper "manager"
+git config --global core.fscache true
+git config --global core.symlinks false
+git config --global init.defaultBranch "main"
+```
+
+### MacOS
+```bash
+git config --global core.editor "nano"
+git config --global core.autocrlf input
+git config --global pull.rebase false
+git config --global credential.helper osxkeychain
+git config --global core.symlinks true
+git config --global init.defaultBranch main
+```
+
+---
+
+# GIT CONFIGURATION
 ### Global Configuration
 ```bash
 git config --global user.name "UserNAME"
@@ -40,7 +104,7 @@ git config --global core.excludesfile ~/.gitignore_global
 
 ---
 
-## SSH KEY MANAGEMENT
+# SSH KEY MANAGEMENT
 ### RSA Key for GitHub
 ```bash
 ssh-keygen -t rsa -b 4096 -C "...@gmail.com"
@@ -66,7 +130,7 @@ ssh -T git@gitlab.com
 
 ---
 
-## REPOSITORY OPERATIONS
+# REPOSITORY OPERATIONS
 ### Initialize a new Git repository
 ```bash
 git init test_project
@@ -112,7 +176,7 @@ git commit -m "Apply .gitignore rules: untrack ignored files"
 
 ---
 
-## BRANCH OPERATIONS
+# BRANCH OPERATIONS
 ### Set Main Branch
 ```bash
 git config --global init.defaultBranch main
@@ -144,12 +208,12 @@ git push origin main
 ```
 
 ### Delete Branch
-#### Delete Locally
+##### Delete Locally
 ```bash
 git branch -d v1_branch
 ```
 
-#### Delete Remotely
+##### Delete Remotely
 ```bash
 git push origin --delete v1_branch
 git pull --prune
@@ -164,7 +228,7 @@ git log --all --oneline
 
 ---
 
-## RESTORING CHANGES
+# RESTORING CHANGES
 ### See a Reference of All Actions (for recovery)
 ```bash
 git reflog
@@ -209,7 +273,7 @@ git stash clear     # clear all stashed entries
 
 ---
 
-## GITIGNORE
+# GITIGNORE
 ```bash
 # Generic
 *.env
