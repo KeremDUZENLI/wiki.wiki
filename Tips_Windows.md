@@ -1,3 +1,36 @@
+# Tips
+### .json in Notepad
+```bash
+# 1. Wipe out any broken user-level configuration fragments
+Remove-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.json" -Recurse -ErrorAction SilentlyContinue
+
+# 2. Generate clean system-wide root classes for the file extension
+New-Item -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Force
+
+# 3. Force-bind double-click events directly to the Notepad binary engine
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Name "(default)" -Value 'C:\Windows\System32\notepad.exe "%1"' -Force
+
+# 4. Restart Windows Explorer shell to instantly apply changes
+Stop-Process -Name explorer -Force
+```
+
+### tree in PowerShell
+```bash
+# 1. Enable PowerShell scripts to run for your user account
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+
+# 2. Create the startup profile script if it does not exist
+if (!(Test-Path $PROFILE)) { New-Item -Type File -Path $PROFILE -Force }
+
+# 3. Add the permanent shortcut mapping to the profile file
+Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin32\bin\tree.exe"'
+
+# 4. Instantly reload the profile to activate it in this window
+. $PROFILE
+```
+
+
+
 # Backup
 ### SSH
 ##### Before Format
