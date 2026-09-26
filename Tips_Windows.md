@@ -51,6 +51,12 @@ icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
 # 4. Grant read-only access strictly to the current user
 icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
 ```
+```bash
+# 5. Windows OpenSSH agent is disabled by default. Enable the daemon, start it, and load your private key into volatile memory
+Set-Service -Name ssh-agent -StartupType Automatic
+Start-Service -Name ssh-agent
+ssh-add "$env:USERPROFILE\.ssh\id_rsa"
+```
 
 ### Thunderbird
 ##### Before Format
