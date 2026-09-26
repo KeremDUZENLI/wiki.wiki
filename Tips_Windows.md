@@ -99,12 +99,19 @@ if %errorlevel% equ 0 (
     echo      - [NOTE] Servicing lock detected. Storage will release on next servicing cycle.
 )
 
-:: 4. Time Format & RTC Integrity (Zero Network Dependencies)
-echo [*] Enforcing local RTC alignment and 12-hour AM/PM presentation...
+:: 4. Time Format & RTC Integrity
+echo [*] Enforcing local RTC alignment, registering w32time, and locking 12-hour AM/PM...
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /f >nul 2>&1
+
+:: Ensure service exists, configure NTP peers, and enable automatic boot start (100% offline-safe)
+sc query w32time >nul 2>&1 || w32tm /register >nul 2>&1
+sc config w32time start= auto >nul 2>&1
+net start w32time >nul 2>&1
+w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
+
 reg add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
 reg add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
-echo      - [OK] Time format locked to 12-hour AM/PM over tr-TR culture.
+echo      - [OK] Time subsystem configured.
 
 :: 5. OneDrive Enterprise Policy Unblock
 echo [*] Ensuring OneDrive synchronization engine is unblocked...
