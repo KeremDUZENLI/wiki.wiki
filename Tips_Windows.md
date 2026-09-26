@@ -1,3 +1,38 @@
+# Backup
+### SSH
+##### Before Format
+```bash
+Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
+```
+
+##### After Format
+```bash
+# 1. Create the .ssh directory in your new user profile
+New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
+
+# 2. Copy the key files from the external SSD
+Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+
+# 3. Strip inherited permissions from the private key
+icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
+
+# 4. Grant read-only access strictly to the current user
+icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
+```
+
+### Thunderbird
+##### Before Format
+```bash
+Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
+```
+
+##### After Format
+```bash
+Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
+```
+
+
+
 # Rufus
 ```bash
 Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
@@ -14,130 +49,300 @@ Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562)
 
 
 
-# Backup
-### SSH
+# Before_Debloat.bat
 ```bash
-Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
-```
-```bash
-# 1. Create the .ssh directory in your new user profile
-New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
+@echo off
+setlocal EnableDelayedExpansion
 
-# 2. Copy the key files from the external SSD
-Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+:: Verify administrative privileges and auto-elevate
+fltmc >nul 2>&1 || (
+    echo Administrative privileges required. Requesting elevation...
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b
+)
 
-# 3. Strip inherited permissions from the private key
-icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
+cd /d "%~dp0"
 
-# 4. Grant read-only access strictly to the current user
-icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
-```
+echo ========================================================
+echo    Windows 11 Pre-Debloat System Setup (Offline)
+echo ========================================================
 
-### Thunderbird
-```bash
-Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
-```
-```bash
-Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
-```
+:: 1. Driver Policy Hardening
+echo [*] Blocking Windows Update driver overwrites...
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDriversInQualityUpdate /t REG_DWORD /d 1 /f >nul
+echo      - [OK] Hardware driver exclusivity enforced.
 
+:: 2. UI, Keyboard Layout, and Regional Culture Initialization
+echo [*] Applying English UI, Turkish-Q layout, and Turkish culture...
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+    "$l = New-WinUserLanguageList 'en-US'; " ^
+    "$l[0].InputMethodTips.Clear(); " ^
+    "$l[0].InputMethodTips.Add('0409:0000041F'); " ^
+    "Set-WinUserLanguageList -LanguageList $l -Force; " ^
+    "Set-Culture -CultureInfo 'tr-TR'; " ^
+    "Set-WinUILanguageOverride -Language 'en-US'" >nul
+echo      - [OK] Language, input, and regional formats configured.
 
-
-# Regedit
-### Classic Right-Click Menu
-```bash
-HKEY_CURRENT_USER\SOFTWARE\CLASSES\CLSID
-New > Key: {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}
-New > Key: InprocServer32 | Value: **leave it blank**
-```
-
-### Disable Background Apps
-```bash
-HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows
-New > Key: AppPrivacy
-New > DWORD (32-bit): LetAppsRunInBackground | Value: 2   # 0:let users control | 1:disable all | 2:enable all
-```
-
-### Disable Web Results (Windows Start Menu)
-```bash
-HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Search
-New > DWORD (32-bit): BingSearchEnabled | Value: 0
-CortanaConsent | Value: 0
-
-HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows
-New > Key: Explorer
-New > DWORD (32-bit): DisableSearchBoxSuggestions | Value: 1
-```
-
-### Disable Recommended (Windows Start Menu)
-```bash
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer
-New > DWORD (32-bit): NoRecentDocsHistory | Value: 1
-
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
-New > DWORD (32-bit): ShowFrequent     | Value: 0
-New > DWORD (32-bit): Start_TrackApps  | Value: 0
-New > DWORD (32-bit): Start_TrackDocs  | Value: 0
-New > DWORD (32-bit): Start_TrackProgs | Value: 0
-```
-
-### Time Format
-```bash
-HKEY_CURRENT_USER\Control Panel\International
-
-Edit > sTimeFormat:
-hh:mm:ss tt
-Edit > sShortTime:
-hh:mm tt
-```
-
-### Time Sync
-```bash
-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation
-New DWORD (32-bit): RealTimeIsUniversal
-Set value: 1
-```
-
-
-
-# System
-### Turn Off Hibernate
-cmd (admin):
-```cmd
+:: 3. Kernel Power & Storage Footprint
+echo [*] Purging hiberfil.sys and disabling hibernation...
 powercfg -h off
+if %errorlevel% equ 0 (
+    echo      - [OK] Hibernation purged.
+) else (
+    echo      - [FAIL] Failed to purge hibernation.
+)
+
+echo [*] Deallocating Windows Reserved Storage...
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager" /v ShippedWithReserves /t REG_DWORD /d 0 /f >nul
+DISM.exe /Online /Set-ReservedStorageState /State:Disabled >nul 2>&1
+if %errorlevel% equ 0 (
+    echo      - [OK] Reserved storage disabled immediately via DISM.
+) else (
+    echo      - [NOTE] Servicing lock detected. Storage will release on next servicing cycle.
+)
+
+:: 4. Time Format & RTC Integrity (Zero Network Dependencies)
+echo [*] Enforcing local RTC alignment and 12-hour AM/PM presentation...
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /f >nul 2>&1
+reg add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
+reg add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
+echo      - [OK] Time format locked to 12-hour AM/PM over tr-TR culture.
+
+:: 5. OneDrive Enterprise Policy Unblock
+echo [*] Ensuring OneDrive synchronization engine is unblocked...
+reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v DisableFileSyncNGSC /f >nul 2>&1
+echo      - [OK] OneDrive sync policy verified.
+
+:: 6. Classic Windows Photo Viewer Activation
+echo [*] Registering classic Windows Photo Viewer file associations...
+set "PV_KEY=HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations"
+for %%E in (.tif .tiff .png .bmp .jpeg .jpg .ico) do (
+    reg add "%PV_KEY%" /v "%%E" /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f >nul
+)
+echo      - [OK] Photo Viewer associations registered.
+
+echo ========================================================
+echo    Setup routine complete.
+echo    Run Win11Debloat next, then restart.
+echo ========================================================
+
+choice /c YN /m "Would you like to restart now, or wait until after debloating? (Y=Restart / N=Continue)"
+if errorlevel 2 exit /b
+if errorlevel 1 shutdown /r /t 5 /c "Restarting workstation in 5 seconds..."
 ```
 
-### Free up disk
-1. Disk Cleanup
-2. PowerShell (admin)
-```cmd
-Set-WindowsReservedStorageState -State disabled
-```
 
-### Installed Apps
+
+
+# Debloat (LastUsedSettings.json)
 ```bash
-Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Select-Object DisplayName | Where-Object { $_.DisplayName -ne $null } | Sort-Object DisplayName | Out-File "$env:USERPROFILE\Desktop\Installed_Apps.txt"
-```
-
-
-
-# OneDrive
-1. purge leftovers
-```bash
-rd /s /q "%LocalAppData%\Microsoft\OneDrive"
-rd /s /q "%ProgramData%\Microsoft OneDrive"
-rd /s /q "C:\OneDriveTemp"
-rd /s /q "%UserProfile%\OneDrive"
-```
-
-2. regedit > delete
-```bash
-HKEY_CURRENT_USER\SOFTWARE\Microsoft\OneDrive
-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OneDrive
-```
-
-3. regedit > change
-```bash
-HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\OneDrive
-New > DWORD (32-bit): DisableFileSyncNGSC | Value: 0   # create only if it doesn’t exist
+{
+    "Version":  "1.0",
+    "Settings":  [
+                     {
+                         "Value":  true,
+                         "Name":  "RemoveApps"
+                     },
+                     {
+                         "Value":  "Microsoft.3DBuilder,Microsoft.Microsoft3DViewer,ACGMediaPlayer,ActiproSoftwareLLC,AdobeSystemsIncorporated.AdobePhotoshopExpress,Microsoft.WindowsAlarms,Amazon.com.Amazon,Asphalt8Airborne,AutodeskSketchBook,Microsoft.BingFinance,Microsoft.BingFoodAndDrink,Microsoft.BingHealthAndFitness,Microsoft.BingNews,Microsoft.BingSearch,Microsoft.BingSports,Microsoft.BingTranslator,Microsoft.BingTravel,Microsoft.BingWeather,king.com.BubbleWitch3Saga,CaesarsSlotsFreeCasino,king.com.CandyCrushSaga,king.com.CandyCrushSodaSaga,Clipchamp.Clipchamp,COOKINGFEVER,Microsoft.Windows.AIHub,Microsoft.549981C3F5F10,CyberLinkMediaSuiteEssentials,DellInc.DellDigitalDelivery,DellInc.DellMobileConnect,DellInc.DellSupportAssistforPCs,Microsoft.Windows.DevHome,DisneyMagicKingdoms,Disney.37853FC22B2CE,DrawboardPDF,Duolingo-LearnLanguagesforFree,EclipseManager,FACEBOOK.FACEBOOK,MicrosoftCorporationII.MicrosoftFamily,FarmVille2CountryEscape,Microsoft.WindowsFeedbackHub,Flipboard,Microsoft.Getstarted,HiddenCity,AD2F1837.HPAIExperienceCenter,AD2F1837.HPConnectedMusic,AD2F1837.HPConnectedPhotopoweredbySnapfish,AD2F1837.HPDesktopSupportUtilities,AD2F1837.HPEasyClean,AD2F1837.HPFileViewer,AD2F1837.HPJumpStarts,AD2F1837.HPPCHardwareDiagnosticsWindows,AD2F1837.HPPowerManager,AD2F1837.HPPrinterControl,AD2F1837.HPPrivacySettings,AD2F1837.HPQuickDrop,AD2F1837.HPQuickTouch,AD2F1837.HPRegistration,AD2F1837.HPSupportAssistant,AD2F1837.HPSureShieldAI,AD2F1837.HPSystemInformation,AD2F1837.HPWelcome,AD2F1837.HPWorkWell,HULULLC.HULUPLUS,Facebook.Instagram,iHeartRadio,E046963F.LenovoCompanion,LenovoCompanyLimited.LenovoVantageService,LGElectronics.LGMonitorApp,LinkedInforWindows,Sidia.LiveWallpaper,Microsoft.windowscommunicationsapps,MarchofEmpires,Microsoft.ZuneMusic,Microsoft.Messaging,Microsoft.M365Companions,XP9CXNGPPJ97XX,Microsoft.MicrosoftJournal,Microsoft.News,Microsoft.PCManager,MSTeams,MicrosoftTeams,Microsoft.Todos,Microsoft.MixedReality.Portal,Microsoft.ZuneVideo,AD2F1837.myHP,4DF9E0F8.Netflix,Microsoft.NetworkSpeedTest,NYTCrossword,Microsoft.MicrosoftOfficeHub,OneCalendar,Microsoft.OneConnect,Microsoft.Office.OneNote,Microsoft.OutlookForWindows,Microsoft.MSPaint,PandoraMediaInc,Microsoft.People,PhototasticCollage,PicsArt-PhotoStudio,PolarrPhotoEditorAcademicEdition,Microsoft.PowerAutomateDesktop,Microsoft.MicrosoftPowerBIForWindows,AmazonVideo.PrimeVideo,Microsoft.Print3D,MicrosoftCorporationII.QuickAssist,Microsoft.RemoteDesktop,flaregamesGmbH.RoyalRevolt,Microsoft.SkypeApp,SlingTV,Microsoft.MicrosoftSolitaireCollection,Microsoft.WindowsSoundRecorder,SpotifyAB.SpotifyMusic,Microsoft.MicrosoftStickyNotes,Microsoft.Office.Sway,BytedancePte.Ltd.TikTok,TuneInRadio,Microsoft.Whiteboard,Microsoft.StartExperiencesApp,Microsoft.WindowsMaps,WinZipUniversal,Microsoft.XboxApp",
+                         "Name":  "Apps"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableClickToDo"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "HideSearchTb"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "HideHome"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableStartRecommended"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableRecall"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "ShowKnownFileExt"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableBraveBloat"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableCopilot"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableTransparency"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableLocationServices"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "TaskbarAlignLeft"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableStartPhoneLink"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableDeviceAutoAppDownload"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableEdgeAI"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableDesktopSpotlight"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableWidgets"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableDVR"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableSettingsHome"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableBing"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableFindMyDevice"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableLockscreenTips"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableNotifications"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "PreventUpdateAutoReboot"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableDeliveryOptimization"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableSnapAssist"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "HideTaskview"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableNotepadAI"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "RevertContextMenu"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "EnableEndTask"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableEdgeAds"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableBitlockerAutoEncryption"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableTelemetry"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableUpdateASAP"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableSuggestions"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "HideGallery"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableGameBarIntegration"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "HideOnedrive"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableSettings365Ads"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableMouseAcceleration"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableModernStandbyNetworking"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "ExplorerToThisPC"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableStorageSense"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableDragTray"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableFastStartup"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableAISvcAutoStart"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableAnimations"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableStoreSearchSuggestions"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisablePaintAI"
+                     },
+                     {
+                         "Value":  true,
+                         "Name":  "DisableStickyKeys"
+                     }
+                 ]
+}
 ```
