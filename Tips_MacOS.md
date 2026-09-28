@@ -32,69 +32,92 @@ defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
 
 
 
-# Uninstall
+# Cleaning
+### Uninstall Apps
 ```bash
-#!/bin/bash
+# ==============================================================================
+# Application Lifecycle & State Management
+# ==============================================================================
 
-# 1. Stop background auto-start triggers (prevents the app from waking back up)
-rm -f ~/Library/LaunchAgents/com.developer.XXX.plist
-rm -f ~/Library/LaunchDaemons/com.developer.XXX.plist
+uninstall-app() {
+  local app_name="$1"
+  if [[ -z "$app_name" || ${#app_name} -lt 3 ]]; then
+    print -u2 "[-] Error: Provide a specific application name (minimum 3 characters)."
+    return 1
+  fi
 
-# 2. Force-terminate all active running instances of the app
-killall "XXX" 2>/dev/null
+  print "[*] Locating artifacts for: ${app_name}"
+  local -a targets_to_delete running_processes launch_agents
 
-# 3. Permanently delete the core application file
-rm -rf "/Applications/XXX.app"
+  for app in /Applications/${app_name}*.app(N) "$HOME"/Applications/${app_name}*.app(N); do
+    targets_to_delete+=("$app")
+  done
 
-# 4. Wipe user data, configurations, and login details
-rm -rf ~/Library/Application\ Support/com.developer.XXX
-rm -rf ~/Library/Application\ Support/XXX
+  local search_roots=(
+    "$HOME/Library/Application Support/${app_name}"
+    "$HOME/Library/Caches/${app_name}"
+    "$HOME/Library/Caches/com.${app_name}"*
+    "$HOME/Library/Containers/com.${app_name}"*
+    "$HOME/Library/Saved Application State/${app_name}"*.savedState
+    "$HOME/Library/Logs/${app_name}"
+    "$HOME/Library/Preferences/${app_name}.plist"
+    "$HOME/Library/Preferences/com.${app_name}"*.plist
+  )
 
-# 5. Purge the app preferences and window states
-rm -f ~/Library/Preferences/com.developer.XXX.plist
-rm -rf ~/Library/Saved\ Application\ State/com.developer.XXX.savedState
+  for root in "${search_roots[@]}"; do
+    for match in ${~root}(N); do
+      targets_to_delete+=("$match")
+    done
+  done
 
-# 6. Clear out temporary cache and log files
-rm -rf ~/Library/Caches/com.developer.XXX
-rm -rf ~/Library/Caches/XXX
-rm -rf ~/Library/Logs/DiagnosticReports/XXX*
-```
+  for agent in "$HOME/Library/LaunchAgents"/*${app_name}*.plist(N); do
+    launch_agents+=("$agent")
+    targets_to_delete+=("$agent")
+  done
 
+  if (( ${#targets_to_delete[@]} == 0 )); then
+    print "[-] No matching files or directories found for: ${app_name}"
+    return 0
+  fi
 
+  print "\n[!] The following paths are staged for permanent deletion:"
+  for path in "${targets_to_delete[@]}"; do
+    print "  -> ${path}"
+  done
 
-# Clean Packages
-### Purge Packages
-```bash
-brew autoremove
-```
-```bash
-brew cleanup --prune=all
-```
-```
-rm -rf "$(brew --cache)"
-```
+  print ""
+  read -q "REPLY?Execute permanent deletion of these files? (y/N): "
+  print ""
 
+  if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
+    print "[-] Aborted. No changes were made."
+    return 0
+  fi
 
-### Purge Leftovers
-```bash
-#!/usr/bin/env zsh
-set -eo pipefail
+  for agent in "${launch_agents[@]}"; do
+    launchctl bootout "gui/$(id -u)" "$agent" 2>/dev/null || true
+  done
+  killall "${app_name}" 2>/dev/null || true
+
+  for item in "${targets_to_delete[@]}"; do
+    rm -rf "$item"
+  done
+
+  defaults delete "$app_name" 2>/dev/null || true
+  killall cfprefsd 2>/dev/null || true
+  print "[+] Uninstallation successfully completed for: ${app_name}"
+}
 
 find-orphan() {
-  echo "[*] Indexing installed applications..."
-  
-  # 1. Enumerate active application stems across primary domains
+  print "[*] Indexing installed applications..."
   local -a installed_apps
   installed_apps=(${(f)"$(find /Applications ~/Applications /System/Applications -maxdepth 2 -name '*.app' 2>/dev/null | sed -E 's/.*\/([^/]+)\.app$/\1/')"})
 
-  echo "[*] Auditing ~/Library/Application Support for unmapped directories..."
-
-  # 2. Check candidate directories
+  print "[*] Auditing ~/Library/Application Support for unmapped directories..."
   for dir in ~/Library/"Application Support"/*(/N); do
     local folder_name="${dir:t}"
     local match_found=0
 
-    # Skip core system directories
     if [[ "$folder_name" == "Apple" || "$folder_name" == "com.apple."* || "$folder_name" == "CrashReporter" ]]; then
       continue
     fi
@@ -111,19 +134,15 @@ find-orphan() {
     fi
   done
 }
-```
-```bash
+
 purge-orphan() {
   local target="$1"
-
-  # Defensive boundary: reject empty strings or dangerous targets
   if [[ -z "$target" || ${#target} -lt 3 ]]; then
     print -u2 "[-] Error: Target identifier must be at least 3 characters."
     return 1
   fi
 
-  echo "[*] Purging macOS target artifacts matching: $target"
-
+  print "[*] Purging macOS target artifacts matching: $target"
   local target_dirs=(
     "$HOME/Library/Application Support"
     "$HOME/Library/Caches"
@@ -133,39 +152,47 @@ purge-orphan() {
     "$HOME/Library/WebKit"
   )
 
-  # 1. Purge state and cache trees
   for base in "${target_dirs[@]}"; do
     if [[ -d "$base" ]]; then
       for item in "$base"/${~target}*(N); do
-        echo "  -> Removing: $item"
+        print "  -> Removing: $item"
         rm -rf "$item"
       done
     fi
   done
 
-  # 2. Invalidate and purge Preferences (.plist)
   local pref_dir="$HOME/Library/Preferences"
   if [[ -d "$pref_dir" ]]; then
     for plist in "$pref_dir"/${~target}*.plist(N); do
       local domain="${plist:t:r}"
-      echo "  -> Evicting defaults domain: $domain"
+      print "  -> Evicting defaults domain: $domain"
       defaults delete "$domain" 2>/dev/null || true
       rm -f "$plist"
     done
   fi
 
-  # 3. Synchronize preferences daemon to prevent memory-to-disk writeback
   killall cfprefsd 2>/dev/null || true
-
-  echo "[+] Purge completed for: $target"
+  print "[+] Purge completed for: $target"
 }
 ```
 ```bash
-# 1. Find potential orphaned directories
+source ~/.zshrc
+```
+```bash
+uninstall-app "xxx"
 find-orphan
-
-# 2. Purge confirmed orphaned directories
 purge-orphan "xxx"
-purge-orphan "yyy"
-purge-orphan "zzz"
+```
+
+
+
+### Clean Packages
+```bash
+brew autoremove
+```
+```bash
+brew cleanup --prune=all
+```
+```
+rm -rf "$(brew --cache)"
 ```
