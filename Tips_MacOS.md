@@ -33,6 +33,7 @@ defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
 
 
 # Cleaning
+### Script
 ```bash
 cat << 'EOF' >> ~/.zshrc
 
@@ -219,16 +220,20 @@ EOF
 
 source ~/.zshrc
 ```
-```bash
-# 1. Uninstall Apps
-uninstall-app "xxx"
 
-# 2. Find Potential Leftover Directories
+### Uninstall App
+```bash
+uninstall-app "xxx"
+```
+
+### Purge Leftover
+```bash
 find-orphan
 
-# 3. Clean Leftover
 purge-orphan "yyy"
+```
 
-# 4. Clear Package Manager Build Files and Downloads
+### Clear Package Manager
+```bash
 brew autoremove && brew cleanup --prune=all && rm -rf "$(brew --cache)"
 ```
