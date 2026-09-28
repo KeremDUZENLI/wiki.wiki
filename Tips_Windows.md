@@ -291,8 +291,14 @@ function purge-orphan {
 . ((Get-Variable profile).Value)
 ```
 ```bash
-# List of Installed Commands
-Get-Command -CommandType Function | Where-Object { $_.ScriptBlock -and $_.ScriptBlock.File -eq $PROFILE } | Format-Table Name
+# List of Alias & Function
+Get-Content $PROFILE | Select-String -Pattern '^\s*function\s+([\w-]+)|Set-Alias\s+([\w-]+)' | ForEach-Object {
+    $match = $_.Matches[0]
+    [PSCustomObject]@{
+        CommandType = if ($match.Groups[1].Value) { 'Function' } else { 'Alias' }
+        Name        = if ($match.Groups[1].Value) { $match.Groups[1].Value } else { $match.Groups[2].Value }
+    }
+} | Format-Table -AutoSize
 ```
 
 ### Uninstall App
