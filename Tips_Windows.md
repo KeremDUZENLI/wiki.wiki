@@ -97,6 +97,7 @@ Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWor
 If (-Not (Test-Path (Get-Variable profile).Value)) { New-Item -ItemType File -Path ((Get-Variable profile).Value) -Force | Out-Null }
 
 (@'
+
 # ==============================================================================
 # Application Lifecycle & State Management (Windows / PowerShell)
 # ==============================================================================
@@ -285,7 +286,7 @@ function purge-orphan {
 
     Write-Host "[+] Purge completed for: [D]Target" -ForegroundColor Green
 }
-'@).Replace("[D]", [string][char]36) | Set-Content -Path ((Get-Variable profile).Value) -Encoding utf8 -Force
+'@).Replace("[D]", [string][char]36) | Add-Content -Path ((Get-Variable profile).Value) -Encoding utf8
 
 . ((Get-Variable profile).Value)
 ```
