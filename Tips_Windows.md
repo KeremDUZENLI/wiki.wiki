@@ -192,7 +192,8 @@ function find-orphan {
 
     [D]systemFolders = @(
         "Microsoft", "Packages", "Temp", "VirtualStore", "ConnectedDevicesPlatform",
-        "D3DSCache", "CrashDumps", "Publishers", "Programs"
+        "D3DSCache", "CrashDumps", "Publishers", "Programs", 
+        "Comms", "Package Cache", "PeerDistRepub", "PlaceholderTileLogoFolder"
     )
 
     Write-Host "[*] Auditing AppData directories for unmapped state..." -ForegroundColor Cyan
