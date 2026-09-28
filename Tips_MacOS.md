@@ -22,6 +22,11 @@ brew install git
 brew install --cask mactex
 ```
 
+### Chrome (Downloading Files)
+```bash
+defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
+```
+
 
 
 # Uninstall
@@ -58,6 +63,7 @@ rm -rf ~/Library/Logs/DiagnosticReports/XXX*
 ### Purge Packages
 ```bash
 brew cleanup -s
+brew cleanup --prune=all
 brew autoremove
 ```
 ```
