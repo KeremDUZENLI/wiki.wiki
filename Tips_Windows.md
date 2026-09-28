@@ -1,4 +1,4 @@
-# Tips
+# Programs
 ### .json in Notepad
 ```bash
 # 1. Wipe out any broken user-level configuration fragments
@@ -75,6 +75,18 @@ wsl --shutdown
 ```bash
 # Inspect in WSL
 free -h
+```
+
+
+### Chrome (Downloading Files)
+```bash
+New-Item -Path "HKCU:\Software\Policies\Google\Chrome" -Force | Out-Null
+Set-ItemProperty -Path "HKCU:\Software\Policies\Google\Chrome" -Name "SafeBrowsingDeepScanningEnabled" -Value 0 -Type DWord
+```
+```bash
+$attachPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments"
+if (!(Test-Path $attachPath)) { New-Item -Path $attachPath -Force | Out-Null }
+Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWord
 ```
 
 
