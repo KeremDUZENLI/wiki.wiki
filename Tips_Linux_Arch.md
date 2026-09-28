@@ -10,6 +10,9 @@ IgnorePkg = blender
 [multilib]
 Include = /etc/pacman.d/mirrorlist
 ```
+```bash
+pacman -Syyu gthumb  # Refresh all package databases
+```
 
 ### yay
 ```bash
@@ -28,15 +31,6 @@ nano ~/.config/yay/config.json
 }
 ```
 
-### tips
-```bash
-pacman -Syyu gthumb  # Refresh all package databases
-```
-```bash
-chmod +x XXX         # Make it executable 
-
-./XXX                # Run
-```
 
 
 # Installed Packages
@@ -59,43 +53,79 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
     done
 ```
 
-# Uninstall Packages
-### Remove Packages
-```bash
-pacman -Rns xxx
-yay -Rns xxx
-
-# -R → remove package
-# -n → remove config files
-# -s → remove unneeded dependencies installed with it
-```
-
-### Remove Folders
-```bash
-rm -rf ~/xxx
-rm -rf ~/.config/xxx
-rm -rf ~/.cache/xxx
-```
-
-# Clean Packages
-### Purge Packages
-```bash
-pacman -S pacman-contrib
-```
-```bash
-paccache -ruk0         # Remove all cache from uninstalled packages
-paccache -rk0          # Remove all recent versions per packages
-```
-```bash
-yay -Sc                # Cleans old cached package versions and builds
-rm -rf ~/.cache/yay/*  # Purge build/source files
-```
 
 
-### Purge Leftovers
+# Cleaning
 ```bash
-#!/usr/bin/env bash
-set -eo pipefail
+cat << 'EOF' >> ~/.bashrc
+
+# ==============================================================================
+# Application Lifecycle & State Management (Linux / XDG)
+# ==============================================================================
+
+uninstall-app() {
+  local app_name="$1"
+  if [[ -z "$app_name" || ${#app_name} -lt 2 ]]; then
+    echo "[-] Error: Provide a valid package or application name (minimum 2 characters)." >&2
+    return 1
+  fi
+
+  echo "[*] Locating artifacts and package status for: ${app_name}"
+  local -a targets_to_delete
+
+  # 1. Enumerate canonical XDG directories
+  local xdg_dirs=(
+    "${XDG_CONFIG_HOME:-$HOME/.config}"
+    "${XDG_DATA_HOME:-$HOME/.local/share}"
+    "${XDG_CACHE_HOME:-$HOME/.cache}"
+    "${XDG_STATE_HOME:-$HOME/.local/state}"
+  )
+
+  shopt -s nullglob
+  for base in "${xdg_dirs[@]}"; do
+    if [[ -d "$base" ]]; then
+      for match in "$base"/"$app_name"*; do
+        targets_to_delete+=("$match")
+      done
+    fi
+  done
+  shopt -u nullglob
+
+  # 2. Display staged deletion manifest
+  if (( ${#targets_to_delete[@]} > 0 )); then
+    echo -e "\n[!] The following filesystem paths are staged for permanent deletion:"
+    for path in "${targets_to_delete[@]}"; do
+      echo "  -> ${path}"
+    done
+  else
+    echo "[-] No residual user state directories detected."
+  fi
+
+  # 3. Interactive confirmation barrier
+  read -r -p "Proceed with package uninstallation and artifact purge? (y/N): " reply
+  echo ""
+  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
+    echo "[-] Aborted. No changes were made."
+    return 0
+  fi
+
+  # 4. Terminate active processes
+  killall "${app_name}" 2>/dev/null || true
+
+  # 5. Evict system or AUR package via pacman if present
+  if pacman -Qq "$app_name" &>/dev/null; then
+    echo "[*] Removing package via pacman..."
+    sudo pacman -Rns --noconfirm "$app_name"
+  fi
+
+  # 6. Execute deterministic filesystem removal
+  for item in "${targets_to_delete[@]}"; do
+    echo "  -> Removing: $item"
+    rm -rf "$item"
+  done
+
+  echo "[+] Uninstallation and state purge complete for: ${app_name}"
+}
 
 find-orphan() {
   local dirs=(
@@ -121,16 +151,16 @@ find-orphan() {
 
   shopt -u nullglob
 }
-```
-```bash
+
 purge-orphan() {
   local target="$1"
-
-  # Defensive guard: reject empty strings or dangerous single characters
   if [[ -z "$target" || ${#target} -lt 2 ]]; then
     echo "[-] Error: Target identifier must be at least 2 characters." >&2
     return 1
   fi
+
+  echo "[*] Staging artifacts matching target: ${target}"
+  local -a targets_to_delete
 
   local xdg_dirs=(
     "${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -139,27 +169,59 @@ purge-orphan() {
     "${XDG_STATE_HOME:-$HOME/.local/state}"
   )
 
-  echo "[*] Purging exact matches for: $target"
-
+  shopt -s nullglob
   for base in "${xdg_dirs[@]}"; do
-    local target_path="$base/$target"
-    if [[ -d "$target_path" ]]; then
-      echo "  -> Removing: $target_path"
-      rm -rf "$target_path"
+    if [[ -d "$base" ]]; then
+      for match in "$base"/"$target"*; do
+        targets_to_delete+=("$match")
+      done
     fi
   done
+  shopt -u nullglob
 
-  echo "[+] Purge completed for: $target"
+  if (( ${#targets_to_delete[@]} == 0 )); then
+    echo "[-] No residual artifacts found matching: ${target}"
+    return 0
+  fi
+
+  echo -e "\n[!] The following residual paths are staged for permanent deletion:"
+  for path in "${targets_to_delete[@]}"; do
+    echo "  -> ${path}"
+  done
+
+  read -r -p "Permanently remove these residual items? (y/N): " reply
+  echo ""
+  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
+    echo "[-] Aborted. No items were removed."
+    return 0
+  fi
+
+  for item in "${targets_to_delete[@]}"; do
+    echo "  -> Removing: $item"
+    rm -rf "$item"
+  done
+
+  echo "[+] Purge completed for: ${target}"
 }
+EOF
+
+source ~/.bashrc
 ```
 ```bash
-# 1. Find potential orphaned directories
+# 1. Uninstall Apps
+uninstall-app "xxx"
+
+# 2. Find Potential Leftover Directories
 find-orphan
 
-# 2. Purge confirmed orphaned directories
-purge-orphan "xxx"
+# 3. Clean Leftover
 purge-orphan "yyy"
-purge-orphan "zzz"
+
+# 4. Clear Package Manager Build Files and Downloads
+sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
+paccache -rk0 -ruk0 && \
+yay -Sc --noconfirm && \
+rm -rf ~/.cache/yay/*
 ```
 
 
