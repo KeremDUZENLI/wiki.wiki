@@ -1,3 +1,16 @@
+# PROGRAMS
+### GIT
+```bash
+brew install git
+```
+
+### MacTeX
+```bash
+brew install --cask mactex
+```
+
+
+
 # Uninstall
 ```bash
 #!/bin/bash
