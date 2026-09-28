@@ -57,6 +57,27 @@ Stop-Process -Name explorer -Force
 ```
 
 
+### WSL (PowerShell Administrator)
+```bash
+Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value @"
+[wsl2]
+processors=4
+memory=4GB
+swap=1GB
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true
+"@
+
+wsl --shutdown
+```
+```bash
+# Inspect in WSL
+free -h
+```
+
+
 
 # Backup
 ### SSH
