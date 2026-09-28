@@ -33,7 +33,6 @@ defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
 
 
 # Cleaning
-### Uninstall Apps
 ```bash
 # ==============================================================================
 # Application Lifecycle & State Management
@@ -55,13 +54,14 @@ uninstall-app() {
 
   local search_roots=(
     "$HOME/Library/Application Support/${app_name}"
+    "$HOME/Library/Application Support/"*${app_name}*
     "$HOME/Library/Caches/${app_name}"
-    "$HOME/Library/Caches/com.${app_name}"*
-    "$HOME/Library/Containers/com.${app_name}"*
+    "$HOME/Library/Caches/"*${app_name}*
+    "$HOME/Library/Containers/"*${app_name}*
     "$HOME/Library/Saved Application State/${app_name}"*.savedState
     "$HOME/Library/Logs/${app_name}"
     "$HOME/Library/Preferences/${app_name}.plist"
-    "$HOME/Library/Preferences/com.${app_name}"*.plist
+    "$HOME/Library/Preferences/"*${app_name}*.plist
   )
 
   for root in "${search_roots[@]}"; do
@@ -176,23 +176,16 @@ purge-orphan() {
 }
 ```
 ```bash
+# Reload shell session once
 source ~/.zshrc
-```
-```bash
+
+# Option A: Full lifecycle uninstallation
 uninstall-app "xxx"
+
+# Option B: Audit residual state and purge orphans
 find-orphan
-purge-orphan "xxx"
-```
-
-
-
-### Clean Packages
-```bash
-brew autoremove
+purge-orphan "yyy"
 ```
 ```bash
-brew cleanup --prune=all
-```
-```
-rm -rf "$(brew --cache)"
+brew autoremove && brew cleanup --prune=all && rm -rf "$(brew --cache)"
 ```
