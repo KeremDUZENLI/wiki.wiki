@@ -91,6 +91,116 @@ Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWor
 
 
 
+# Clean Packages
+### Purge Leftovers
+```bash
+function find-orphan {
+    [CmdletBinding()]
+    param()
+
+    Write-Host "[*] Querying installed software registry keys..." -ForegroundColor Cyan
+
+    $uninstallKeys = @(
+        "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*"
+    )
+
+    $installedApps = Get-ItemProperty $uninstallKeys -ErrorAction SilentlyContinue |
+        Where-Object { $_.DisplayName } |
+        Select-Object -ExpandProperty DisplayName
+
+    $scanPaths = @(
+        $env:APPDATA,
+        $env:LOCALAPPDATA
+    )
+
+    $systemFolders = @(
+        "Microsoft", "Packages", "Temp", "VirtualStore", "ConnectedDevicesPlatform",
+        "D3DSCache", "CrashDumps", "Publishers", "Programs"
+    )
+
+    Write-Host "[*] Auditing AppData directories for unmapped application state..." -ForegroundColor Cyan
+
+    foreach ($base in $scanPaths) {
+        if (-not (Test-Path $base)) { continue }
+        Write-Host "Scanning: $base" -ForegroundColor Yellow
+
+        $folders = Get-ChildItem -Path $base -Directory -ErrorAction SilentlyContinue
+
+        foreach ($folder in $folders) {
+            if ($systemFolders -contains $folder.Name) { continue }
+
+            $matched = $false
+            foreach ($app in $installedApps) {
+                if ($app -like "*$($folder.Name)*" -or $folder.Name -like "*$app*") {
+                    $matched = $true
+                    break
+                }
+            }
+
+            if (-not $matched) {
+                Write-Host "  -> Unmapped candidate: $($folder.FullName)" -ForegroundColor Red
+            }
+        }
+    }
+}
+```
+```bash
+function purge-orphan {
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$Target
+    )
+
+    # Defensive guard: reject empty strings or dangerous prefixes
+    if ([string]::IsNullOrWhiteSpace($Target) -or $Target.Trim().Length -lt 3) {
+        Write-Error "Target identifier must contain at least 3 characters."
+        return
+    }
+
+    $Target = $Target.Trim()
+    Write-Host "[*] Purging Windows artifacts matching: $Target" -ForegroundColor Cyan
+
+    $targetDirs = @(
+        Join-Path $env:APPDATA $Target,
+        Join-Path $env:LOCALAPPDATA $Target,
+        Join-Path $env:LOCALAPPDATA "Programs\$Target",
+        Join-Path $env:APPDATA "$Target-updater",
+        Join-Path $env:LOCALAPPDATA "$Target-updater"
+    )
+
+    # 1. Purge filesystem state directories
+    foreach ($path in $targetDirs) {
+        if (Test-Path -Path $path) {
+            Write-Host "  -> Deleting directory: $path" -ForegroundColor Yellow
+            Remove-Item -Path $path -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    # 2. Invalidate and purge user-level configuration registry hives
+    $userRegPath = "HKCU:\Software\$Target"
+    if (Test-Path -Path $userRegPath) {
+        Write-Host "  -> Removing HKCU registry key: $userRegPath" -ForegroundColor Yellow
+        Remove-Item -Path $userRegPath -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    Write-Host "[+] Purge completed for: $Target" -ForegroundColor Green
+}
+```
+```bash
+# 1. Find potential orphaned directories
+find-orphan
+
+# 2. Purge confirmed orphaned directories
+purge-orphan "xxx"
+purge-orphan "yyy"
+purge-orphan "zzz"
+```
+
+
+
 # Backup
 ### SSH
 ##### Before Format
