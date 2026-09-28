@@ -94,12 +94,9 @@ Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWor
 # Cleaning
 ### Script
 ```bash
-if (!(Test-Path -Path $PROFILE)) {
-    New-Item -ItemType File -Path $PROFILE -Force
-}
+If (-Not (Test-Path (Get-Variable profile).Value)) { New-Item -ItemType File -Path ((Get-Variable profile).Value) -Force | Out-Null }
 
-@'
-
+(@'
 # ==============================================================================
 # Application Lifecycle & State Management (Windows / PowerShell)
 # ==============================================================================
@@ -107,77 +104,71 @@ if (!(Test-Path -Path $PROFILE)) {
 function uninstall-app {
     [CmdletBinding()]
     param (
-        [Parameter(Mandatory = $true)]
-        [string]$AppName
+        [Parameter(Mandatory = [D]true)]
+        [string][D]AppName
     )
 
-    if ([string]::IsNullOrWhiteSpace($AppName) -or$AppName.Trim().Length -lt 2) {
+    if ([string]::IsNullOrWhiteSpace([D]AppName) -or [D]AppName.Trim().Length -lt 2) {
         Write-Error "Provide a valid application name (minimum 2 characters)."
         return
     }
 
-    $AppName =$AppName.Trim()
-    Write-Host "[*] Locating artifacts and processes for: $AppName" -ForegroundColor Cyan
+    [D]AppName = [D]AppName.Trim()
+    Write-Host "[*] Locating artifacts and processes for: [D]AppName" -ForegroundColor Cyan
 
-    $targetsToDelete = @()
+    [D]targetsToDelete = @()
 
-    # 1. Candidate paths in AppData and Program roots
-    $searchPaths = @(
-        (Join-Path $env:APPDATA$AppName),
-        (Join-Path $env:LOCALAPPDATA$AppName),
-        (Join-Path $env:LOCALAPPDATA "Programs\$AppName"),
-        (Join-Path $env:APPDATA "$AppName-updater"),
-        (Join-Path $env:LOCALAPPDATA "$AppName-updater")
+    [D]searchPaths = @(
+        (Join-Path [D]env:APPDATA [D]AppName),
+        (Join-Path [D]env:LOCALAPPDATA [D]AppName),
+        (Join-Path [D]env:LOCALAPPDATA "Programs\[D]AppName"),
+        (Join-Path [D]env:APPDATA "[D]AppName-updater"),
+        (Join-Path [D]env:LOCALAPPDATA "[D]AppName-updater")
     )
 
-    foreach ($path in$searchPaths) {
-        if (Test-Path -Path $path) {
-            $targetsToDelete +=$path
+    foreach ([D]path in [D]searchPaths) {
+        if (Test-Path -Path [D]path) {
+            [D]targetsToDelete += [D]path
         }
     }
 
-    # 2. Check User Registry Key
-    $userRegPath = "HKCU:\Software\$AppName"
-    $hasRegistryKey = Test-Path -Path$userRegPath
+    [D]userRegPath = "HKCU:\Software\[D]AppName"
+    [D]hasRegistryKey = Test-Path -Path [D]userRegPath
 
-    if ($targetsToDelete.Count -eq 0 -and -not$hasRegistryKey) {
-        Write-Host "[-] No local AppData or Registry artifacts found for: $AppName" -ForegroundColor Yellow
+    if ([D]targetsToDelete.Count -eq 0 -and -not [D]hasRegistryKey) {
+        Write-Host "[-] No local AppData or Registry artifacts found for: [D]AppName" -ForegroundColor Yellow
     } else {
         Write-Host "`n[!] The following paths are staged for permanent deletion:" -ForegroundColor Red
-        foreach ($item in $targetsToDelete) {
-            Write-Host "  -> $item"
+        foreach ([D]item in [D]targetsToDelete) {
+            Write-Host "  -> [D]item"
         }
-        if ($hasRegistryKey) {
-            Write-Host "  -> Registry Key: $userRegPath"
+        if ([D]hasRegistryKey) {
+            Write-Host "  -> Registry Key: [D]userRegPath"
         }
     }
 
-    # 3. Interactive confirmation barrier
-    $confirmation = Read-Host "`nExecute uninstallation and artifact purge? (y/N)"
-    if ($confirmation -notmatch "^[Yy]$") {
+    [D]confirmation = Read-Host "`nExecute uninstallation and artifact purge? (y/N)"
+    if ([D]confirmation -notmatch "^[Yy][D]") {
         Write-Host "[-] Aborted. No changes were made." -ForegroundColor Yellow
         return
     }
 
-    # 4. Stop running processes
-    Stop-Process -Name $AppName -Force -ErrorAction SilentlyContinue
+    Stop-Process -Name [D]AppName -Force -ErrorAction SilentlyContinue
 
-    # 5. Invoke Winget uninstallation if supported
     Write-Host "[*] Attempting uninstallation via Winget..." -ForegroundColor Cyan
-    winget uninstall --name $AppName --silent 2>$null
+    winget uninstall --name [D]AppName --silent 2>[D]null
 
-    # 6. Delete staged directories and registry keys
-    foreach ($path in$targetsToDelete) {
-        Write-Host "  -> Removing directory: $path" -ForegroundColor Yellow
-        Remove-Item -Path $path -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ([D]path in [D]targetsToDelete) {
+        Write-Host "  -> Removing directory: [D]path" -ForegroundColor Yellow
+        Remove-Item -Path [D]path -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    if ($hasRegistryKey) {
-        Write-Host "  -> Evicting registry hive: $userRegPath" -ForegroundColor Yellow
-        Remove-Item -Path $userRegPath -Recurse -Force -ErrorAction SilentlyContinue
+    if ([D]hasRegistryKey) {
+        Write-Host "  -> Evicting registry hive: [D]userRegPath" -ForegroundColor Yellow
+        Remove-Item -Path [D]userRegPath -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host "[+] Uninstallation completed for: $AppName" -ForegroundColor Green
+    Write-Host "[+] Uninstallation completed for: [D]AppName" -ForegroundColor Green
 }
 
 function find-orphan {
@@ -186,42 +177,44 @@ function find-orphan {
 
     Write-Host "[*] Indexing installed software via Windows Registry..." -ForegroundColor Cyan
 
-    $uninstallKeys = @(
+    [D]uninstallKeys = @(
         "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
         "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
         "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*"
     )
 
-    $installedApps = Get-ItemProperty$uninstallKeys -ErrorAction SilentlyContinue |
-        Where-Object { $_.DisplayName } |
+    [D]installedApps = Get-ItemProperty [D]uninstallKeys -ErrorAction SilentlyContinue |
+        Where-Object { [D]_.DisplayName } |
         Select-Object -ExpandProperty DisplayName
 
-    $scanPaths = @($env:APPDATA, $env:LOCALAPPDATA)$systemFolders = @(
+    [D]scanPaths = @([D]env:APPDATA, [D]env:LOCALAPPDATA)
+
+    [D]systemFolders = @(
         "Microsoft", "Packages", "Temp", "VirtualStore", "ConnectedDevicesPlatform",
         "D3DSCache", "CrashDumps", "Publishers", "Programs"
     )
 
     Write-Host "[*] Auditing AppData directories for unmapped state..." -ForegroundColor Cyan
 
-    foreach ($base in$scanPaths) {
-        if (-not (Test-Path $base)) { continue }
-        Write-Host "Scanning: $base" -ForegroundColor Yellow
+    foreach ([D]base in [D]scanPaths) {
+        if (-not (Test-Path [D]base)) { continue }
+        Write-Host "Scanning: [D]base" -ForegroundColor Yellow
 
-        $folders = Get-ChildItem -Path$base -Directory -ErrorAction SilentlyContinue
+        [D]folders = Get-ChildItem -Path [D]base -Directory -ErrorAction SilentlyContinue
 
-        foreach ($folder in$folders) {
-            if ($systemFolders -contains$folder.Name) { continue }
+        foreach ([D]folder in [D]folders) {
+            if ([D]systemFolders -contains [D]folder.Name) { continue }
 
-            $matched =$false
-            foreach ($app in$installedApps) {
-                if ($app -like "*$($folder.Name)*" -or $folder.Name -like "*$app*") {
-                    $matched =$true
+            [D]matched = [D]false
+            foreach ([D]app in [D]installedApps) {
+                if ([D]app -like "*[D]([D]folder.Name)*" -or [D]folder.Name -like "*[D]app*") {
+                    [D]matched = [D]true
                     break
                 }
             }
 
-            if (-not $matched) {
-                Write-Host "  -> Unmapped candidate: $($folder.FullName)" -ForegroundColor Red
+            if (-not [D]matched) {
+                Write-Host "  -> Unmapped candidate: [D]([D]folder.FullName)" -ForegroundColor Red
             }
         }
     }
@@ -230,69 +223,75 @@ function find-orphan {
 function purge-orphan {
     [CmdletBinding()]
     param (
-        [Parameter(Mandatory = $true)]
-        [string]$Target
+        [Parameter(Mandatory = [D]true)]
+        [string][D]Target
     )
 
-    if ([string]::IsNullOrWhiteSpace($Target) -or$Target.Trim().Length -lt 2) {
+    if ([string]::IsNullOrWhiteSpace([D]Target) -or [D]Target.Trim().Length -lt 2) {
         Write-Error "Target identifier must contain at least 2 characters."
         return
     }
 
-    $Target =$Target.Trim()
-    Write-Host "[*] Staging artifacts matching target: $Target" -ForegroundColor Cyan
+    [D]Target = [D]Target.Trim()
+    Write-Host "[*] Staging artifacts matching target: [D]Target" -ForegroundColor Cyan
 
-    $targetsToDelete = @()$candidatePaths = @(
-        (Join-Path $env:APPDATA$Target),
-        (Join-Path $env:LOCALAPPDATA$Target),
-        (Join-Path $env:LOCALAPPDATA "Programs\$Target"),
-        (Join-Path $env:APPDATA "$Target-updater"),
-        (Join-Path $env:LOCALAPPDATA "$Target-updater")
+    [D]targetsToDelete = @()
+
+    [D]candidatePaths = @(
+        (Join-Path [D]env:APPDATA [D]Target),
+        (Join-Path [D]env:LOCALAPPDATA [D]Target),
+        (Join-Path [D]env:LOCALAPPDATA "Programs\[D]Target"),
+        (Join-Path [D]env:APPDATA "[D]Target-updater"),
+        (Join-Path [D]env:LOCALAPPDATA "[D]Target-updater")
     )
 
-    foreach ($path in$candidatePaths) {
-        if (Test-Path -Path $path) {
-            $targetsToDelete +=$path
+    foreach ([D]path in [D]candidatePaths) {
+        if (Test-Path -Path [D]path) {
+            [D]targetsToDelete += [D]path
         }
     }
 
-    $userRegPath = "HKCU:\Software\$Target"
-    $hasRegistryKey = Test-Path -Path$userRegPath
+    [D]userRegPath = "HKCU:\Software\[D]Target"
+    [D]hasRegistryKey = Test-Path -Path [D]userRegPath
 
-    if ($targetsToDelete.Count -eq 0 -and -not$hasRegistryKey) {
-        Write-Host "[-] No residual artifacts found matching: $Target" -ForegroundColor Yellow
+    if ([D]targetsToDelete.Count -eq 0 -and -not [D]hasRegistryKey) {
+        Write-Host "[-] No residual artifacts found matching: [D]Target" -ForegroundColor Yellow
         return
     }
 
     Write-Host "`n[!] The following residual paths are staged for permanent deletion:" -ForegroundColor Red
-    foreach ($item in $targetsToDelete) {
-        Write-Host "  -> $item"
+    foreach ([D]item in [D]targetsToDelete) {
+        Write-Host "  -> [D]item"
     }
-    if ($hasRegistryKey) {
-        Write-Host "  -> Registry Key: $userRegPath"
+    if ([D]hasRegistryKey) {
+        Write-Host "  -> Registry Key: [D]userRegPath"
     }
 
-    $confirmation = Read-Host "`nPermanently remove these residual items? (y/N)"
-    if ($confirmation -notmatch "^[Yy]$") {
+    [D]confirmation = Read-Host "`nPermanently remove these residual items? (y/N)"
+    if ([D]confirmation -notmatch "^[Yy][D]") {
         Write-Host "[-] Aborted. No items were removed." -ForegroundColor Yellow
         return
     }
 
-    foreach ($path in$targetsToDelete) {
-        Write-Host "  -> Deleting: $path" -ForegroundColor Yellow
-        Remove-Item -Path $path -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ([D]path in [D]targetsToDelete) {
+        Write-Host "  -> Deleting: [D]path" -ForegroundColor Yellow
+        Remove-Item -Path [D]path -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    if ($hasRegistryKey) {
-        Write-Host "  -> Evicting registry hive: $userRegPath" -ForegroundColor Yellow
-        Remove-Item -Path $userRegPath -Recurse -Force -ErrorAction SilentlyContinue
+    if ([D]hasRegistryKey) {
+        Write-Host "  -> Evicting registry hive: [D]userRegPath" -ForegroundColor Yellow
+        Remove-Item -Path [D]userRegPath -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host "[+] Purge completed for: $Target" -ForegroundColor Green
+    Write-Host "[+] Purge completed for: [D]Target" -ForegroundColor Green
 }
-'@ | Out-File -FilePath $PROFILE -Append -Encoding utf8
+'@).Replace("[D]", [string][char]36) | Set-Content -Path ((Get-Variable profile).Value) -Encoding utf8 -Force
 
-. $PROFILE
+. ((Get-Variable profile).Value)
+```
+```bash
+# List of Installed Commands
+Get-Command -CommandType Function | Where-Object { $_.ScriptBlock -and $_.ScriptBlock.File -eq $PROFILE } | Format-Table Name
 ```
 
 ### Uninstall App
