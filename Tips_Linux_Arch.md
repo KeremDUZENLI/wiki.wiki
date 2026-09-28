@@ -56,6 +56,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 
 
 # Cleaning
+### Script
 ```bash
 cat << 'EOF' >> ~/.bashrc
 
@@ -207,17 +208,21 @@ EOF
 
 source ~/.bashrc
 ```
-```bash
-# 1. Uninstall Apps
-uninstall-app "xxx"
 
-# 2. Find Potential Leftover Directories
+### Uninstall App
+```bash
+uninstall-app "xxx"
+```
+
+### Purge Leftover
+```bash
 find-orphan
 
-# 3. Clean Leftover
 purge-orphan "yyy"
+```
 
-# 4. Clear Package Manager Build Files and Downloads
+### Clear Package Manager
+```bash
 sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
 paccache -rk0 -ruk0 && \
 yay -Sc --noconfirm && \
