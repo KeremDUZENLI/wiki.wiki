@@ -62,9 +62,10 @@ rm -rf ~/Library/Logs/DiagnosticReports/XXX*
 # Clean Packages
 ### Purge Packages
 ```bash
-brew cleanup -s
-brew cleanup --prune=all
 brew autoremove
+```
+```bash
+brew cleanup --prune=all
 ```
 ```
 rm -rf "$(brew --cache)"
