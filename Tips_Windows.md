@@ -14,6 +14,7 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Name "
 Stop-Process -Name explorer -Force
 ```
 
+
 ### tree in PowerShell
 ```bash
 # 1. Enable PowerShell scripts to run for your user account
@@ -27,6 +28,32 @@ Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin
 
 # 4. Instantly reload the profile to activate it in this window
 . $PROFILE
+```
+
+
+### OneDrive Business (File Explorer Top Menu Remove)
+```bash
+# 1. Discover and suppress all dynamic CLSIDs bound to Debreceni Egyetem
+Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | ForEach-Object {
+    $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
+    if ($defaultVal -like "*Debreceni Egyetem*") {
+        Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord
+        Write-Host "[+] Suppressed root namespace: $defaultVal ($($_.PSChildName))"
+    }
+}
+
+# 2. Remove Desktop NameSpace link if registered by tenant policy
+$namespacePath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace"
+Get-ChildItem $namespacePath -ErrorAction SilentlyContinue | ForEach-Object {
+    $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
+    if ($defaultVal -like "*Debreceni Egyetem*") {
+        Remove-Item -Path $_.PSPath -Recurse -Force
+        Write-Host "[+] Removed desktop namespace entry: $($_.PSChildName)"
+    }
+}
+
+# 3. Restart Windows Explorer shell to refresh tree hierarchy
+Stop-Process -Name explorer -Force
 ```
 
 
