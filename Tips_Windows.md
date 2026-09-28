@@ -190,7 +190,7 @@ function find-orphan {
 
     [D]scanPaths = @([D]env:APPDATA, [D]env:LOCALAPPDATA)
 
-    [D]systemFolders = @(
+    [D]$systemFolders = @(
         "Microsoft", "Packages", "Temp", "VirtualStore", "ConnectedDevicesPlatform",
         "D3DSCache", "CrashDumps", "Publishers", "Programs", 
         "Comms", "Package Cache", "PeerDistRepub", "PlaceholderTileLogoFolder"
