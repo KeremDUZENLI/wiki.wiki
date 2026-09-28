@@ -95,30 +95,73 @@ rm -rf ~/.cache/yay/*  # Purge build/source files
 ### Purge Leftovers
 ```bash
 #!/usr/bin/env bash
-set -e
+set -eo pipefail
 
-# Directories to check
-dirs=(~/.config ~/.local/share ~/.cache)
+find-orphan() {
+  local dirs=(
+    "${XDG_CONFIG_HOME:-$HOME/.config}"
+    "${XDG_DATA_HOME:-$HOME/.local/share}"
+    "${XDG_CACHE_HOME:-$HOME/.cache}"
+  )
 
-echo "Scanning for orphaned app directories…"
-echo
-
-for base in "${dirs[@]}"; do
-  echo "Checking $base:"
+  echo "[*] Scanning XDG directories for unmapped packages..."
   shopt -s nullglob
-  for dir in "$base"/*/; do
-    name="$(basename "$dir")"
-    # Check if any installed package matches (case-insensitive)
-    if ! pacman -Qq | grep -iqx "$name"; then
-      printf "  → Orphan: %s\n" "$dir"
-    fi
+
+  for base in "${dirs[@]}"; do
+    [[ -d "$base" ]] || continue
+    echo "Checking: $base"
+    for dir in "$base"/*/; do
+      local name
+      name="$(basename "$dir")"
+      if ! pacman -Qq | grep -iqx "$name"; then
+        printf "  -> Unmapped candidate: %s\n" "$dir"
+      fi
+    done
   done
-  echo
-done
+
+  shopt -u nullglob
+}
 ```
 ```bash
-rm -rf ~/.config/appname ~/.local/share/appname ~/.cache/appname
+purge-orphan() {
+  local target="$1"
+
+  # Defensive guard: reject empty strings or dangerous single characters
+  if [[ -z "$target" || ${#target} -lt 2 ]]; then
+    echo "[-] Error: Target identifier must be at least 2 characters." >&2
+    return 1
+  fi
+
+  local xdg_dirs=(
+    "${XDG_CONFIG_HOME:-$HOME/.config}"
+    "${XDG_DATA_HOME:-$HOME/.local/share}"
+    "${XDG_CACHE_HOME:-$HOME/.cache}"
+    "${XDG_STATE_HOME:-$HOME/.local/state}"
+  )
+
+  echo "[*] Purging exact matches for: $target"
+
+  for base in "${xdg_dirs[@]}"; do
+    local target_path="$base/$target"
+    if [[ -d "$target_path" ]]; then
+      echo "  -> Removing: $target_path"
+      rm -rf "$target_path"
+    fi
+  done
+
+  echo "[+] Purge completed for: $target"
+}
 ```
+```bash
+# 1. Find potential orphaned directories
+find-orphan
+
+# 2. Purge confirmed orphaned directories
+purge-orphan "xxx"
+purge-orphan "yyy"
+purge-orphan "zzz"
+```
+
 
 
 # Disk Test
