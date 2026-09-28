@@ -12,15 +12,18 @@ brew --version
 brew doctor
 ```
 
+
 ### GIT
 ```bash
 brew install git
 ```
 
+
 ### MacTeX
 ```bash
 brew install --cask mactex
 ```
+
 
 ### Chrome (Downloading Files)
 ```bash
@@ -69,4 +72,45 @@ brew cleanup --prune=all
 ```
 ```
 rm -rf "$(brew --cache)"
+```
+
+
+### Purge Leftovers
+```bash
+#!/usr/bin/env zsh
+set -e
+
+typeset -A installed_bundles
+
+echo "[*] Indexing installed application bundle identifiers..."
+
+# 1. Enumerate bundle identifiers from local and system application directories
+for app in /Applications/*.app(N) /Applications/*/*.app(N) ~/Applications/*.app(N) /System/Applications/*.app(N); do
+  local info_plist="$app/Contents/Info.plist"
+  if [[ -f "$info_plist" ]]; then
+    local bid
+    bid=$(defaults read "$info_plist" CFBundleIdentifier 2>/dev/null || true)
+    if [[ -n "$bid" ]]; then
+      installed_bundles[$bid]=1
+    fi
+  fi
+done
+
+echo "[+] Successfully indexed ${#installed_bundles[@]} application bundle IDs."
+echo "[*] Scanning ~/Library/Preferences for orphaned configurations..."
+
+# 2. Match plist files against registered bundle IDs
+for plist in ~/Library/Preferences/*.plist(N); do
+  local domain="${plist:t:r}"
+
+  # Ignore Apple core OS domains, hidden files, and system property lists
+  if [[ "$domain" == com.apple.* || "$domain" == .* || "$domain" == "loginwindow" || "$domain" == "MobileMeAccounts" ]]; then
+    continue
+  fi
+
+  # Check if domain exists in the indexed bundle dictionary
+  if (( ! $+installed_bundles[$domain] )); then
+    print -r -- "Potential orphan: $plist"
+  fi
+done
 ```
