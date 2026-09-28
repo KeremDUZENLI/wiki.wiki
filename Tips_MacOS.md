@@ -78,39 +78,94 @@ rm -rf "$(brew --cache)"
 ### Purge Leftovers
 ```bash
 #!/usr/bin/env zsh
-set -e
+set -eo pipefail
 
-typeset -A installed_bundles
+find-orphan() {
+  echo "[*] Indexing installed applications..."
+  
+  # 1. Enumerate active application stems across primary domains
+  local -a installed_apps
+  installed_apps=(${(f)"$(find /Applications ~/Applications /System/Applications -maxdepth 2 -name '*.app' 2>/dev/null | sed -E 's/.*\/([^/]+)\.app$/\1/')"})
 
-echo "[*] Indexing installed application bundle identifiers..."
+  echo "[*] Auditing ~/Library/Application Support for unmapped directories..."
 
-# 1. Enumerate bundle identifiers from local and system application directories
-for app in /Applications/*.app(N) /Applications/*/*.app(N) ~/Applications/*.app(N) /System/Applications/*.app(N); do
-  local info_plist="$app/Contents/Info.plist"
-  if [[ -f "$info_plist" ]]; then
-    local bid
-    bid=$(defaults read "$info_plist" CFBundleIdentifier 2>/dev/null || true)
-    if [[ -n "$bid" ]]; then
-      installed_bundles[$bid]=1
+  # 2. Check candidate directories
+  for dir in ~/Library/"Application Support"/*(/N); do
+    local folder_name="${dir:t}"
+    local match_found=0
+
+    # Skip core system directories
+    if [[ "$folder_name" == "Apple" || "$folder_name" == "com.apple."* || "$folder_name" == "CrashReporter" ]]; then
+      continue
     fi
+
+    for app in "${installed_apps[@]}"; do
+      if [[ "${folder_name:l}" == *"${app:l}"* ]]; then
+        match_found=1
+        break
+      fi
+    done
+
+    if (( match_found == 0 )); then
+      print -r -- "  -> Unmapped candidate: $dir"
+    fi
+  done
+}
+```
+```bash
+purge-orphan() {
+  local target="$1"
+
+  # Defensive boundary: reject empty strings or dangerous targets
+  if [[ -z "$target" || ${#target} -lt 3 ]]; then
+    print -u2 "[-] Error: Target identifier must be at least 3 characters."
+    return 1
   fi
-done
 
-echo "[+] Successfully indexed ${#installed_bundles[@]} application bundle IDs."
-echo "[*] Scanning ~/Library/Preferences for orphaned configurations..."
+  echo "[*] Purging macOS target artifacts matching: $target"
 
-# 2. Match plist files against registered bundle IDs
-for plist in ~/Library/Preferences/*.plist(N); do
-  local domain="${plist:t:r}"
+  local target_dirs=(
+    "$HOME/Library/Application Support"
+    "$HOME/Library/Caches"
+    "$HOME/Library/Containers"
+    "$HOME/Library/Saved Application State"
+    "$HOME/Library/Logs"
+    "$HOME/Library/WebKit"
+  )
 
-  # Ignore Apple core OS domains, hidden files, and system property lists
-  if [[ "$domain" == com.apple.* || "$domain" == .* || "$domain" == "loginwindow" || "$domain" == "MobileMeAccounts" ]]; then
-    continue
+  # 1. Purge state and cache trees
+  for base in "${target_dirs[@]}"; do
+    if [[ -d "$base" ]]; then
+      for item in "$base"/${~target}*(N); do
+        echo "  -> Removing: $item"
+        rm -rf "$item"
+      done
+    fi
+  done
+
+  # 2. Invalidate and purge Preferences (.plist)
+  local pref_dir="$HOME/Library/Preferences"
+  if [[ -d "$pref_dir" ]]; then
+    for plist in "$pref_dir"/${~target}*.plist(N); do
+      local domain="${plist:t:r}"
+      echo "  -> Evicting defaults domain: $domain"
+      defaults delete "$domain" 2>/dev/null || true
+      rm -f "$plist"
+    done
   fi
 
-  # Check if domain exists in the indexed bundle dictionary
-  if (( ! $+installed_bundles[$domain] )); then
-    print -r -- "Potential orphan: $plist"
-  fi
-done
+  # 3. Synchronize preferences daemon to prevent memory-to-disk writeback
+  killall cfprefsd 2>/dev/null || true
+
+  echo "[+] Purge completed for: $target"
+}
+```
+```bash
+# 1. Find potential orphaned directories
+find-orphan
+
+# 2. Purge confirmed orphaned directories
+purge-orphan "xxx"
+purge-orphan "yyy"
+purge-orphan "zzz"
 ```
