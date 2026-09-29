@@ -351,11 +351,39 @@ ssh-add "$env:USERPROFILE\.ssh\id_rsa"
 ### Thunderbird
 ##### Before Format
 ```bash
-Copy-Item -Path "$env:APPDATA\Thunderbird" -Destination "$env:USERPROFILE\Desktop\Thunderbird" -Recurse -Force
+# 1. Terminate Thunderbird to release SQLite database locks
+Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
+
+# 2. Ensure the destination directory exists on the Desktop
+$backupDir = Join-Path $env:USERPROFILE "Desktop\Thunderbird"
+if (-not (Test-Path $backupDir)) {
+    New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+}
+
+# 3. Execute the backup
+Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
+
+Write-Host "[+] Profile backed up successfully to Desktop." -ForegroundColor Green
 ```
+
 ##### After Format
 ```bash
-Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination "$env:APPDATA\Thunderbird\" -Recurse -Force
+# 1. Terminate any running Thunderbird instances
+Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
+
+# 2. Ensure the parent destination directory exists
+$targetDir = Join-Path $env:APPDATA "Thunderbird"
+if (-not (Test-Path $targetDir)) {
+    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+}
+
+# 3. Synchronize backup artifacts with overwrite enforcement
+Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination $targetDir -Recurse -Force
+
+Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
+
+# 4. Launch Thunderbird
+& "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
 
