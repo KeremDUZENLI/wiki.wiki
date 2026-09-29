@@ -445,19 +445,7 @@ echo [*] Blocking Windows Update driver overwrites...
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDriversInQualityUpdate /t REG_DWORD /d 1 /f >nul
 echo      - [OK] Hardware driver exclusivity enforced.
 
-:: 2. UI, Keyboard Layout, and Regional Culture Initialization
-echo [*] Enforcing English UI with exclusive Turkish Q layout and Turkish regional formats...
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-    "$l = New-WinUserLanguageList 'en-US'; " ^
-    "$l[0].InputMethodTips.Clear(); " ^
-    "$l[0].InputMethodTips.Add('0409:0000041F'); " ^
-    "Set-WinUserLanguageList -LanguageList $l -Force; " ^
-    "Set-Culture -CultureInfo 'tr-TR'; " ^
-    "Set-WinUILanguageOverride -Language 'en-US'; " ^
-    "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue" >nul
-echo      - [OK] Language, input, and regional formats configured.
-
-:: 3. Kernel Power & Storage Footprint
+:: 2. Kernel Power & Storage Footprint
 echo [*] Purging hiberfil.sys and disabling hibernation...
 powercfg -h off
 if %errorlevel% equ 0 (
@@ -474,6 +462,18 @@ if %errorlevel% equ 0 (
 ) else (
     echo      - [NOTE] Servicing lock detected. Storage will release on next servicing cycle.
 )
+
+:: 3. UI, Keyboard Layout, and Regional Culture Initialization
+echo [*] Enforcing English UI with exclusive Turkish Q layout and Turkish regional formats...
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+    "$l = New-WinUserLanguageList 'en-US'; " ^
+    "$l[0].InputMethodTips.Clear(); " ^
+    "$l[0].InputMethodTips.Add('0409:0000041F'); " ^
+    "Set-WinUserLanguageList -LanguageList $l -Force; " ^
+    "Set-Culture -CultureInfo 'tr-TR'; " ^
+    "Set-WinUILanguageOverride -Language 'en-US'; " ^
+    "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue" >nul
+echo      - [OK] Language, input, and regional formats configured.
 
 :: 4. Time Format & RTC Integrity
 echo [*] Enforcing local RTC alignment, registering w32time, and locking 12-hour AM/PM...
