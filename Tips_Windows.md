@@ -31,12 +31,12 @@ Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin
 ```
 
 
-### OneDrive Business (File Explorer Top Menu Remove)
+### OneDrive (File Explorer Top Menu Remove)
 ```bash
-# 1. Discover and suppress all dynamic CLSIDs bound to Debreceni Egyetem
+# 1. Discover and suppress all dynamic CLSIDs bound to OneDrive or Debreceni Egyetem
 Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | ForEach-Object {
     $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
-    if ($defaultVal -like "*Debreceni Egyetem*") {
+    if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
         Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord
         Write-Host "[+] Suppressed root namespace: $defaultVal ($($_.PSChildName))"
     }
@@ -46,7 +46,7 @@ Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | For
 $namespacePath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace"
 Get-ChildItem $namespacePath -ErrorAction SilentlyContinue | ForEach-Object {
     $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
-    if ($defaultVal -like "*Debreceni Egyetem*") {
+    if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
         Remove-Item -Path $_.PSPath -Recurse -Force
         Write-Host "[+] Removed desktop namespace entry: $($_.PSChildName)"
     }
