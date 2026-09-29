@@ -386,6 +386,24 @@ Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 & "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
+##### Startup apps
+```bash
+# 1. Define target executable and startup directory payload
+$targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
+$startupPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
+
+# 2. Instantiate the Windows Script Host COM object
+$wshShell = New-Object -ComObject WScript.Shell
+$shortcut = $wshShell.CreateShortcut($startupPath)
+
+# 3. Apply binary parameters and structural constraints
+$shortcut.TargetPath = $targetExe
+$shortcut.WindowStyle = 7
+$shortcut.Save()
+
+Write-Host "[+] Minimized startup payload deployed successfully." -ForegroundColor Green
+```
+
 
 
 # Rufus
