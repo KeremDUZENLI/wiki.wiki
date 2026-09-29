@@ -485,8 +485,20 @@ sc config w32time start= auto >nul 2>&1
 net start w32time >nul 2>&1
 w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
 
+:: Enforce 12-hour binary logic and strings for Current User (Taskbar)
+reg add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
+reg add "HKCU\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
+reg add "HKCU\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
 reg add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
 reg add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
+
+:: Replicate 12-hour architecture to the SYSTEM profile (Lock Screen)
+reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
+reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
+reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
+reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
+reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
+
 echo      - [OK] Time subsystem configured.
 
 :: 5. OneDrive Enterprise Policy Unblock
