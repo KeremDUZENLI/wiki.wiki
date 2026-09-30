@@ -538,17 +538,17 @@ if %errorlevel% equ 0 (
 )
 
 :: 3. UI, Keyboard Layout, and Regional Culture Initialization
-echo [*] Enforcing hybrid localization: English UI, tr-TR Region, Turkish Q...
-:: Set Regional Culture First and WAIT for the OS to apply it before overriding
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'tr-TR'; Set-WinUILanguageOverride -Language 'en-US'; Start-Sleep -Seconds 3" >nul
+echo [*] Enforcing hybrid localization: English Strings, en-US Region, Turkish Q...
+:: Set Regional Culture to English (prevents Turkish day/month strings) and WAIT
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'en-US'; Set-WinUILanguageOverride -Language 'en-US'; Start-Sleep -Seconds 3" >nul
 :: Obliterate ghost input methods and enforce strict English UI + Turkish Q layout
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$l = New-WinUserLanguageList 'en-US'; $l[0].InputMethodTips.Clear(); $l[0].InputMethodTips.Add('0409:0000041F'); Set-WinUserLanguageList -LanguageList $l -Force" >nul
 :: Explicitly hide the floating/tray Language Bar indicator (ENG)
 reg add "HKCU\Software\Microsoft\CTF\LangBar" /v ShowStatus /t REG_DWORD /d 3 /f >nul
-echo      - [OK] Language, input, and regional formats configured.
+echo      - [OK] Language, input, and regional bases configured.
 
-:: 4. Time, Date, & Numeric Formatting Integrity
-echo [*] Enforcing RTC alignment, 12-hour AM/PM, Dotted Dates, and Delimiters...
+:: 4. Exhaustive Formatting Integrity & Lock Screen Synchronization
+echo [*] Enforcing RTC alignment, AM/PM, TR Dates, Currency, and Metric System...
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /f >nul 2>&1
 
 :: Ensure service exists, configure NTP peers, and enable automatic boot start
@@ -557,38 +557,47 @@ sc config w32time start= auto >nul 2>&1
 net start w32time >nul 2>&1
 w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
 
-:: Enforce 12-hour logic and AM/PM strings
+:: [CURRENT USER] Time & Date (12-hour AM/PM, Dotted Date, Monday Start)
 reg add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
 reg add "HKCU\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
 reg add "HKCU\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
 reg add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
-
-:: Enforce Date Formatting (Dotted: 30.09.2026)
 reg add "HKCU\Control Panel\International" /v sDate /t REG_SZ /d "." /f >nul
 reg add "HKCU\Control Panel\International" /v sShortDate /t REG_SZ /d "dd.MM.yyyy" /f >nul
+reg add "HKCU\Control Panel\International" /v iFirstDayOfWeek /t REG_SZ /d "0" /f >nul
 
-:: Enforce Numeric & List Formatting (Excel Compatibility: Decimal=Comma, Grouping=Dot, List=Semicolon)
+:: [CURRENT USER] Numbers, Currency, Metric System, & Paper Size
 reg add "HKCU\Control Panel\International" /v sDecimal /t REG_SZ /d "," /f >nul
 reg add "HKCU\Control Panel\International" /v sThousand /t REG_SZ /d "." /f >nul
 reg add "HKCU\Control Panel\International" /v sList /t REG_SZ /d ";" /f >nul
+reg add "HKCU\Control Panel\International" /v sMonDecimalSep /t REG_SZ /d "," /f >nul
+reg add "HKCU\Control Panel\International" /v sMonThousandSep /t REG_SZ /d "." /f >nul
+reg add "HKCU\Control Panel\International" /v iMeasure /t REG_SZ /d "0" /f >nul
+reg add "HKCU\Control Panel\International" /v iPaperSize /t REG_SZ /d "9" /f >nul
+:: Inject Turkish Lira symbol safely via PowerShell
+powershell -NoProfile -Command "Set-ItemProperty -Path 'HKCU:\Control Panel\International' -Name 'sCurrency' -Value ([char]0x20BA) -Force" >nul
 
-:: Replicate architecture to the SYSTEM profile (Lock Screen)
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sDate /t REG_SZ /d "." /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sShortDate /t REG_SZ /d "dd.MM.yyyy" /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sDecimal /t REG_SZ /d "," /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sThousand /t REG_SZ /d "." /f >nul
-reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sList /t REG_SZ /d ";" /f >nul
+:: [LOCK SCREEN] Nuke ghost system keyboards and execute XML structural clone
+reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Preload" /f >nul 2>&1
+reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Substitutes" /f >nul 2>&1
 
-:: Flush state and restart Shell to instantly render changes before proceeding
+echo [*] Cloning Current User localization to System profile (Welcome Screen)...
+(
+echo ^<gs:GlobalizationServices xmlns:gs="urn:longhornGlobalizationUnattend"^>
+echo     ^<gs:UserList^>
+echo         ^<gs:User UserID="Current" CopySettingsToDefaultUserAcct="true" CopySettingsToSystemAcct="true"/^>
+echo     ^</gs:UserList^>
+echo ^</gs:GlobalizationServices^>
+) > "%TEMP%\intl_sync.xml"
+control intl.cpl,,/f:"%TEMP%\intl_sync.xml"
+:: 3-second delay to allow the kernel to finish parsing the XML
+timeout /t 3 /nobreak >nul
+
+:: Flush state and restart Shell
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue" >nul
 
-echo      - [OK] Time, Date, and numeric formatting subsystems configured.
+echo      - [OK] Comprehensive formatting cloned to User and System accounts.
 
 :: 5. OneDrive Enterprise Policy Unblock
 echo [*] Ensuring OneDrive synchronization engine is unblocked...
