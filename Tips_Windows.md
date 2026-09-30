@@ -39,6 +39,12 @@ winget install Rclone.Rclone --silent
 # Reopen the PowerShell
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 ```
+```bash
+# Config File
+$rcloneDir = "$env:APPDATA\rclone"
+if (-not (Test-Path $rcloneDir)) { New-Item -Path $rcloneDir -ItemType Directory -Force | Out-Null }
+New-Item -Path "$rcloneDir\rclone.conf" -ItemType File -Force | Out-Null
+```
 
 
 
