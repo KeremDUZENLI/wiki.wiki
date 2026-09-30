@@ -374,7 +374,7 @@ cleanmgr.exe /AUTOCLEAN
 
 
 
-# Backup & Retrieve
+# Backup & Restore
 ### SSH
 ##### Before Format
 ```bash
