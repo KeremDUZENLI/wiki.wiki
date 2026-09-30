@@ -404,6 +404,15 @@ purge-orphan "yyy"
 Remove-Item -Path "$env:LOCALAPPDATA\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
 ```
 
+### Optimize System
+```bash
+DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+
+sfc /scannow
+
+cleanmgr.exe /AUTOCLEAN
+```
+
 
 
 # Rufus
