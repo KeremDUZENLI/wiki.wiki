@@ -464,15 +464,13 @@ if %errorlevel% equ 0 (
 )
 
 :: 3. UI, Keyboard Layout, and Regional Culture Initialization
-echo [*] Enforcing English UI with exclusive Turkish Q layout and Turkish regional formats...
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-    "$l = New-WinUserLanguageList 'en-US'; " ^
-    "$l[0].InputMethodTips.Clear(); " ^
-    "$l[0].InputMethodTips.Add('0409:0000041F'); " ^
-    "Set-WinUserLanguageList -LanguageList $l -Force; " ^
-    "Set-Culture -CultureInfo 'tr-TR'; " ^
-    "Set-WinUILanguageOverride -Language 'en-US'; " ^
-    "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue" >nul
+echo [*] Enforcing hybrid localization: English UI, tr-TR Region, Turkish Q...
+:: Set Regional Culture First (Temporarily resets time formats to 24h natively)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'tr-TR'; Set-WinUILanguageOverride -Language 'en-US'" >nul
+:: Obliterate ghost input methods and enforce strict English UI + Turkish Q layout
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$l = New-WinUserLanguageList 'en-US'; $l[0].InputMethodTips.Clear(); $l[0].InputMethodTips.Add('0409:0000041F'); Set-WinUserLanguageList -LanguageList $l -Force" >nul
+:: Explicitly hide the floating/tray Language Bar indicator (ENG)
+reg add "HKCU\Software\Microsoft\CTF\LangBar" /v ShowStatus /t REG_DWORD /d 3 /f >nul
 echo      - [OK] Language, input, and regional formats configured.
 
 :: 4. Time Format & RTC Integrity
@@ -485,7 +483,7 @@ sc config w32time start= auto >nul 2>&1
 net start w32time >nul 2>&1
 w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
 
-:: Enforce 12-hour binary logic and strings for Current User (Taskbar)
+:: Enforce 12-hour binary logic for Current User (Taskbar) AFTER culture is set
 reg add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
 reg add "HKCU\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
@@ -498,6 +496,9 @@ reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s1159 /t REG_SZ /d 
 reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
 reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sTimeFormat /t REG_SZ /d "hh:mm:ss tt" /f >nul
 reg add "HKEY_USERS\.DEFAULT\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt" /f >nul
+
+:: Flush state and restart Shell to instantly render changes before proceeding
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue" >nul
 
 echo      - [OK] Time subsystem configured.
 
