@@ -31,6 +31,16 @@ Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin
 ```
 
 
+### rclone in PowerShell
+```bash
+winget install Rclone.Rclone --silent
+```
+```bash
+# Reopen the PowerShell
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+```
+
+
 
 # Programs
 ### Windows Version Update Dismiss
