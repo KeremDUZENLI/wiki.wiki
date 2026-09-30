@@ -80,27 +80,33 @@ onedrive --resync --sync --verbose                                         # ful
 ### Linux
 ```bash
 rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
-
+```
+```bash
 rclone sync /home/krmdznl/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
-
+```
+```bash
 rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ```
 
 ### MacOS
 ```bash
 rclone sync "/Users/krmdznl/Documents/GitHub" "/Volumes/SanDisk/DATA/GitHub" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
-
+```
+```bash
 rclone sync "/Users/krmdznl/My Drive" "/Volumes/SanDisk/DATA/GoogleDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
-
+```
+```bash
 rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
 ```
 
 ### Windows
 ```bash
 rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
-
+```
+```bash
 rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
-
+```
+```bash
 rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 ```
 
