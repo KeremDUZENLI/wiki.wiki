@@ -457,7 +457,7 @@ Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562)
 
 
 
-# Before_Debloat.bat
+# Debloat (Before_Debloat.bat)
 ```bash
 @echo off
 setlocal EnableDelayedExpansion
