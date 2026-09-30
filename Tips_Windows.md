@@ -46,9 +46,29 @@ Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersion" -Value 1 -Type
 Set-ItemProperty -Path $wuPolicyPath -Name "ProductVersion" -Value "Windows 11" -Type String -Force
 Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersionInfo" -Value $currentVersion -Type String -Force
 
-# 3. Restart the Windows Update service to clear the pending cache and icon
-Restart-Service -Name wuauserv -Force
+# 3. Halt Update Orchestrator and related daemons to release file locks
+Write-Host "[*] Halting update services..." -ForegroundColor Cyan
+Stop-Service -Name wuauserv -Force
+Stop-Service -Name bits -Force
+Stop-Service -Name cryptsvc -Force
+Stop-Service -Name UsoSvc -Force -ErrorAction SilentlyContinue
+
+# 4. Eradicate staged payloads and corrupt datastores
+Write-Host "[*] Purging staged payloads..." -ForegroundColor Yellow
+Remove-Item -Path "$env:windir\SoftwareDistribution\Download\*" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path "$env:windir\SoftwareDistribution\DataStore\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+# 5. Reinitialize services with the new registry constraints active
+Write-Host "[*] Reinitializing daemons..." -ForegroundColor Cyan
+Start-Service -Name cryptsvc
+Start-Service -Name bits
+Start-Service -Name wuauserv
+Start-Service -Name UsoSvc -ErrorAction SilentlyContinue
+
+# 6. Flush the taskbar notification cache to visually remove the icon
 Stop-Process -Name explorer -Force
+
+Write-Host "[+] OS version locked to $currentVersion and caches eradicated." -ForegroundColor Green
 ```
 
 
