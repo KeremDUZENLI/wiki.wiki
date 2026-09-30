@@ -175,6 +175,25 @@ Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWor
 ```
 
 
+### Windows Version Update Dismiss
+```bash
+# 1. Dynamically read current Windows 11 version (e.g., 24H2 or 25H2)
+$currentVersion = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").DisplayVersion
+
+# 2. Inject Target Release Version policies to lock the OS state
+$wuPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"
+if (-not (Test-Path $wuPolicyPath)) { New-Item -Path $wuPolicyPath -Force | Out-Null }
+
+Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersion" -Value 1 -Type DWord -Force
+Set-ItemProperty -Path $wuPolicyPath -Name "ProductVersion" -Value "Windows 11" -Type String -Force
+Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersionInfo" -Value $currentVersion -Type String -Force
+
+# 3. Restart the Windows Update service to clear the pending cache and icon
+Restart-Service -Name wuauserv -Force
+Stop-Process -Name explorer -Force
+```
+
+
 
 # Cleaning
 ### Script
