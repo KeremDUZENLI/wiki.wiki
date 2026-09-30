@@ -70,6 +70,9 @@ Stop-Process -Name explorer -Force
 
 Write-Host "[+] OS version locked to $currentVersion and caches eradicated." -ForegroundColor Green
 ```
+```bash
+Open Settings > Windows Update
+```
 
 
 ### OneDrive (File Explorer Top Menu Remove)
