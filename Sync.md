@@ -99,7 +99,7 @@ rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Vo
 ```bash
 rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 
-rclone sync "C:\Users\krmdznl\My Drive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 
 rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
 ```
