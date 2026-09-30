@@ -93,26 +93,28 @@ Open Settings > Windows Update
 
 ### OneDrive (File Explorer Top Menu Remove)
 ```bash
-# 1. Discover and suppress all dynamic CLSIDs bound to OneDrive or Debreceni Egyetem
+# 1. Discover, Suppress, and Cryptographically Lock the CLSID
+$currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+
 Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | ForEach-Object {
     $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
     if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
-        Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord
-        Write-Host "[+] Suppressed root namespace: $defaultVal ($($_.PSChildName))"
+        
+        # Enforce the suppression state
+        Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord -Force
+        
+        # Instantiate the Access Control limit
+        $acl = Get-Acl -Path $_.PSPath
+        $denyRule = New-Object System.Security.AccessControl.RegistryAccessRule($currentUser, "SetValue", "Deny")
+        $acl.AddAccessRule($denyRule)
+        
+        # Apply the cryptographic lock to the registry key
+        Set-Acl -Path $_.PSPath -AclObject $acl
+        Write-Host "[+] Locked namespace node against daemon overwrite: $defaultVal"
     }
 }
 
-# 2. Remove Desktop NameSpace link if registered by tenant policy
-$namespacePath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace"
-Get-ChildItem $namespacePath -ErrorAction SilentlyContinue | ForEach-Object {
-    $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
-    if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
-        Remove-Item -Path $_.PSPath -Recurse -Force
-        Write-Host "[+] Removed desktop namespace entry: $($_.PSChildName)"
-    }
-}
-
-# 3. Restart Windows Explorer shell to refresh tree hierarchy
+# 2. Restart the Windows Explorer shell
 Stop-Process -Name explorer -Force
 ```
 
