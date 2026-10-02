@@ -1,158 +1,3 @@
-# Tips
-### .json in Notepad
-```bash
-# 1. Wipe out any broken user-level configuration fragments
-Remove-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.json" -Recurse -ErrorAction SilentlyContinue
-
-# 2. Generate clean system-wide root classes for the file extension
-New-Item -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Force
-
-# 3. Force-bind double-click events directly to the Notepad binary engine
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Name "(default)" -Value 'C:\Windows\System32\notepad.exe "%1"' -Force
-
-# 4. Restart Windows Explorer shell to instantly apply changes
-Stop-Process -Name explorer -Force
-```
-
-
-### tree in PowerShell
-```bash
-# 1. Enable PowerShell scripts to run for your user account
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
-
-# 2. Create the startup profile script if it does not exist
-if (!(Test-Path $PROFILE)) { New-Item -Type File -Path $PROFILE -Force }
-
-# 3. Add the permanent shortcut mapping to the profile file
-Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin32\bin\tree.exe"'
-
-# 4. Instantly reload the profile to activate it in this window
-. $PROFILE
-```
-
-
-### rclone in PowerShell
-```bash
-winget install Rclone.Rclone --silent
-```
-```bash
-# Reopen the PowerShell
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
-```
-```bash
-# Config File
-$rcloneDir = "$env:APPDATA\rclone"
-if (-not (Test-Path $rcloneDir)) { New-Item -Path $rcloneDir -ItemType Directory -Force | Out-Null }
-New-Item -Path "$rcloneDir\rclone.conf" -ItemType File -Force | Out-Null
-```
-
-
-
-# Programs
-### Windows Version Update Dismiss
-```bash
-# 1. Dynamically read current Windows 11 version (e.g., 24H2 or 25H2)
-$currentVersion = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").DisplayVersion
-
-# 2. Inject Target Release Version policies to lock the OS state
-$wuPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"
-if (-not (Test-Path $wuPolicyPath)) { New-Item -Path $wuPolicyPath -Force | Out-Null }
-
-Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersion" -Value 1 -Type DWord -Force
-Set-ItemProperty -Path $wuPolicyPath -Name "ProductVersion" -Value "Windows 11" -Type String -Force
-Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersionInfo" -Value $currentVersion -Type String -Force
-
-# 3. Halt Update Orchestrator and related daemons to release file locks
-Write-Host "[*] Halting update services..." -ForegroundColor Cyan
-Stop-Service -Name wuauserv -Force
-Stop-Service -Name bits -Force
-Stop-Service -Name cryptsvc -Force
-Stop-Service -Name UsoSvc -Force -ErrorAction SilentlyContinue
-
-# 4. Eradicate staged payloads and corrupt datastores
-Write-Host "[*] Purging staged payloads..." -ForegroundColor Yellow
-Remove-Item -Path "$env:windir\SoftwareDistribution\Download\*" -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -Path "$env:windir\SoftwareDistribution\DataStore\*" -Recurse -Force -ErrorAction SilentlyContinue
-
-# 5. Reinitialize services with the new registry constraints active
-Write-Host "[*] Reinitializing daemons..." -ForegroundColor Cyan
-Start-Service -Name cryptsvc
-Start-Service -Name bits
-Start-Service -Name wuauserv
-Start-Service -Name UsoSvc -ErrorAction SilentlyContinue
-
-# 6. Flush the taskbar notification cache to visually remove the icon
-Stop-Process -Name explorer -Force
-
-Write-Host "[+] OS version locked to $currentVersion and caches eradicated." -ForegroundColor Green
-```
-```bash
-Open Settings > Windows Update
-```
-
-
-### OneDrive (File Explorer Top Menu Remove)
-```bash
-# 1. Discover, Suppress, and Cryptographically Lock the CLSID
-$currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-
-Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | ForEach-Object {
-    $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
-    if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
-        
-        # Enforce the suppression state
-        Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord -Force
-        
-        # Instantiate the Access Control limit
-        $acl = Get-Acl -Path $_.PSPath
-        $denyRule = New-Object System.Security.AccessControl.RegistryAccessRule($currentUser, "SetValue", "Deny")
-        $acl.AddAccessRule($denyRule)
-        
-        # Apply the cryptographic lock to the registry key
-        Set-Acl -Path $_.PSPath -AclObject $acl
-        Write-Host "[+] Locked namespace node against daemon overwrite: $defaultVal"
-    }
-}
-
-# 2. Restart the Windows Explorer shell
-Stop-Process -Name explorer -Force
-```
-
-
-### WSL (PowerShell Administrator)
-```bash
-Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value @"
-[wsl2]
-processors=4
-memory=4GB
-swap=1GB
-
-[experimental]
-autoMemoryReclaim=gradual
-sparseVhd=true
-"@
-
-wsl --shutdown
-```
-```bash
-# Inspect in WSL
-free -h
-```
-
-
-### Chrome (Downloading Files)
-```bash
-New-Item -Path "HKCU:\Software\Policies\Google\Chrome" -Force | Out-Null
-Set-ItemProperty -Path "HKCU:\Software\Policies\Google\Chrome" -Name "SafeBrowsingDeepScanningEnabled" -Value 0 -Type DWord
-```
-```bash
-$attachPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments"
-if (!(Test-Path $attachPath)) { New-Item -Path $attachPath -Force | Out-Null }
-Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWord
-```
-
-
-
 # Cleaning
 ### Script
 ```bash
@@ -596,7 +441,77 @@ if errorlevel 1 shutdown /r /t 5 /c "Restarting in 5 seconds..."
 
 
 
-# Extra Fixes
+# Extra Windwos Fix
+### Windows Version Update Dismiss
+```bash
+# 1. Dynamically read current Windows 11 version (e.g., 24H2 or 25H2)
+$currentVersion = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").DisplayVersion
+
+# 2. Inject Target Release Version policies to lock the OS state
+$wuPolicyPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"
+if (-not (Test-Path $wuPolicyPath)) { New-Item -Path $wuPolicyPath -Force | Out-Null }
+
+Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersion" -Value 1 -Type DWord -Force
+Set-ItemProperty -Path $wuPolicyPath -Name "ProductVersion" -Value "Windows 11" -Type String -Force
+Set-ItemProperty -Path $wuPolicyPath -Name "TargetReleaseVersionInfo" -Value $currentVersion -Type String -Force
+
+# 3. Halt Update Orchestrator and related daemons to release file locks
+Write-Host "[*] Halting update services..." -ForegroundColor Cyan
+Stop-Service -Name wuauserv -Force
+Stop-Service -Name bits -Force
+Stop-Service -Name cryptsvc -Force
+Stop-Service -Name UsoSvc -Force -ErrorAction SilentlyContinue
+
+# 4. Eradicate staged payloads and corrupt datastores
+Write-Host "[*] Purging staged payloads..." -ForegroundColor Yellow
+Remove-Item -Path "$env:windir\SoftwareDistribution\Download\*" -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path "$env:windir\SoftwareDistribution\DataStore\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+# 5. Reinitialize services with the new registry constraints active
+Write-Host "[*] Reinitializing daemons..." -ForegroundColor Cyan
+Start-Service -Name cryptsvc
+Start-Service -Name bits
+Start-Service -Name wuauserv
+Start-Service -Name UsoSvc -ErrorAction SilentlyContinue
+
+# 6. Flush the taskbar notification cache to visually remove the icon
+Stop-Process -Name explorer -Force
+
+Write-Host "[+] OS version locked to $currentVersion and caches eradicated." -ForegroundColor Green
+```
+```bash
+Open Settings > Windows Update
+```
+
+
+### OneDrive (File Explorer Top Menu Remove)
+```bash
+# 1. Discover, Suppress, and Cryptographically Lock the CLSID
+$currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+
+Get-ChildItem "HKCU:\Software\Classes\CLSID" -ErrorAction SilentlyContinue | ForEach-Object {
+    $defaultVal = (Get-ItemProperty -Path $_.PSPath -ErrorAction SilentlyContinue).'(default)'
+    if ($defaultVal -match "OneDrive|Debreceni Egyetem") {
+        
+        # Enforce the suppression state
+        Set-ItemProperty -Path $_.PSPath -Name "System.IsPinnedToNameSpaceTree" -Value 0 -Type DWord -Force
+        
+        # Instantiate the Access Control limit
+        $acl = Get-Acl -Path $_.PSPath
+        $denyRule = New-Object System.Security.AccessControl.RegistryAccessRule($currentUser, "SetValue", "Deny")
+        $acl.AddAccessRule($denyRule)
+        
+        # Apply the cryptographic lock to the registry key
+        Set-Acl -Path $_.PSPath -AclObject $acl
+        Write-Host "[+] Locked namespace node against daemon overwrite: $defaultVal"
+    }
+}
+
+# 2. Restart the Windows Explorer shell
+Stop-Process -Name explorer -Force
+```
+
+
 ### Daemon Severance
 ```bash
 # Annihilate Adobe CCXProcess
@@ -647,4 +562,85 @@ foreach ($key in $audioKeys) {
 3. Navigate to the Advanced tab
 4. Under Signal Enhancements, uncheck the box labeled "Enable audio enhancements"
 5. Click Apply, then click OK
+```
+
+
+### .json in Notepad
+```bash
+# 1. Wipe out any broken user-level configuration fragments
+Remove-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.json" -Recurse -ErrorAction SilentlyContinue
+
+# 2. Generate clean system-wide root classes for the file extension
+New-Item -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Force
+
+# 3. Force-bind double-click events directly to the Notepad binary engine
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Classes\.json\shell\open\command" -Name "(default)" -Value 'C:\Windows\System32\notepad.exe "%1"' -Force
+
+# 4. Restart Windows Explorer shell to instantly apply changes
+Stop-Process -Name explorer -Force
+```
+
+
+### tree in PowerShell
+```bash
+# 1. Enable PowerShell scripts to run for your user account
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+
+# 2. Create the startup profile script if it does not exist
+if (!(Test-Path $PROFILE)) { New-Item -Type File -Path $PROFILE -Force }
+
+# 3. Add the permanent shortcut mapping to the profile file
+Add-Content -Path $PROFILE -Value 'Set-Alias tree "C:\Program Files (x86)\GnuWin32\bin\tree.exe"'
+
+# 4. Instantly reload the profile to activate it in this window
+. $PROFILE
+```
+
+
+### rclone in PowerShell
+```bash
+winget install Rclone.Rclone --silent
+```
+```bash
+# Reopen the PowerShell
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+```
+```bash
+# Config File
+$rcloneDir = "$env:APPDATA\rclone"
+if (-not (Test-Path $rcloneDir)) { New-Item -Path $rcloneDir -ItemType Directory -Force | Out-Null }
+New-Item -Path "$rcloneDir\rclone.conf" -ItemType File -Force | Out-Null
+```
+
+
+### WSL (PowerShell Administrator)
+```bash
+Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value @"
+[wsl2]
+processors=4
+memory=4GB
+swap=1GB
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true
+"@
+
+wsl --shutdown
+```
+```bash
+# Inspect in WSL
+free -h
+```
+
+
+### Chrome (Downloading Files)
+```bash
+New-Item -Path "HKCU:\Software\Policies\Google\Chrome" -Force | Out-Null
+Set-ItemProperty -Path "HKCU:\Software\Policies\Google\Chrome" -Name "SafeBrowsingDeepScanningEnabled" -Value 0 -Type DWord
+```
+```bash
+$attachPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments"
+if (!(Test-Path $attachPath)) { New-Item -Path $attachPath -Force | Out-Null }
+Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWord
 ```
