@@ -577,8 +577,11 @@ reg add "HKCU\Control Panel\International" /v sMonDecimalSep /t REG_SZ /d "," /f
 reg add "HKCU\Control Panel\International" /v sMonThousandSep /t REG_SZ /d "." /f >nul
 reg add "HKCU\Control Panel\International" /v iMeasure /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v iPaperSize /t REG_SZ /d "9" /f >nul
-:: Inject Turkish Lira symbol safely via PowerShell
+reg add "HKCU\Control Panel\International" /v sIntlSymbol /t REG_SZ /d "TRY" /f >nul
+
+:: Turkish Lira Symbol | A4 (PDF, XPS)
 powershell -NoProfile -Command "Set-ItemProperty -Path 'HKCU:\Control Panel\International' -Name 'sCurrency' -Value ([char]0x20BA) -Force" >nul
+powershell -NoProfile -Command "Get-Printer | Where-Object { $_.Name -match 'PDF|XPS' } | Set-PrintConfiguration -PaperSize A4 -ErrorAction SilentlyContinue" >nul
 
 :: [LOCK SCREEN] Nuke ghost system keyboards and execute XML structural clone
 reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Preload" /f >nul 2>&1
