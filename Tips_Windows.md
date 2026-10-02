@@ -511,55 +511,33 @@ fltmc >nul 2>&1 || (
 )
 
 cd /d "%~dp0"
-
 echo ========================================================
 echo    Windows 11 Pre-Debloat System Setup (Offline)
 echo ========================================================
 
 :: 1. Driver Policy Hardening
-echo [*] Blocking Windows Update driver overwrites...
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDriversInQualityUpdate /t REG_DWORD /d 1 /f >nul
-echo      - [OK] Hardware driver exclusivity enforced.
 
 :: 2. Kernel Power & Storage Footprint
-echo [*] Purging hiberfil.sys and disabling hibernation...
 powercfg -h off
-if %errorlevel% equ 0 (
-    echo      - [OK] Hibernation purged.
-) else (
-    echo      - [FAIL] Failed to purge hibernation.
-)
-
-echo [*] Deallocating Windows Reserved Storage...
 reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager" /v ShippedWithReserves /t REG_DWORD /d 0 /f >nul
 DISM.exe /Online /Set-ReservedStorageState /State:Disabled >nul 2>&1
-if %errorlevel% equ 0 (
-    echo      - [OK] Reserved storage disabled immediately via DISM.
-) else (
-    echo      - [NOTE] Servicing lock detected. Storage will release on next servicing cycle.
-)
 
 :: 3. UI, Keyboard Layout, and Regional Culture Initialization
-echo [*] Enforcing hybrid localization: English Strings, en-US Region, Turkish Q...
-:: Set Regional Culture to English (prevents Turkish day/month strings) and WAIT
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'en-US'; Set-WinUILanguageOverride -Language 'en-US'; Start-Sleep -Seconds 3" >nul
-:: Obliterate ghost input methods and enforce strict English UI + Turkish Q layout
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$l = New-WinUserLanguageList 'en-US'; $l[0].InputMethodTips.Clear(); $l[0].InputMethodTips.Add('0409:0000041F'); Set-WinUserLanguageList -LanguageList $l -Force" >nul
-:: Explicitly hide the floating/tray Language Bar indicator (ENG)
 reg add "HKCU\Software\Microsoft\CTF\LangBar" /v ShowStatus /t REG_DWORD /d 3 /f >nul
-echo      - [OK] Language, input, and regional bases configured.
 
 :: 4. Exhaustive Formatting Integrity & Lock Screen Synchronization
-echo [*] Enforcing RTC alignment, AM/PM, TR Dates, Currency, and Metric System...
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /f >nul 2>&1
 
-:: Ensure service exists, configure NTP peers, and enable automatic boot start
+:: Time Synchronization
 sc query w32time >nul 2>&1 || w32tm /register >nul 2>&1
 sc config w32time start= auto >nul 2>&1
 net start w32time >nul 2>&1
 w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
 
-:: [CURRENT USER] Time & Date (12-hour AM/PM, Dotted Date, Monday Start)
+:: Regional Definitions (12-hour AM/PM, Dotted Date, Monday Start, Metric, A4)
 reg add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v s1159 /t REG_SZ /d "AM" /f >nul
 reg add "HKCU\Control Panel\International" /v s2359 /t REG_SZ /d "PM" /f >nul
@@ -568,8 +546,6 @@ reg add "HKCU\Control Panel\International" /v sShortTime /t REG_SZ /d "hh:mm tt"
 reg add "HKCU\Control Panel\International" /v sDate /t REG_SZ /d "." /f >nul
 reg add "HKCU\Control Panel\International" /v sShortDate /t REG_SZ /d "dd.MM.yyyy" /f >nul
 reg add "HKCU\Control Panel\International" /v iFirstDayOfWeek /t REG_SZ /d "0" /f >nul
-
-:: [CURRENT USER] Numbers, Currency, Metric System, & Paper Size
 reg add "HKCU\Control Panel\International" /v sDecimal /t REG_SZ /d "," /f >nul
 reg add "HKCU\Control Panel\International" /v sThousand /t REG_SZ /d "." /f >nul
 reg add "HKCU\Control Panel\International" /v sList /t REG_SZ /d ";" /f >nul
@@ -579,15 +555,14 @@ reg add "HKCU\Control Panel\International" /v iMeasure /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v iPaperSize /t REG_SZ /d "9" /f >nul
 reg add "HKCU\Control Panel\International" /v sIntlSymbol /t REG_SZ /d "TRY" /f >nul
 
-:: Turkish Lira Symbol | A4 (PDF, XPS)
+:: Turkish Lira Symbol & Virtual Printer Overrides via PowerShell
 powershell -NoProfile -Command "Set-ItemProperty -Path 'HKCU:\Control Panel\International' -Name 'sCurrency' -Value ([char]0x20BA) -Force" >nul
 powershell -NoProfile -Command "Get-Printer | Where-Object { $_.Name -match 'PDF|XPS' } | Set-PrintConfiguration -PaperSize A4 -ErrorAction SilentlyContinue" >nul
 
-:: [LOCK SCREEN] Nuke ghost system keyboards and execute XML structural clone
+:: System Account Cloning (Welcome Screen)
 reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Preload" /f >nul 2>&1
 reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Substitutes" /f >nul 2>&1
 
-echo [*] Cloning Current User localization to System profile (Welcome Screen)...
 (
 echo ^<gs:GlobalizationServices xmlns:gs="urn:longhornGlobalizationUnattend"^>
 echo     ^<gs:UserList^>
@@ -596,248 +571,67 @@ echo     ^</gs:UserList^>
 echo ^</gs:GlobalizationServices^>
 ) > "%TEMP%\intl_sync.xml"
 control intl.cpl,,/f:"%TEMP%\intl_sync.xml"
-:: 3-second delay to allow the kernel to finish parsing the XML
 timeout /t 3 /nobreak >nul
 
-:: Flush state and restart Shell
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue" >nul
 
-echo      - [OK] Comprehensive formatting cloned to User and System accounts.
-
 :: 5. OneDrive Enterprise Policy Unblock
-echo [*] Ensuring OneDrive synchronization engine is unblocked...
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v DisableFileSyncNGSC /f >nul 2>&1
-echo      - [OK] OneDrive sync policy verified.
 
 :: 6. Classic Windows Photo Viewer Activation
-echo [*] Registering classic Windows Photo Viewer file associations...
 set "PV_KEY=HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations"
 for %%E in (.tif .tiff .png .bmp .jpeg .jpg .ico) do (
     reg add "%PV_KEY%" /v "%%E" /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f >nul
 )
-echo      - [OK] Photo Viewer associations registered.
 
 echo ========================================================
 echo    Setup routine complete.
-echo    Run Win11Debloat next, then restart.
 echo ========================================================
-
-choice /c YN /m "Would you like to restart now, or wait until after debloating? (Y=Restart / N=Continue)"
-if errorlevel 2 exit /b
-if errorlevel 1 shutdown /r /t 5 /c "Restarting workstation in 5 seconds..."
+pause
 ```
 
 
 
-# Debloat (LastUsedSettings.json)
+# Extra Fixes
+### Daemon Severance
 ```bash
-{
-    "Version":  "1.0",
-    "Settings":  [
-                     {
-                         "Value":  true,
-                         "Name":  "RemoveApps"
-                     },
-                     {
-                         "Value":  "Microsoft.3DBuilder,Microsoft.Microsoft3DViewer,ACGMediaPlayer,ActiproSoftwareLLC,AdobeSystemsIncorporated.AdobePhotoshopExpress,Microsoft.WindowsAlarms,Amazon.com.Amazon,Asphalt8Airborne,AutodeskSketchBook,Microsoft.BingFinance,Microsoft.BingFoodAndDrink,Microsoft.BingHealthAndFitness,Microsoft.BingNews,Microsoft.BingSearch,Microsoft.BingSports,Microsoft.BingTranslator,Microsoft.BingTravel,Microsoft.BingWeather,king.com.BubbleWitch3Saga,CaesarsSlotsFreeCasino,king.com.CandyCrushSaga,king.com.CandyCrushSodaSaga,Clipchamp.Clipchamp,COOKINGFEVER,Microsoft.Windows.AIHub,Microsoft.549981C3F5F10,CyberLinkMediaSuiteEssentials,DellInc.DellDigitalDelivery,DellInc.DellMobileConnect,DellInc.DellSupportAssistforPCs,Microsoft.Windows.DevHome,DisneyMagicKingdoms,Disney.37853FC22B2CE,DrawboardPDF,Duolingo-LearnLanguagesforFree,EclipseManager,FACEBOOK.FACEBOOK,MicrosoftCorporationII.MicrosoftFamily,FarmVille2CountryEscape,Microsoft.WindowsFeedbackHub,Flipboard,Microsoft.Getstarted,HiddenCity,AD2F1837.HPAIExperienceCenter,AD2F1837.HPConnectedMusic,AD2F1837.HPConnectedPhotopoweredbySnapfish,AD2F1837.HPDesktopSupportUtilities,AD2F1837.HPEasyClean,AD2F1837.HPFileViewer,AD2F1837.HPJumpStarts,AD2F1837.HPPCHardwareDiagnosticsWindows,AD2F1837.HPPowerManager,AD2F1837.HPPrinterControl,AD2F1837.HPPrivacySettings,AD2F1837.HPQuickDrop,AD2F1837.HPQuickTouch,AD2F1837.HPRegistration,AD2F1837.HPSupportAssistant,AD2F1837.HPSureShieldAI,AD2F1837.HPSystemInformation,AD2F1837.HPWelcome,AD2F1837.HPWorkWell,HULULLC.HULUPLUS,Facebook.Instagram,iHeartRadio,E046963F.LenovoCompanion,LenovoCompanyLimited.LenovoVantageService,LGElectronics.LGMonitorApp,LinkedInforWindows,Sidia.LiveWallpaper,Microsoft.windowscommunicationsapps,MarchofEmpires,Microsoft.ZuneMusic,Microsoft.Messaging,Microsoft.M365Companions,XP9CXNGPPJ97XX,Microsoft.MicrosoftJournal,Microsoft.News,Microsoft.PCManager,MSTeams,MicrosoftTeams,Microsoft.Todos,Microsoft.MixedReality.Portal,Microsoft.ZuneVideo,AD2F1837.myHP,4DF9E0F8.Netflix,Microsoft.NetworkSpeedTest,NYTCrossword,Microsoft.MicrosoftOfficeHub,OneCalendar,Microsoft.OneConnect,Microsoft.Office.OneNote,Microsoft.OutlookForWindows,Microsoft.MSPaint,PandoraMediaInc,Microsoft.People,PhototasticCollage,PicsArt-PhotoStudio,PolarrPhotoEditorAcademicEdition,Microsoft.PowerAutomateDesktop,Microsoft.MicrosoftPowerBIForWindows,AmazonVideo.PrimeVideo,Microsoft.Print3D,MicrosoftCorporationII.QuickAssist,Microsoft.RemoteDesktop,flaregamesGmbH.RoyalRevolt,Microsoft.SkypeApp,SlingTV,Microsoft.MicrosoftSolitaireCollection,Microsoft.WindowsSoundRecorder,SpotifyAB.SpotifyMusic,Microsoft.MicrosoftStickyNotes,Microsoft.Office.Sway,BytedancePte.Ltd.TikTok,TuneInRadio,Microsoft.Whiteboard,Microsoft.StartExperiencesApp,Microsoft.WindowsMaps,WinZipUniversal,Microsoft.XboxApp",
-                         "Name":  "Apps"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableClickToDo"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "HideSearchTb"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "HideHome"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableStartRecommended"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableRecall"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "ShowKnownFileExt"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableBraveBloat"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableCopilot"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableTransparency"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableLocationServices"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "TaskbarAlignLeft"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableStartPhoneLink"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableDeviceAutoAppDownload"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableEdgeAI"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableDesktopSpotlight"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableWidgets"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableDVR"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableSettingsHome"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableBing"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableFindMyDevice"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableLockscreenTips"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableNotifications"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "PreventUpdateAutoReboot"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableDeliveryOptimization"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableSnapAssist"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "HideTaskview"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableNotepadAI"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "RevertContextMenu"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "EnableEndTask"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableEdgeAds"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableBitlockerAutoEncryption"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableTelemetry"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableUpdateASAP"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableSuggestions"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "HideGallery"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableGameBarIntegration"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "HideOnedrive"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableSettings365Ads"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableMouseAcceleration"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableModernStandbyNetworking"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "ExplorerToThisPC"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableStorageSense"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableDragTray"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableFastStartup"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableAISvcAutoStart"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableAnimations"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableStoreSearchSuggestions"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisablePaintAI"
-                     },
-                     {
-                         "Value":  true,
-                         "Name":  "DisableStickyKeys"
-                     }
-                 ]
+# Annihilate Adobe CCXProcess
+Remove-ItemProperty -Path "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Run" -Name "Adobe CCXProcess" -Force -ErrorAction SilentlyContinue
+
+# Annihilate Autodesk Access
+Remove-ItemProperty -Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "Autodesk Access Service" -Force -ErrorAction SilentlyContinue
+Stop-Service -Name "AdskAccessServiceHost" -Force -ErrorAction SilentlyContinue
+Set-Service -Name "AdskAccessServiceHost" -StartupType Disabled -ErrorAction SilentlyContinue
+
+# Annihilate Edge Telemetry Tasks
+Get-ScheduledTask -TaskName "MicrosoftEdgeUpdateTaskMachine*" -ErrorAction SilentlyContinue | Disable-ScheduledTask | Out-Null
+
+# Sever OneDrive Sync Service
+Stop-Process -Name "OneDrive.Sync.Service" -Force -ErrorAction SilentlyContinue
+Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "Microsoft.Lists" -Force -ErrorAction SilentlyContinue
+
+Write-Host "[+] Bloat daemons completely severed." -ForegroundColor Green
+```
+
+
+### Audio Latency
+```bash
+$classPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e96c-e325-11ce-bfc1-08002be10318}"
+$realtekKeys = Get-ChildItem -Path $classPath -ErrorAction SilentlyContinue | Where-Object {
+    (Get-ItemProperty -Path $_.PSPath -Name "DriverDesc" -ErrorAction SilentlyContinue).DriverDesc -match "Realtek"
 }
+
+foreach ($key in $realtekKeys) {
+    $powerPath = "$($key.PSPath)\PowerSettings"
+    if (Test-Path $powerPath) {
+        $infinity = [byte[]](0xFF,0xFF,0xFF,0xFF)
+        $zero = [byte[]](0x00,0x00,0x00,0x00)
+        
+        Set-ItemProperty -Path $powerPath -Name "ConservationIdleTime" -Value $infinity -Type Binary -Force
+        Set-ItemProperty -Path $powerPath -Name "PerformanceIdleTime" -Value $infinity -Type Binary -Force
+        Set-ItemProperty -Path $powerPath -Name "IdlePowerState" -Value $zero -Type Binary -Force
+    }
+}
+
+Write-Host "[+] Realtek power-gating disabled. Reboot to initialize." -ForegroundColor Green
 ```
