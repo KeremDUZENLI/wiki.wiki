@@ -9,9 +9,6 @@ $uninstallKeys = @("HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*"
 
 $installedApps = Get-ItemProperty $uninstallKeys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } | Select-Object -ExpandProperty DisplayName
 
-Write-Host "[+] Part 1 Complete. Variables loaded in RAM." -ForegroundColor Green
-```
-```bash
 $candidates = @()
 $scanTargets = @(
     (Get-ChildItem -Path $env:APPDATA -Directory -ErrorAction SilentlyContinue),
@@ -39,7 +36,7 @@ foreach ($collection in $scanTargets) {
     }
 }
 
-Write-Host "[+] Part 2 Complete. Found $($candidates.Count) potential orphans." -ForegroundColor Green
+Write-Host "[+] Scan Complete. Found $($candidates.Count) potential orphans." -ForegroundColor Green
 ```
 ```bash
 if ($candidates.Count -eq 0) {
