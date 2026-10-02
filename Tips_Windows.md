@@ -515,27 +515,27 @@ echo ========================================================
 echo    Windows 11 Pre-Debloat System Setup (Offline)
 echo ========================================================
 
-:: 1. Driver Policy Hardening
-reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDriversInQualityUpdate /t REG_DWORD /d 1 /f >nul
+echo [*] 1. Driver Policy Hardening
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v ExcludeWUDriversInQualityUpdate /t REG_DWORD /d 1 /f >nul || echo    - [FAIL] Could not set driver policy.
 
-:: 2. Kernel Power & Storage Footprint
-powercfg -h off
-reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager" /v ShippedWithReserves /t REG_DWORD /d 0 /f >nul
-DISM.exe /Online /Set-ReservedStorageState /State:Disabled >nul 2>&1
+echo [*] 2. Kernel Power ^& Storage Footprint
+powercfg -h off || echo    - [FAIL] Could not disable hibernation.
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ReserveManager" /v ShippedWithReserves /t REG_DWORD /d 0 /f >nul || echo    - [FAIL] Could not modify ReserveManager.
+DISM.exe /Online /Set-ReservedStorageState /State:Disabled >nul 2>&1 || echo    - [NOTE] Servicing lock detected on Reserved Storage.
 
-:: 3. UI, Keyboard Layout, and Regional Culture Initialization
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'en-US'; Set-WinUILanguageOverride -Language 'en-US'; Start-Sleep -Seconds 3" >nul
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$l = New-WinUserLanguageList 'en-US'; $l[0].InputMethodTips.Clear(); $l[0].InputMethodTips.Add('0409:0000041F'); Set-WinUserLanguageList -LanguageList $l -Force" >nul
+echo [*] 3. UI, Keyboard Layout, and Regional Culture Initialization
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Culture -CultureInfo 'en-US'; Set-WinUILanguageOverride -Language 'en-US'; Start-Sleep -Seconds 3" >nul || echo    - [FAIL] Could not set EN-US culture.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$l = New-WinUserLanguageList 'en-US'; $l[0].InputMethodTips.Clear(); $l[0].InputMethodTips.Add('0409:0000041F'); Set-WinUserLanguageList -LanguageList $l -Force" >nul || echo    - [FAIL] Could not set Turkish Q keyboard layout.
 reg add "HKCU\Software\Microsoft\CTF\LangBar" /v ShowStatus /t REG_DWORD /d 3 /f >nul
 
-:: 4. Exhaustive Formatting Integrity & Lock Screen Synchronization
+echo [*] 4. Exhaustive Formatting Integrity ^& Lock Screen Synchronization
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /f >nul 2>&1
 
 :: Time Synchronization
 sc query w32time >nul 2>&1 || w32tm /register >nul 2>&1
 sc config w32time start= auto >nul 2>&1
 net start w32time >nul 2>&1
-w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1
+w32tm /config /manualpeerlist:"pool.ntp.org,0x1 time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update >nul 2>&1 || echo    - [FAIL] Time sync configuration failed.
 
 :: Regional Definitions (12-hour AM/PM, Dotted Date, Monday Start, Metric, A4)
 reg add "HKCU\Control Panel\International" /v iTime /t REG_SZ /d "0" /f >nul
@@ -554,10 +554,11 @@ reg add "HKCU\Control Panel\International" /v sMonThousandSep /t REG_SZ /d "." /
 reg add "HKCU\Control Panel\International" /v iMeasure /t REG_SZ /d "0" /f >nul
 reg add "HKCU\Control Panel\International" /v iPaperSize /t REG_SZ /d "9" /f >nul
 reg add "HKCU\Control Panel\International" /v sIntlSymbol /t REG_SZ /d "TRY" /f >nul
+if %errorlevel% neq 0 echo    - [FAIL] One or more regional registry keys failed.
 
 :: Turkish Lira Symbol & Virtual Printer Overrides via PowerShell
-powershell -NoProfile -Command "Set-ItemProperty -Path 'HKCU:\Control Panel\International' -Name 'sCurrency' -Value ([char]0x20BA) -Force" >nul
-powershell -NoProfile -Command "Get-Printer | Where-Object { $_.Name -match 'PDF|XPS' } | Set-PrintConfiguration -PaperSize A4 -ErrorAction SilentlyContinue" >nul
+powershell -NoProfile -Command "Set-ItemProperty -Path 'HKCU:\Control Panel\International' -Name 'sCurrency' -Value ([char]0x20BA) -Force" >nul || echo    - [FAIL] Turkish Lira symbol injection failed.
+powershell -NoProfile -Command "Get-Printer | Where-Object { $_.Name -match 'PDF|XPS' } | Set-PrintConfiguration -PaperSize A4 -ErrorAction SilentlyContinue" >nul || echo    - [FAIL] Virtual printer A4 override failed.
 
 :: System Account Cloning (Welcome Screen)
 reg delete "HKEY_USERS\.DEFAULT\Keyboard Layout\Preload" /f >nul 2>&1
@@ -575,19 +576,22 @@ timeout /t 3 /nobreak >nul
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Stop-Process -Name ctfmon -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue" >nul
 
-:: 5. OneDrive Enterprise Policy Unblock
+echo [*] 5. OneDrive Enterprise Policy Unblock
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive" /v DisableFileSyncNGSC /f >nul 2>&1
 
-:: 6. Classic Windows Photo Viewer Activation
+echo [*] 6. Classic Windows Photo Viewer Activation
 set "PV_KEY=HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations"
 for %%E in (.tif .tiff .png .bmp .jpeg .jpg .ico) do (
-    reg add "%PV_KEY%" /v "%%E" /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f >nul
+    reg add "%PV_KEY%" /v "%%E" /t REG_SZ /d "PhotoViewer.FileAssoc.Tiff" /f >nul || echo    - [FAIL] Failed to map %%E to Photo Viewer.
 )
 
 echo ========================================================
 echo    Setup routine complete.
 echo ========================================================
-pause
+
+choice /c YN /m "Would you like to restart now? (Y=Restart / N=Continue)"
+if errorlevel 2 exit /b
+if errorlevel 1 shutdown /r /t 5 /c "Restarting in 5 seconds..."
 ```
 
 
