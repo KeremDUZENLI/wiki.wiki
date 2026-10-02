@@ -621,11 +621,14 @@ Write-Host "[+] Bloat daemons completely severed." -ForegroundColor Green
 ### Audio Latency
 ```bash
 $classPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e96c-e325-11ce-bfc1-08002be10318}"
-$realtekKeys = Get-ChildItem -Path $classPath -ErrorAction SilentlyContinue | Where-Object {
-    (Get-ItemProperty -Path $_.PSPath -Name "DriverDesc" -ErrorAction SilentlyContinue).DriverDesc -match "Realtek"
+
+# Target all upstream digital buses and downstream analog codecs
+$audioKeys = Get-ChildItem -Path $classPath -ErrorAction SilentlyContinue | Where-Object {
+    $desc = (Get-ItemProperty -Path $_.PSPath -Name "DriverDesc" -ErrorAction SilentlyContinue).DriverDesc
+    $desc -match "Realtek|Intel|High Definition|AMD|NVIDIA"
 }
 
-foreach ($key in $realtekKeys) {
+foreach ($key in $audioKeys) {
     $powerPath = "$($key.PSPath)\PowerSettings"
     if (Test-Path $powerPath) {
         $infinity = [byte[]](0xFF,0xFF,0xFF,0xFF)
@@ -634,8 +637,14 @@ foreach ($key in $realtekKeys) {
         Set-ItemProperty -Path $powerPath -Name "ConservationIdleTime" -Value $infinity -Type Binary -Force
         Set-ItemProperty -Path $powerPath -Name "PerformanceIdleTime" -Value $infinity -Type Binary -Force
         Set-ItemProperty -Path $powerPath -Name "IdlePowerState" -Value $zero -Type Binary -Force
+        Write-Host "[+] Power-gating disabled for: $desc" -ForegroundColor Green
     }
 }
-
-Write-Host "[+] Realtek power-gating disabled. Reboot to initialize." -ForegroundColor Green
+```
+```bash
+1. Win + R --> `mmsys.cpl`
+2. Double-click your default active playback device (Speakers)
+3. Navigate to the Advanced tab
+4. Under Signal Enhancements, uncheck the box labeled "Enable audio enhancements"
+5. Click Apply, then click OK
 ```
