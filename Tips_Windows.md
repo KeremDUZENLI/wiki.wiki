@@ -1,110 +1,3 @@
-# Cleaning
-### Script
-```bash
-Write-Host "[*] Indexing installed software and scanning for absolute orphans..." -ForegroundColor Cyan
-
-$systemExclusions = @("Microsoft", "Packages", "Temp", "VirtualStore", "Programs", "CrashDumps", "Comms", "Intel", "NVIDIA", "AMD", "Realtek", "Classes", "Clients", "Policies", "RegisteredApplications", "WOW6432Node")
-
-$uninstallKeys = @(
-    "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
-    "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
-    "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*"
-)
-
-$installedApps = Get-ItemProperty $uninstallKeys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } | Select-Object -ExpandProperty DisplayName
-
-$candidates = @()
-$scanTargets = @(
-    (Get-ChildItem -Path $env:APPDATA -Directory -ErrorAction SilentlyContinue),
-    (Get-ChildItem -Path $env:LOCALAPPDATA -Directory -ErrorAction SilentlyContinue),
-    (Get-ChildItem -Path "HKCU:\Software" -ErrorAction SilentlyContinue)
-)
-
-Write-Host "[*] Filtering unmapped elements for structural emptiness..." -ForegroundColor Cyan
-
-foreach ($collection in $scanTargets) {
-    foreach ($item in $collection) {
-        if ($systemExclusions -contains $item.PSChildName) { continue }
-
-        $isMatched = $false
-        foreach ($app in $installedApps) {
-            if ($app -match [regex]::Escape($item.PSChildName) -or $item.PSChildName -match [regex]::Escape($app)) {
-                $isMatched = $true
-                break
-            }
-        }
-
-        if (-not $isMatched) {
-            # Safety Check: Only accept directories that are completely empty OR registry keys with zero subkeys/values
-            if ($item.PSProvider.Name -eq "FileSystem") {
-                $isEmpty = (Get-ChildItem -Path $item.PSPath -Force -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0
-                if ($isEmpty) {
-                    $candidates += $item
-                }
-            } elseif ($item.PSProvider.Name -eq "Registry") {
-                $regKey = Get-Item -Path $item.PSPath -ErrorAction SilentlyContinue
-                if ($null -ne $regKey -and $regKey.SubKeyCount -eq 0 -and $regKey.ValueCount -eq 0) {
-                    $candidates += $item
-                }
-            }
-        }
-    }
-}
-
-Write-Host "[+] Scan Complete. Found $($candidates.Count) absolute orphan candidates." -ForegroundColor Green
-```
-```bash
-if ($candidates.Count -eq 0) {
-    Write-Host "[-] No unmapped directories or registry keys found." -ForegroundColor Yellow
-} else {
-    Write-Host "`n[!] Unmapped Artifact Candidates:" -ForegroundColor Red
-    for ($i = 0; $i -lt $candidates.Count; $i++) {
-        $type = if ($candidates[$i].PSPath -match "HKCU") { "REG" } else { "DIR" }
-        $displayIdx = $i + 1
-        Write-Host "  [$displayIdx] [$type] $($candidates[$i].PSPath -replace 'Microsoft.PowerShell.Core\\Registry::', '')"
-    }
-
-    $selection = Read-Host "`nEnter numbers to delete (e.g., 1, 3, 5)"
-    
-    if ([string]::IsNullOrWhiteSpace($selection)) {
-        Write-Host "[-] Execution aborted. No changes made." -ForegroundColor Yellow
-    } else {
-        $rawArray =$selection -split ','
-        for ($k = 0; $k -lt$rawArray.Count; $k++) {$inputStr = $rawArray[$k].Trim()
-            if ($inputStr -match '^\d+$') {
-                $realIdx = [int]$inputStr - 1
-                if ($realIdx -ge 0 -and$realIdx -lt $candidates.Count) {$target = $candidates[$realIdx]
-                    Write-Host "  -> Obliterating: $($target.PSPath -replace 'Microsoft.PowerShell.Core\\Registry::', '')" -ForegroundColor DarkRed
-                    Remove-Item -Path $target.PSPath -Recurse -Force -ErrorAction SilentlyContinue
-                }
-            }
-        }
-        Write-Host "[+] Purge cycle completed." -ForegroundColor Green
-    }
-}
-```
-
-
-### Clear Package Manager
-```bash
-Remove-Item -Path "$env:LOCALAPPDATA\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
-```
-
-
-### Optimize System
-```bash
-# Component Store Purge
-DISM.exe /Online /Cleanup-Image /StartComponentCleanup
-
-# Core Integrity Validation
-sfc /scannow                                             
-
-# Native Cache Eradication
-cleanmgr.exe /AUTOCLEAN                                  
-```
-
-
-
 # Backup & Restore
 ### SSH
 ##### Before Format
@@ -412,4 +305,25 @@ Set-ItemProperty -Path "HKCU:\Software\Policies\Google\Chrome" -Name "SafeBrowsi
 $attachPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments"
 if (!(Test-Path $attachPath)) { New-Item -Path $attachPath -Force | Out-Null }
 Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWord
+```
+
+
+
+# Cleaning
+### Clear Package Manager
+```bash
+Remove-Item -Path "$env:LOCALAPPDATA\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+
+### Optimize System
+```bash
+# Component Store Purge
+DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+
+# Core Integrity Validation
+sfc /scannow                                             
+
+# Native Cache Eradication
+cleanmgr.exe /AUTOCLEAN                                  
 ```
