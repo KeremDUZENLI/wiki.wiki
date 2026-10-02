@@ -1,11 +1,15 @@
 # Cleaning
 ### Script
 ```bash
-Write-Host "[*] Indexing installed software and scanning user space..." -ForegroundColor Cyan
+Write-Host "[*] Indexing installed software and scanning for absolute orphans..." -ForegroundColor Cyan
 
 $systemExclusions = @("Microsoft", "Packages", "Temp", "VirtualStore", "Programs", "CrashDumps", "Comms", "Intel", "NVIDIA", "AMD", "Realtek", "Classes", "Clients", "Policies", "RegisteredApplications", "WOW6432Node")
 
-$uninstallKeys = @("HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*")
+$uninstallKeys = @(
+    "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+    "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
+    "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*"
+)
 
 $installedApps = Get-ItemProperty $uninstallKeys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName } | Select-Object -ExpandProperty DisplayName
 
@@ -16,7 +20,7 @@ $scanTargets = @(
     (Get-ChildItem -Path "HKCU:\Software" -ErrorAction SilentlyContinue)
 )
 
-Write-Host "[*] Scanning for orphaned directories and registry keys..." -ForegroundColor Cyan
+Write-Host "[*] Filtering unmapped elements for structural emptiness..." -ForegroundColor Cyan
 
 foreach ($collection in $scanTargets) {
     foreach ($item in $collection) {
@@ -31,12 +35,23 @@ foreach ($collection in $scanTargets) {
         }
 
         if (-not $isMatched) {
-            $candidates += $item
+            # Safety Check: Only accept directories that are completely empty OR registry keys with zero subkeys/values
+            if ($item.PSProvider.Name -eq "FileSystem") {
+                $isEmpty = (Get-ChildItem -Path $item.PSPath -Force -ErrorAction SilentlyContinue | Measure-Object).Count -eq 0
+                if ($isEmpty) {
+                    $candidates += $item
+                }
+            } elseif ($item.PSProvider.Name -eq "Registry") {
+                $regKey = Get-Item -Path $item.PSPath -ErrorAction SilentlyContinue
+                if ($null -ne $regKey -and $regKey.SubKeyCount -eq 0 -and $regKey.ValueCount -eq 0) {
+                    $candidates += $item
+                }
+            }
         }
     }
 }
 
-Write-Host "[+] Scan Complete. Found $($candidates.Count) potential orphans." -ForegroundColor Green
+Write-Host "[+] Scan Complete. Found $($candidates.Count) absolute orphan candidates." -ForegroundColor Green
 ```
 ```bash
 if ($candidates.Count -eq 0) {
@@ -49,7 +64,7 @@ if ($candidates.Count -eq 0) {
         Write-Host "  [$displayIdx] [$type] $($candidates[$i].PSPath -replace 'Microsoft.PowerShell.Core\\Registry::', '')"
     }
 
-    $selection = Read-Host "`nEnter numbers to delete (e.g., 1, 3, 5) or press Enter to abort"
+    $selection = Read-Host "`nEnter numbers to delete (e.g., 1, 3, 5)"
     
     if ([string]::IsNullOrWhiteSpace($selection)) {
         Write-Host "[-] Execution aborted. No changes made." -ForegroundColor Yellow
