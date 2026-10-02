@@ -101,7 +101,7 @@ Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562)
 
 
 
-# Extra Windwos Fix
+# Windows Fix
 ### Windows Version Update Dismiss
 ```bash
 # 1. Dynamically read current Windows 11 version (e.g., 24H2 or 25H2)
@@ -274,7 +274,7 @@ New-Item -Path "$rcloneDir\rclone.conf" -ItemType File -Force | Out-Null
 
 
 
-# Extra Program Fix
+# Programs Fix
 ### WSL (PowerShell Administrator)
 ```bash
 Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value @"
