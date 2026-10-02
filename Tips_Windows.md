@@ -1,3 +1,19 @@
+# Rufus
+```bash
+Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
+Checked   : Remove requirement for an online Microsoft account   
+Checked   : Create a local account with username: krmdznl   
+Checked   : Set regional options to the same values as this user's   
+Checked   : Disable data collection (Skip privacy questions)   
+Unchecked : ⚠️ SILENTLY ⚠️ erase disk and install: Windows 11 Education   
+Checked   : Disable BitLocker automatic device encryption   
+Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
+Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
+Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
+```
+
+
+
 # Backup & Restore
 ### SSH
 ##### Before Format
@@ -81,22 +97,6 @@ $shortcut.WindowStyle = 7
 $shortcut.Save()
 
 Write-Host "[+] Minimized startup payload deployed successfully." -ForegroundColor Green
-```
-
-
-
-# Rufus
-```bash
-Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
-Checked   : Remove requirement for an online Microsoft account   
-Checked   : Create a local account with username: krmdznl   
-Checked   : Set regional options to the same values as this user's   
-Checked   : Disable data collection (Skip privacy questions)   
-Unchecked : ⚠️ SILENTLY ⚠️ erase disk and install: Windows 11 Education   
-Checked   : Disable BitLocker automatic device encryption   
-Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
-Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
-Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
 ```
 
 
