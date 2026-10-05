@@ -179,7 +179,7 @@ fi
 '
 ```
 
-### Cache Flush
+##### Cache Flush
 ```bash
 bash -c '
 echo "[*] Purging Xcode DerivedData..."
