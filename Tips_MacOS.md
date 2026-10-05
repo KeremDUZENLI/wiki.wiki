@@ -39,9 +39,9 @@ System Settings > General > Software Update > Advanced options > Uncheck "Check 
 ```
 
 
-### Mouse Acceleration
+### Mouse
 ```bash
-defaults write .GlobalPreferences com.apple.mouse.scaling 10
+brew install --cask linearmouse
 ```
 
 
