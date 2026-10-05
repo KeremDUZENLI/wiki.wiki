@@ -13,11 +13,9 @@ Disk Utility > Erase > "monster" > APFS > Erase
 sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/monster
 ```
 
-### Logout
+### Apps Installed
 ```bash
-echo "[*] System Applications:" && ls -1 /Applications | grep "\.app$" && echo "" && echo "[*] User Applications:" && ls -1 ~/Applications 2>/dev/null | grep "\.app$" || true
-```
-```bash
+for app in /Applications/*.app; do echo "$(basename "$app" .app): $(defaults read "$app/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null)"; done
 ```
 
 
