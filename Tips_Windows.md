@@ -275,7 +275,7 @@ New-Item -Path "$rcloneDir\rclone.conf" -ItemType File -Force | Out-Null
 
 
 # Programs Fix
-### WSL (PowerShell Administrator)
+### WSL
 ```bash
 Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value @"
 [wsl2]
