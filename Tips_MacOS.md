@@ -1,7 +1,23 @@
-# Logout
-### Apps List
+# Preparation
+### ISOs
+```bash
+softwareupdate --list-full-installers
+```
+```bash
+sudo softwareupdate --fetch-full-installer --full-installer-version 14.8.9
+```
+```bash
+Disk Utility > Erase > "monster" > APFS > Erase
+```
+```bash
+sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/monster
+```
+
+### Logout
 ```bash
 echo "[*] System Applications:" && ls -1 /Applications | grep "\.app$" && echo "" && echo "[*] User Applications:" && ls -1 ~/Applications 2>/dev/null | grep "\.app$" || true
+```
+```bash
 ```
 
 
