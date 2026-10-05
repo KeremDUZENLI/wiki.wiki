@@ -1,3 +1,11 @@
+# Logout
+### Apps List
+```bash
+echo "[*] System Applications:" && ls -1 /Applications | grep "\.app$" && echo "" && echo "[*] User Applications:" && ls -1 ~/Applications 2>/dev/null | grep "\.app$" || true
+```
+
+
+
 # Backup & Restore
 ### SSH
 ##### Before Format
