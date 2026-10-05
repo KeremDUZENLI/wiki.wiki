@@ -144,10 +144,8 @@ Open Settings > Windows Update
 ```
 
 
-### OneDrive
+### OneDrive File Explorer Menu
 ```bash
-# File Explorer Top Menu Remove
-
 # 1. Discover, Suppress, and Cryptographically Lock the CLSID
 $currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 
