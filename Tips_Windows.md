@@ -102,7 +102,7 @@ Write-Host "[+] Minimized startup payload deployed successfully." -ForegroundCol
 
 
 # Windows Fix
-### Windows Version Update Dismiss
+### Windows Update Dismiss
 ```bash
 # 1. Dynamically read current Windows 11 version (e.g., 24H2 or 25H2)
 $currentVersion = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").DisplayVersion
