@@ -7,7 +7,9 @@ softwareupdate --list-full-installers
 sudo softwareupdate --fetch-full-installer --full-installer-version 14.8.9
 ```
 ```bash
-Disk Utility > Erase > "monster" > APFS > Erase
+Name.  : MyVolume
+Format : Mac OS Extended (Journaled)
+Scheme : GUID Partition Map
 ```
 ```bash
 sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/monster
