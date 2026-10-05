@@ -1,3 +1,37 @@
+# Backup & Restore
+### SSH
+##### Before Format
+```bash
+# 1. Create the target directory on the Desktop
+mkdir -p ~/Desktop/.ssh
+
+# 2. Copy the entire directory
+cp -R ~/.ssh/ ~/Desktop/.ssh/ 2>/dev/null || true
+```
+
+##### After Format
+```bash
+# 1. Create the .ssh directory in your new user profile
+mkdir -p ~/.ssh
+
+# 2. Copy the key files from the external SSD
+cp -R /Volumes/SanDisk/BACKUP/.ssh/* ~/.ssh/
+
+# 3. Strip inherited permissions and lock the directory (Equivalent to /inheritance:r)
+chmod 700 ~/.ssh
+
+# 4. Grant read-only access strictly to the current user for the private key (Equivalent to /grant:r)
+chmod 600 ~/.ssh/id_rsa
+chmod 644 ~/.ssh/id_rsa.pub
+chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
+```
+```bash
+# 5. Load your private key into the macOS Keychain (The ssh-agent daemon runs automatically on macOS)
+ssh-add --apple-use-keychain ~/.ssh/id_rsa
+```
+
+
+
 # MacOS Fix
 ### MacOS Update Dismiss
 ```bash
