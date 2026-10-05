@@ -1,3 +1,14 @@
+# MacOS Fix
+### MacOS Update Dismiss
+```bash
+defaults write com.apple.SoftwareUpdate MajorOSUserNotificationDate -date "2099-01-01 00:00:00 +0000"
+```
+```bash
+System Settings > General > Software Update > Advanced options > Uncheck "Check for updates"
+```
+
+
+
 # Programs
 ### Brew
 ```bash
