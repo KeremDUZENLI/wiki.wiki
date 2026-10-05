@@ -38,200 +38,95 @@ defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
 cat << 'EOF' >> ~/.zshrc
 
 # ==============================================================================
-# Application Lifecycle & State Management
+# Deterministic macOS Application Uninstaller
 # ==============================================================================
 
 uninstall-app() {
-  local app_name="$1"
-  if [[ -z "$app_name" || ${#app_name} -lt 3 ]]; then
-    print -u2 "[-] Error: Provide a specific application name (minimum 3 characters)."
+  local target="$1"
+  local app_path=""
+
+  # Guard clause: require non-empty input
+  if [[ -z "$target" ]]; then
+    echo "[-] Error: Application name or bundle path required." >&2
     return 1
   fi
 
-  print "[*] Locating artifacts for: ${app_name}"
-  local -a targets_to_delete launch_agents
-
-  # 1. Locate application bundles
-  for app in /Applications/${app_name}*.app(N) "$HOME"/Applications/${app_name}*.app(N); do
-    targets_to_delete+=("$app")
-  done
-
-  # 2. Locate configuration, container, cache, and state trees
-  local search_roots=(
-    "$HOME/Library/Application Support/${app_name}"
-    "$HOME/Library/Application Support/com.${app_name}"*
-    "$HOME/Library/Caches/${app_name}"
-    "$HOME/Library/Caches/com.${app_name}"*
-    "$HOME/Library/Containers/com.${app_name}"*
-    "$HOME/Library/Saved Application State/${app_name}"*.savedState
-    "$HOME/Library/Saved Application State/com.${app_name}"*.savedState
-    "$HOME/Library/Logs/${app_name}"
-    "$HOME/Library/Logs/com.${app_name}"*
-    "$HOME/Library/Preferences/${app_name}.plist"
-    "$HOME/Library/Preferences/com.${app_name}"*.plist
-  )
-
-  for root in "${search_roots[@]}"; do
-    for match in ${~root}(N); do
-      targets_to_delete+=("$match")
-    done
-  done
-
-  # 3. Detect matching LaunchAgents
-  for agent in "$HOME/Library/LaunchAgents"/*${app_name}*.plist(N); do
-    launch_agents+=("$agent")
-    targets_to_delete+=("$agent")
-  done
-
-  if (( ${#targets_to_delete[@]} == 0 )); then
-    print "[-] No matching files or directories found for: ${app_name}"
-    return 0
+  # 1. Resolve application bundle path
+  if [[ -d "$target" && "$target" == *.app ]]; then
+    app_path="$target"
+  elif [[ -d "/Applications/${target}.app" ]]; then
+    app_path="/Applications/${target}.app"
+  elif [[ -d "$HOME/Applications/${target}.app" ]]; then
+    app_path="$HOME/Applications/${target}.app"
+  elif [[ -d "/System/Applications/${target}.app" ]]; then
+    echo "[-] Error: Protected system applications cannot be uninstalled." >&2
+    return 1
+  else
+    echo "[-] Error: Application bundle not found for: ${target}" >&2
+    return 1
   fi
 
-  # 4. Display staged deletion manifest
-  print "\n[!] The following paths are staged for permanent deletion:"
-  for path in "${targets_to_delete[@]}"; do
-    print "  -> ${path}"
-  done
+  local app_name="${app_path:t:r}"
+  local bundle_id=""
 
-  print ""
-  read -q "REPLY?Execute permanent deletion of these files? (y/N): "
-  print ""
-
-  if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
-    print "[-] Aborted. No changes were made."
-    return 0
+  # 2. Extract CFBundleIdentifier via native PlistBuddy
+  if [[ -f "${app_path}/Contents/Info.plist" ]]; then
+    bundle_id=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "${app_path}/Contents/Info.plist" 2>/dev/null)
   fi
 
-  # 5. Stop processes, unload agents, and delete
-  for agent in "${launch_agents[@]}"; do
-    launchctl bootout "gui/$(id -u)" "$agent" 2>/dev/null || true
-  done
+  echo "[*] Purging target: ${app_name} [${bundle_id:-No Bundle ID}]"
+
+  # 3. Terminate running process instances
   killall "${app_name}" 2>/dev/null || true
 
-  for item in "${targets_to_delete[@]}"; do
-    rm -rf "$item"
-  done
-
-  defaults delete "$app_name" 2>/dev/null || true
-  killall cfprefsd 2>/dev/null || true
-  print "[+] Uninstallation successfully completed for: ${app_name}"
-}
-
-find-orphan() {
-  print "[*] Indexing installed applications..."
-  local -a installed_apps
-  installed_apps=(${(f)"$(find /Applications ~/Applications /System/Applications -maxdepth 2 -name '*.app' 2>/dev/null | sed -E 's/.*\/([^/]+)\.app$/\1/')"})
-
-  print "[*] Auditing ~/Library/Application Support for unmapped directories..."
-  for dir in ~/Library/"Application Support"/*(/N); do
-    local folder_name="${dir:t}"
-    local match_found=0
-
-    if [[ "$folder_name" == "Apple" || "$folder_name" == "com.apple."* || "$folder_name" == "CrashReporter" ]]; then
-      continue
-    fi
-
-    for app in "${installed_apps[@]}"; do
-      if [[ "${folder_name:l}" == *"${app:l}"* ]]; then
-        match_found=1
-        break
-      fi
-    done
-
-    if (( match_found == 0 )); then
-      print -r -- "  -> Unmapped candidate: $dir"
-    fi
-  done
-}
-
-purge-orphan() {
-  local target="$1"
-  if [[ -z "$target" || ${#target} -lt 3 ]]; then
-    print -u2 "[-] Error: Target identifier must be at least 3 characters."
-    return 1
-  fi
-
-  print "[*] Staging artifacts matching target: ${target}"
-  local -a targets_to_delete
-
-  local target_dirs=(
-    "$HOME/Library/Application Support/${target}"
-    "$HOME/Library/Application Support/com.${target}"*
-    "$HOME/Library/Caches/${target}"
-    "$HOME/Library/Caches/com.${target}"*
-    "$HOME/Library/Containers/com.${target}"*
-    "$HOME/Library/Containers/${target}"
-    "$HOME/Library/Saved Application State/${target}"*.savedState
-    "$HOME/Library/Saved Application State/com.${target}"*.savedState
-    "$HOME/Library/Logs/${target}"
-    "$HOME/Library/Logs/com.${target}"*
-    "$HOME/Library/WebKit/${target}"
-    "$HOME/Library/WebKit/com.${target}"*
+  # 4. Enumerate explicit target boundaries
+  local -a targets=(
+    "$app_path"
+    "$HOME/Library/Application Support/${app_name}"
+    "$HOME/Library/Caches/${app_name}"
+    "$HOME/Library/Saved Application State/${app_name}.savedState"
   )
 
-  for root in "${target_dirs[@]}"; do
-    for match in ${~root}(N); do
-      targets_to_delete+=("$match")
-    done
-  done
-
-  local pref_dir="$HOME/Library/Preferences"
-  local -a pref_matches
-  if [[ -d "$pref_dir" ]]; then
-    for plist in "$pref_dir"/${target}.plist(N) "$pref_dir"/com.${target}*.plist(N); do
-      targets_to_delete+=("$plist")
-      pref_matches+=("${plist:t:r}")
-    done
+  if [[ -n "$bundle_id" ]]; then
+    targets+=(
+      "$HOME/Library/Application Support/${bundle_id}"
+      "$HOME/Library/Caches/${bundle_id}"
+      "$HOME/Library/Containers/${bundle_id}"
+      "$HOME/Library/HTTPStorages/${bundle_id}"
+      "$HOME/Library/Preferences/${bundle_id}.plist"
+      "$HOME/Library/Saved Application State/${bundle_id}.savedState"
+      "$HOME/Library/WebKit/${bundle_id}"
+    )
   fi
 
-  if (( ${#targets_to_delete[@]} == 0 )); then
-    print "[-] No residual artifacts found matching: ${target}"
-    return 0
+  # 5. Remove verified artifacts
+  for path in "${targets[@]}"; do
+    if [[ -e "$path" ]]; then
+      echo "  -> Removing: ${path}"
+      rm -rf "$path"
+    fi
+  done
+
+  # 6. Flush system preference daemon cache
+  if [[ -n "$bundle_id" ]]; then
+    defaults delete "$bundle_id" 2>/dev/null || true
+    killall cfprefsd 2>/dev/null || true
   fi
 
-  print "\n[!] The following residual paths are staged for permanent deletion:"
-  for path in "${targets_to_delete[@]}"; do
-    print "  -> ${path}"
-  done
-
-  print ""
-  read -q "REPLY?Permanently remove these residual items? (y/N): "
-  print ""
-
-  if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
-    print "[-] Aborted. No items were removed."
-    return 0
-  fi
-
-  for item in "${targets_to_delete[@]}"; do
-    print "  -> Removing: $item"
-    rm -rf "$item"
-  done
-
-  for domain in "${pref_matches[@]}"; do
-    defaults delete "$domain" 2>/dev/null || true
-  done
-
-  killall cfprefsd 2>/dev/null || true
-  print "[+] Purge completed for: $target"
+  echo "[+] Purge completed successfully for: ${app_name}"
 }
 EOF
 
 source ~/.zshrc
 ```
 
-### Uninstall App
+
+### Uninstall Apps
 ```bash
-uninstall-app "xxx"
+uninstall-app "Visual Studio Code"
+uninstall-app "/Applications/Slack.app"
 ```
 
-### Purge Leftover
-```bash
-find-orphan
-
-purge-orphan "yyy"
-```
 
 ### Clear Package Manager
 ```bash
