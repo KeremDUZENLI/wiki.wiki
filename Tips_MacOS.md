@@ -7,7 +7,7 @@ softwareupdate --list-full-installers
 sudo softwareupdate --fetch-full-installer --full-installer-version 14.8.9
 ```
 ```bash
-Name.  : MyVolume
+Name.  : monster
 Format : Mac OS Extended (Journaled)
 Scheme : GUID Partition Map
 ```
