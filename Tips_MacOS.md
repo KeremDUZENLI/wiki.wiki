@@ -88,18 +88,20 @@ brew --version
 brew doctor
 ```
 
-
 ### GIT
 ```bash
 brew install git
 ```
-
 
 ### MacTeX
 ```bash
 brew install --cask mactex
 ```
 
+### Video Player
+```bash
+brew install --cask iina
+```
 
 ### Chrome (Downloading Files)
 ```bash
