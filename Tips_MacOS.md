@@ -39,6 +39,12 @@ System Settings > General > Software Update > Advanced options > Uncheck "Check 
 ```
 
 
+### Mouse Acceleration
+```bash
+defaults write .GlobalPreferences com.apple.mouse.scaling 10
+```
+
+
 
 # Programs Fix
 ### Brew
