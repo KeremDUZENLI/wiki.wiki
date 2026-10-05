@@ -100,6 +100,8 @@ uninstall-app() {
 
   if [[ -n "$bundle_id" ]]; then
     targets+=(
+      "$HOME/Library/LaunchAgents/${bundle_id}.plist"
+      "/Library/LaunchAgents/${bundle_id}.plist"
       "$HOME/Library/Application Support/${bundle_id}"
       "$HOME/Library/Caches/${bundle_id}"
       "$HOME/Library/Containers/${bundle_id}"
