@@ -327,7 +327,7 @@ DISM.exe /Online /Cleanup-Image /StartComponentCleanup
 sfc /scannow
 ```                                             
 
-###### Native Cache Eradication
+##### Native Cache Eradication
 ```bash
 cleanmgr.exe /AUTOCLEAN                                  
 ```
