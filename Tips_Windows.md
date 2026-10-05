@@ -144,8 +144,10 @@ Open Settings > Windows Update
 ```
 
 
-### OneDrive (File Explorer Top Menu Remove)
+### OneDrive
 ```bash
+# File Explorer Top Menu Remove
+
 # 1. Discover, Suppress, and Cryptographically Lock the CLSID
 $currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 
@@ -174,18 +176,18 @@ Stop-Process -Name explorer -Force
 
 ### Daemon Severance
 ```bash
-# Annihilate Adobe CCXProcess
+# Adobe CCXProcess
 Remove-ItemProperty -Path "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Run" -Name "Adobe CCXProcess" -Force -ErrorAction SilentlyContinue
 
-# Annihilate Autodesk Access
+# Autodesk Access
 Remove-ItemProperty -Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "Autodesk Access Service" -Force -ErrorAction SilentlyContinue
 Stop-Service -Name "AdskAccessServiceHost" -Force -ErrorAction SilentlyContinue
 Set-Service -Name "AdskAccessServiceHost" -StartupType Disabled -ErrorAction SilentlyContinue
 
-# Annihilate Edge Telemetry Tasks
+# Edge Telemetry
 Get-ScheduledTask -TaskName "MicrosoftEdgeUpdateTaskMachine*" -ErrorAction SilentlyContinue | Disable-ScheduledTask | Out-Null
 
-# Sever OneDrive Sync Service
+# OneDrive Sync
 Stop-Process -Name "OneDrive.Sync.Service" -Force -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "Microsoft.Lists" -Force -ErrorAction SilentlyContinue
 
