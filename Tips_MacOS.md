@@ -40,7 +40,7 @@ System Settings > General > Software Update > Advanced options > Uncheck "Check 
 
 
 
-# Programs
+# Programs Fix
 ### Brew
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
