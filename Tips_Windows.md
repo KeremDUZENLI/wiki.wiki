@@ -317,13 +317,17 @@ Remove-Item -Path "$env:LOCALAPPDATA\Temp\*" -Recurse -Force -ErrorAction Silent
 
 
 ### Optimize System
+##### Component Store Purge
 ```bash
-# Component Store Purge
 DISM.exe /Online /Cleanup-Image /StartComponentCleanup
+```
 
-# Core Integrity Validation
-sfc /scannow                                             
+##### Core Integrity Validation
+```bash
+sfc /scannow
+```                                             
 
-# Native Cache Eradication
+###### Native Cache Eradication
+```bash
 cleanmgr.exe /AUTOCLEAN                                  
 ```
