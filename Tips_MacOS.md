@@ -44,7 +44,7 @@ defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
 
 
 # Cleaning
-### Script
+### Uninstaller
 ```bash
 cat << 'EOF' >> ~/.zshrc
 
@@ -144,4 +144,58 @@ uninstall-app "/Applications/Slack.app"
 ### Clear Package Manager
 ```bash
 brew autoremove && brew cleanup --prune=all && rm -rf "$(brew --cache)"
+```
+
+
+### Optimize System
+##### Daemon Purge
+```bash
+bash -c '
+echo "[*] Scanning for third-party daemons..."
+mapfile -t plists < <(find ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons -maxdepth 1 -name "*.plist" -type f ! -name "*com.apple*" 2>/dev/null)
+
+if [[ ${#plists[@]} -eq 0 ]]; then
+  echo "[+] No third-party daemons found."
+  exit 0
+fi
+
+for i in "${!plists[@]}"; do
+  echo "$((i+1)). ${plists[$i]}"
+done
+
+echo -n "Enter the number to purge (or 0 to cancel): "
+read choice
+
+if [[ "$choice" =~ ^[0-9]+$ ]] && ((choice > 0 && choice <= ${#plists[@]})); then
+  target="${plists[$((choice-1))]}"
+  echo "[*] Unloading and removing: $target"
+  
+  sudo launchctl bootout system "$target" 2>/dev/null || launchctl bootout gui/$(id -u) "$target" 2>/dev/null || true
+  sudo rm -f "$target"
+  echo "[+] Purge complete."
+else
+  echo "[-] Operation cancelled."
+fi
+'
+```
+
+### Cache Flush
+```bash
+bash -c '
+echo "[*] Purging Xcode DerivedData..."
+rm -rf "$HOME/Library/Developer/Xcode/DerivedData"/* 2>/dev/null || true
+
+echo "[*] Purging Python build caches..."
+command -v pip >/dev/null 2>&1 && pip cache purge 2>/dev/null || true
+find "$HOME" -maxdepth 4 -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+
+echo "[*] Purging Go caches..."
+command -v go >/dev/null 2>&1 && go clean -cache -modcache 2>/dev/null || true
+
+if command -v docker >/dev/null 2>&1; then
+  echo "[*] Pruning Docker layers..."
+  docker system prune -a --volumes -f 2>/dev/null || true
+fi
+echo "[+] Cache flush complete."
+'
 ```
