@@ -120,8 +120,8 @@ rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
   --progress `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
-  --exclude ".849C9593*" `
-  --exclude "~$*"
+  --exclude "~$*" `
+  --exclude ".849C9593*"
 ```
 
 
