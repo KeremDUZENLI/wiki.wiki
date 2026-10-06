@@ -172,6 +172,28 @@ Stop-Process -Name explorer -Force
 ```
 
 
+### iCloud Photos File Explorer
+```bash
+# Define known Shell NameSpace registry paths for iCloud Photos
+$registryTargets = @(
+  "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{F0D63F85-37EC-4097-B30D-61B4A8917118}",
+  "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{F0D63F85-37EC-4097-B30D-61B4A8917118}",
+  "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\MyComputer\NameSpace\{F0D63F85-37EC-4097-B30D-61B4A8917118}"
+)
+
+# Deterministically purge registry keys
+foreach ($target in $registryTargets) {
+  if (Test-Path $target) {
+    Remove-Item -Path $target -Recurse -Force
+    Write-Host "[+] Removed: $target"
+  }
+}
+
+# Restart Windows Explorer to rebuild the shell hierarchy
+Stop-Process -Name explorer -Force
+```
+
+
 ### Daemon Severance
 ```bash
 # Adobe CCXProcess
