@@ -1,5 +1,5 @@
 # Preparation
-### ISOs
+### USB Installer
 ```bash
 softwareupdate --list-full-installers   # Find the version
 sudo softwareupdate --fetch-full-installer --full-installer-version 14.8.9
