@@ -101,13 +101,27 @@ rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Vo
 
 ### Windows
 ```bash
-rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*"
 ```
 ```bash
-rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*" `
+  --exclude ".tmp.drivetree*"
 ```
 ```bash
-rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" --progress --exclude "desktop.ini" --exclude "Thumbs.db"
+rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude ".849C9593*" `
+  --exclude "~$*"
 ```
 
 
