@@ -1,16 +1,12 @@
 # Preparation
 ### ISOs
 ```bash
-softwareupdate --list-full-installers
-```
-```bash
+softwareupdate --list-full-installers   # Find the version
 sudo softwareupdate --fetch-full-installer --full-installer-version 14.8.9
 ```
 ```bash
-# Disk Utility
-Name   : monster
-Format : Mac OS Extended (Journaled)
-Scheme : GUID Partition Map
+diskutil list external                  # Find the diskX
+diskutil eraseDisk -noEFI JHFS+ monster GPT /dev/diskX
 ```
 ```bash
 sudo /Applications/Install\ macOS\ Sonoma.app/Contents/Resources/createinstallmedia --volume /Volumes/monster
