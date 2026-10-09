@@ -118,9 +118,22 @@ rm -f /tmp/mactex.pkg
 brew install mpv
 ```
 
-### Chrome (Downloading Files)
+### Chrome
+##### Downloads 
 ```bash
 defaults write com.google.Chrome SafeBrowsingDeepScanningEnabled -bool false
+```
+
+##### Background Update
+```bash
+launchctl bootout "gui/$(id -u)/com.google.keystone.agent" 2>/dev/null || true
+launchctl bootout "gui/$(id -u)/com.google.keystone.xpcservice" 2>/dev/null || true
+launchctl bootout "gui/$(id -u)/com.google.GoogleUpdater.wake" 2>/dev/null || true
+rm -f ~/Library/LaunchAgents/com.google.keystone.*.plist
+rm -f ~/Library/LaunchAgents/com.google.GoogleUpdater.*.plist
+```
+```bash
+defaults write com.google.Keystone.Agent checkInterval 0
 ```
 
 
@@ -234,7 +247,10 @@ brew autoremove && brew cleanup --prune=all && rm -rf "$(brew --cache)"
 ```bash
 bash -c '
 echo "[*] Scanning for third-party daemons..."
-mapfile -t plists < <(find ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons -maxdepth 1 -name "*.plist" -type f ! -name "*com.apple*" 2>/dev/null)
+plists=()
+while IFS= read -r line; do
+  [[ -n "$line" ]] && plists+=("$line")
+done < <(find ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons -maxdepth 1 -name "*.plist" -type f ! -name "*com.apple*" 2>/dev/null)
 
 if [[ ${#plists[@]} -eq 0 ]]; then
   echo "[+] No third-party daemons found."
@@ -251,8 +267,8 @@ read choice
 if [[ "$choice" =~ ^[0-9]+$ ]] && ((choice > 0 && choice <= ${#plists[@]})); then
   target="${plists[$((choice-1))]}"
   echo "[*] Unloading and removing: $target"
-  
-  sudo launchctl bootout system "$target" 2>/dev/null || launchctl bootout gui/$(id -u) "$target" 2>/dev/null || true
+
+  sudo launchctl bootout system "$target" 2>/dev/null || launchctl bootout "gui/$(id -u)" "$target" 2>/dev/null || true
   sudo rm -f "$target"
   echo "[+] Purge complete."
 else
