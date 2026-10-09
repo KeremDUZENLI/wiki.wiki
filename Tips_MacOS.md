@@ -102,6 +102,11 @@ brew doctor
 brew install git
 ```
 
+### Clipboard
+```bash
+brew install --cask maccy
+```
+
 ### MacTeX
 ```bash
 brew install --cask mactex
