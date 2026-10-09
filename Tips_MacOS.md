@@ -102,7 +102,15 @@ brew install --cask maccy
 
 ### MacTeX
 ```bash
-brew install --cask mactex
+curl -L -o /tmp/mactex.pkg "https://mirror.ctan.org/systems/mac/mactex/MacTeX.pkg"
+```
+```bash
+sudo installer -pkg /tmp/mactex.pkg -target /
+```
+```bash
+eval "$(/usr/libexec/path_helper)"
+which pdflatex xelatex tlmgr
+rm -f /tmp/mactex.pkg
 ```
 
 ### Video Player
