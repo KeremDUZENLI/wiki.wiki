@@ -117,18 +117,6 @@ rm -f /tmp/mactex.pkg
 ```bash
 brew install mpv
 ```
-```bash
-mkdir -p ~/.config/mpv && cat << 'EOF' > ~/.config/mpv/mpv.conf
-vo=gpu-next
-hwdec=auto-safe
-profile=high-quality
-
-sub-auto=fuzzy
-blend-subtitles=yes
-demuxer-mkv-subtitle-preroll=yes
-keep-open=yes
-EOF
-```
 
 ### Chrome (Downloading Files)
 ```bash
