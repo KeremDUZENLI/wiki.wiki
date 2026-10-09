@@ -144,6 +144,50 @@ Open Settings > Windows Update
 ```
 
 
+### Background Apps
+```bash
+$BloatPackages = @(
+  "Microsoft.OutlookForWindows",
+  "Microsoft.YourPhone",
+  "Microsoft.M365Companions",
+  "Microsoft.OfficePushNotificationUtility",
+  "Microsoft.GetHelp",
+  "Microsoft.Windows.NarratorQuickStart",
+  "Microsoft.Windows.DevHome"
+)
+
+foreach ($App in $BloatPackages) {
+  $package = Get-AppxPackage -Name $App -ErrorAction SilentlyContinue
+  if ($package) {
+    $package | Remove-AppxPackage -ErrorAction SilentlyContinue
+    Write-Host "[+] Removed: $($package.Name)"
+  }
+}
+```
+```bash
+$WhatsApp = Get-AppxPackage *WhatsAppDesktop* -ErrorAction SilentlyContinue
+
+if ($WhatsApp) {
+  $pfn = $WhatsApp.PackageFamilyName
+
+  # Enforce background execution lockout in App Access Policy
+  $bgAppKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications\$pfn"
+  if (-not (Test-Path $bgAppKey)) { New-Item -Path $bgAppKey -Force | Out-Null }
+  Set-ItemProperty -Path $bgAppKey -Name "Disabled" -Value 1 -Type DWord -Force
+  Set-ItemProperty -Path $bgAppKey -Name "DisabledByUser" -Value 1 -Type DWord -Force
+
+  # Revoke background capability consent
+  $capKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\backgroundApps\$pfn"
+  if (-not (Test-Path $capKey)) { New-Item -Path $capKey -Force | Out-Null }
+  Set-ItemProperty -Path $capKey -Name "Value" -Value "Deny" -Type String -Force
+
+  Write-Host "[+] WhatsApp background execution set to: Denied"
+} else {
+  Write-Warning "WhatsApp package not detected."
+}
+```
+
+
 ### OneDrive File Explorer Menu
 ```bash
 # 1. Discover, Suppress, and Cryptographically Lock the CLSID
@@ -212,38 +256,6 @@ Stop-Process -Name "OneDrive.Sync.Service" -Force -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "Microsoft.Lists" -Force -ErrorAction SilentlyContinue
 
 Write-Host "[+] Bloat daemons completely severed." -ForegroundColor Green
-```
-
-
-### Audio Latency
-```bash
-$classPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e96c-e325-11ce-bfc1-08002be10318}"
-
-# Target all upstream digital buses and downstream analog codecs
-$audioKeys = Get-ChildItem -Path $classPath -ErrorAction SilentlyContinue | Where-Object {
-    $desc = (Get-ItemProperty -Path $_.PSPath -Name "DriverDesc" -ErrorAction SilentlyContinue).DriverDesc
-    $desc -match "Realtek|Intel|High Definition|AMD|NVIDIA"
-}
-
-foreach ($key in $audioKeys) {
-    $powerPath = "$($key.PSPath)\PowerSettings"
-    if (Test-Path $powerPath) {
-        $infinity = [byte[]](0xFF,0xFF,0xFF,0xFF)
-        $zero = [byte[]](0x00,0x00,0x00,0x00)
-        
-        Set-ItemProperty -Path $powerPath -Name "ConservationIdleTime" -Value $infinity -Type Binary -Force
-        Set-ItemProperty -Path $powerPath -Name "PerformanceIdleTime" -Value $infinity -Type Binary -Force
-        Set-ItemProperty -Path $powerPath -Name "IdlePowerState" -Value $zero -Type Binary -Force
-        Write-Host "[+] Power-gating disabled for: $desc" -ForegroundColor Green
-    }
-}
-```
-```bash
-1. Win + R --> `mmsys.cpl`
-2. Double-click your default active playback device (Speakers)
-3. Navigate to the Advanced tab
-4. Under Signal Enhancements, uncheck the box labeled "Enable audio enhancements"
-5. Click Apply, then click OK
 ```
 
 
