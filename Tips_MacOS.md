@@ -86,6 +86,7 @@ brew install --cask linearmouse
 ```
 ```bash
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+echo 'export HOMEBREW_NO_ENV_HINTS=1' >> ~/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 ```bash
