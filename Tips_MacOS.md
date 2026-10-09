@@ -62,6 +62,11 @@ killall Dock
 networksetup -setairportpower en0 on
 ```
 
+### Gatekeeper Disable
+```bash
+sudo spctl --master-disable
+```
+
 
 ### Mouse
 ```bash
