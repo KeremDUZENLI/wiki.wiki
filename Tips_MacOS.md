@@ -55,8 +55,11 @@ sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownl
 defaults write com.apple.SoftwareUpdate MajorOSUserNotificationDate -date "2099-01-01 00:00:00 +0000"
 ```
 ```bash
+networksetup -setairportpower en0 off
+softwareupdate -l
 defaults write com.apple.systempreferences AttentionPrefBundleIDs 0
 killall Dock
+networksetup -setairportpower en0 on
 ```
 
 
