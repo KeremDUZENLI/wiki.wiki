@@ -63,18 +63,6 @@ networksetup -setairportpower en0 on
 ```
 
 
-### Keyboard
-```bash
-defaults -currentHost read -g | grep -i modifiermapping
-```
-```bash
-defaults -currentHost write -g com.apple.keyboard.modifiermapping.1133-50473-0 -array '{ "HIDKeyboardModifierMappingDst" = 30064771113; "HIDKeyboardModifierMappingSrc" = 30064771129; }'
-```
-```bash
-killall cfprefsd
-```
-
-
 ### Mouse
 ```bash
 brew install --cask linearmouse
