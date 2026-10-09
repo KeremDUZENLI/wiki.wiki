@@ -56,8 +56,13 @@ git config --global core.editor "nano"
 git config --global core.autocrlf input
 git config --global pull.rebase false
 git config --global credential.helper osxkeychain
+git config --global core.filemode false
 git config --global core.symlinks true
 git config --global init.defaultBranch main
+
+echo ".DS_Store" >> ~/.gitignore_global
+echo "._.DS_Store" >> ~/.gitignore_global
+git config --global core.excludesfile ~/.gitignore_global
 ```
 
 ---
@@ -84,22 +89,6 @@ git config --local --list
 ### Create Personal Token on GITLAB
 ```bash
 Command Plate > GitLab: Add Account to VS Code
-```
-
-### Cross-Platform Issues
-```bash
-# configure line ending
-git config --global core.autocrlf input
-
-# ignore file permission
-git config --global core.filemode false
-```
-
-```bash
-# ignore .DS_Store
-echo ".DS_Store" >> ~/.gitignore_global
-echo "._.DS_Store" >> ~/.gitignore_global
-git config --global core.excludesfile ~/.gitignore_global
 ```
 
 ---
