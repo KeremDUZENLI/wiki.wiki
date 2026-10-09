@@ -102,7 +102,7 @@ brew install --cask maccy
 
 ### MacTeX
 ```bash
-curl -L -o /tmp/mactex.pkg "https://mirror.ctan.org/systems/mac/mactex/MacTeX.pkg"
+curl -fL -C - --progress-bar -o /tmp/mactex.pkg "https://mirror.ctan.org/systems/mac/mactex/MacTeX.pkg"
 ```
 ```bash
 sudo installer -pkg /tmp/mactex.pkg -target /
