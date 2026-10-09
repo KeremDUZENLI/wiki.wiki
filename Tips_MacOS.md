@@ -45,9 +45,7 @@ ssh-add --apple-use-keychain ~/.ssh/id_rsa
 # MacOS Fix
 ### MacOS Update Dismiss
 ```bash
-System Settings > General > Software Update
-> Uncheck : Check for updates | Download new updates when available | Install macOS updates
-> Check   : Install Security Responses and system files checked
+System Settings > General > Software Update > Apps Update checked
 ```
 ```bash
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false
