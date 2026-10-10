@@ -146,6 +146,14 @@ sudo launchctl disable system/postgresql-16
 which psql && psql --version
 ```
 
+### GoogleDrive
+```bash
+brew install --cask google-drive
+```
+```bash
+ls -ld ~/Library/CloudStorage/*
+```
+
 ### Chrome
 ##### Downloads 
 ```bash
