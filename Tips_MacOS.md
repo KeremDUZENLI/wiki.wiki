@@ -141,8 +141,7 @@ defaults write com.google.Keystone.Agent checkInterval 0
 # Cleaning
 ### Uninstaller
 ```bash
-cat << 'EOF' >> ~/.zshrc
-
+cat << 'EOF' > ~/.zshrc
 # ==============================================================================
 # Deterministic macOS Application Uninstaller
 # ==============================================================================
@@ -207,11 +206,11 @@ uninstall-app() {
     )
   fi
 
-  # 5. Remove verified artifacts
-  for path in "${targets[@]}"; do
-    if [[ -e "$path" ]]; then
-      echo "  -> Removing: ${path}"
-      rm -rf "$path"
+  # 5. Remove verified artifacts using safe iterator
+  for item in "${targets[@]}"; do
+    if [[ -e "$item" ]]; then
+      echo "  -> Removing: ${item}"
+      /bin/rm -rf "$item"
     fi
   done
 
@@ -224,7 +223,8 @@ uninstall-app() {
   echo "[+] Purge completed successfully for: ${app_name}"
 }
 EOF
-
+```
+```bash
 source ~/.zshrc
 ```
 
