@@ -144,7 +144,7 @@ sudo launchctl disable system/postgresql-16
 ```
 ```bash
 which psql && psql --version
-```bash
+```
 
 ### Chrome
 ##### Downloads 
