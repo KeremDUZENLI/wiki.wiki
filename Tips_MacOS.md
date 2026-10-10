@@ -67,7 +67,6 @@ networksetup -setairportpower en0 on
 sudo spctl --master-disable
 ```
 
-
 ### Mouse
 ```bash
 brew install --cask linearmouse
@@ -117,6 +116,35 @@ rm -f /tmp/mactex.pkg
 ```bash
 brew install mpv
 ```
+
+### Visual Studio Code
+```bash
+Automator > Quick Action > Open Finder Items
+> Workflow receives current : files or folders
+> in                        : Finder
+> Open with                 : Visual Studio Code
+Command + S = Open with VS Code
+```
+```bash
+open -a Automator "$HOME/Library/Services/Open with VS Code.workflow"
+```
+
+### PostgreSQL
+```bash
+PG_BIN=$(ls -d /Library/PostgreSQL/*/bin 2>/dev/null | tail -n 1)
+if [[ -n "$PG_BIN" ]]; then
+  sudo mkdir -p /etc/paths.d
+  echo "$PG_BIN" | sudo tee /etc/paths.d/postgres >/dev/null
+  eval "$(/usr/libexec/path_helper)"
+fi
+```
+```bash
+sudo launchctl bootout system/postgresql-16
+sudo launchctl disable system/postgresql-16
+```
+```bash
+which psql && psql --version
+```bash
 
 ### Chrome
 ##### Downloads 
