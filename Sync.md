@@ -90,16 +90,16 @@ rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 
 ### MacOS
 ```bash
-rclone sync "/Users/krmdznl/Documents/GitHub" "/Volumes/SanDisk/DATA/GitHub" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
+rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
 ```
 ```bash
-rclone sync "/Users/krmdznl/My Drive" "/Volumes/SanDisk/DATA/GoogleDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
+rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
 ```
 ```bash
 rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
 ```
 ```bash
-rclone sync "/Users/krmdznl/Documents/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
+rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
   -v \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
@@ -109,7 +109,7 @@ rclone sync "/Users/krmdznl/Documents/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
   grep -v "modification time"
 ```
 ```bash
-rclone sync "/Users/krmdznl/My Drive" "/Volumes/SanDisk/DATA/GoogleDrive" \
+rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
   -v \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
