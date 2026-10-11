@@ -308,7 +308,8 @@ uninstall-app "/Applications/Slack.app"
 
 ### Clear Package Manager
 ```bash
-brew autoremove && brew cleanup --prune=all && rm -rf "$(brew --cache)"
+brew autoremove && brew cleanup --prune=all
+sudo rm -rf "$(brew --cache)"
 ```
 
 
@@ -332,13 +333,18 @@ for i in "${!plists[@]}"; do
 done
 
 echo -n "Enter the number to purge (or 0 to cancel): "
-read choice
+read -r choice
 
 if [[ "$choice" =~ ^[0-9]+$ ]] && ((choice > 0 && choice <= ${#plists[@]})); then
   target="${plists[$((choice-1))]}"
   echo "[*] Unloading and removing: $target"
 
-  sudo launchctl bootout system "$target" 2>/dev/null || launchctl bootout "gui/$(id -u)" "$target" 2>/dev/null || true
+  if [[ "$target" == *"/LaunchDaemons/"* ]]; then
+    sudo launchctl bootout system "$target" 2>/dev/null || true
+  else
+    launchctl bootout "gui/$(id -u)" "$target" 2>/dev/null || sudo launchctl bootout system "$target" 2>/dev/null || true
+  fi
+
   sudo rm -f "$target"
   echo "[+] Purge complete."
 else
@@ -361,9 +367,11 @@ echo "[*] Purging Go caches..."
 command -v go >/dev/null 2>&1 && go clean -cache -modcache 2>/dev/null || true
 
 if command -v docker >/dev/null 2>&1; then
-  echo "[*] Pruning Docker layers..."
-  docker system prune -a --volumes -f 2>/dev/null || true
+  echo "[*] Pruning Docker build cache..."
+  docker builder prune -f 2>/dev/null || true
+  docker image prune -f 2>/dev/null || true
 fi
+
 echo "[+] Cache flush complete."
 '
 ```
