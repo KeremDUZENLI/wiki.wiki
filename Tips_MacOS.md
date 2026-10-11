@@ -138,34 +138,6 @@ rm -f /tmp/mactex.pkg
 brew install mpv
 ```
 
-### Adobe Photoshop
-```bash
-/Applications/Adobe Photoshop 2022/Adobe Photoshop 2022.app
-/Applications/Utilities/Adobe Creative Cloud Experience/CCXProcess.app
-/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app
-/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app
-/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/LogTransport.app
-/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/AdobeCRDaemon.app
-/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/Adobe Crash Reporter.app
-```
-```bash
-sudo bash -c 'cat << "EOF" >> /etc/hosts
-
-# Adobe Licensing and Telemetry Sinkhole
-0.0.0.0 ic.adobe.io
-0.0.0.0 cc-api-data.adobe.com
-0.0.0.0 genuine.adobe.com
-0.0.0.0 prod.adobegenuine.com
-0.0.0.0 vajodc.adobe.com
-EOF'
-
-sudo killall -HUP mDNSResponder
-```
-```bash
-rm -rf "$HOME/Library/Application Support/Adobe/OOBE" 2>/dev/null || true
-rm -rf "$HOME/Library/Caches/com.adobe.Photoshop" 2>/dev/null || true
-```
-
 ### Visual Studio Code
 ```bash
 Automator > Quick Action > Open Finder Items
