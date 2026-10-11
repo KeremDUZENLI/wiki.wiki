@@ -67,12 +67,13 @@ networksetup -setairportpower en0 on
 sudo spctl --master-disable
 ```
 
-### Terminal Comments
+### Terminal Fix
 ```bash
 cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
-# Terminal Comments
+# Terminal Fix
 # ============================================================================== 
+export HOMEBREW_NO_WARN_ON_UNSUPPORTED_OS=1
 setopt interactivecomments
 
 
