@@ -83,6 +83,11 @@ EOF
 source ~/.zshrc
 ```
 
+### Network
+```bash
+brew install --cask lulu
+```
+
 ### Mouse
 ```bash
 brew install --cask linearmouse
