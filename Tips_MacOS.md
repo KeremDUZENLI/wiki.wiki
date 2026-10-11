@@ -69,11 +69,13 @@ sudo spctl --master-disable
 
 ### Terminal Comments
 ```bash
-cat << 'EOF' > ~/.zshrc
+cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
 # Terminal Comments
 # ============================================================================== 
 setopt interactivecomments
+
+
 EOF
 ```
 ```bash
@@ -161,13 +163,15 @@ which psql && psql --version
 
 ### Docker
 ```bash
-cat << 'EOF' > ~/.zshrc
+cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
 # Docker CLI 
 # ==============================================================================            
 fpath=(/Users/krmdznl/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
+
+
 EOF
 ```
 ```bash
@@ -205,7 +209,7 @@ defaults write com.google.Keystone.Agent checkInterval 0
 # Cleaning
 ### Uninstaller
 ```bash
-cat << 'EOF' > ~/.zshrc
+cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
 # macOS Application Uninstaller
 # ==============================================================================
@@ -286,6 +290,8 @@ uninstall-app() {
 
   echo "[+] Purge completed successfully for: ${app_name}"
 }
+
+
 EOF
 ```
 ```bash
