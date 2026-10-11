@@ -178,6 +178,8 @@ defaults write com.google.Keystone.Agent checkInterval 0
 ### Uninstaller
 ```bash
 cat << 'EOF' > ~/.zshrc
+setopt interactivecomments
+
 # ==============================================================================
 # Deterministic macOS Application Uninstaller
 # ==============================================================================
