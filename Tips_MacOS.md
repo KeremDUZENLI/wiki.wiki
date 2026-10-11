@@ -67,6 +67,18 @@ networksetup -setairportpower en0 on
 sudo spctl --master-disable
 ```
 
+### Terminal Comments
+```bash
+cat << 'EOF' > ~/.zshrc
+# ==============================================================================
+# Terminal Comments
+# ============================================================================== 
+setopt interactivecomments
+```
+```bash
+source ~/.zshrc
+```
+
 ### Mouse
 ```bash
 brew install --cask linearmouse
@@ -146,6 +158,20 @@ sudo launchctl disable system/postgresql-16
 which psql && psql --version
 ```
 
+### Docker
+```bash
+cat << 'EOF' > ~/.zshrc
+# ==============================================================================
+# Docker CLI 
+# ==============================================================================            
+fpath=(/Users/krmdznl/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+```
+```bash
+source ~/.zshrc
+```
+
 ### GoogleDrive
 ```bash
 brew install --cask google-drive
@@ -178,10 +204,8 @@ defaults write com.google.Keystone.Agent checkInterval 0
 ### Uninstaller
 ```bash
 cat << 'EOF' > ~/.zshrc
-setopt interactivecomments
-
 # ==============================================================================
-# Deterministic macOS Application Uninstaller
+# macOS Application Uninstaller
 # ==============================================================================
 
 uninstall-app() {
