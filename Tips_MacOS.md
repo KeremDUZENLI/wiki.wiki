@@ -138,7 +138,16 @@ rm -f /tmp/mactex.pkg
 brew install mpv
 ```
 
-### Photoshop
+### Adobe Photoshop
+```bash
+/Applications/Adobe Photoshop 2022/Adobe Photoshop 2022.app
+/Applications/Utilities/Adobe Creative Cloud Experience/CCXProcess.app
+/Applications/Utilities/Adobe Sync/CoreSyncExtension/ACCFinderBundleLoader.app
+/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app
+/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/LogTransport.app
+/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/AdobeCRDaemon.app
+/Applications/Utilities/Adobe Sync/CoreSync/Core Sync.app/Contents/Frameworks/AdobeCrashReporter.framework/Versions/A/Adobe Crash Reporter.app
+```
 ```bash
 sudo bash -c 'cat << "EOF" >> /etc/hosts
 
