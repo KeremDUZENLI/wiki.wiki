@@ -246,34 +246,30 @@ EOF
 
 ##### Daemons Unload
 ```bash
-# Unload user-session update agent
+# 1. Bootout active session agents and system daemons
 launchctl bootout "gui/$(id -u)/com.microsoft.update.agent" 2>/dev/null || true
-
-# Unload system root helper daemon
 sudo launchctl bootout system/com.microsoft.autoupdate.helper 2>/dev/null || true
+sudo launchctl bootout system/com.microsoft.office.licensingV2.helper 2>/dev/null || true
 
-# Remove launch configurations and daemon payload
+# 2. Unlink persistent plist definitions and binaries
 sudo rm -f /Library/LaunchAgents/com.microsoft.update.agent.plist
 sudo rm -f /Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist
-sudo rm -rf "/Library/Application Support/Microsoft/MAU2.0"
-```
-```bash
-# Purge legacy licensing helper daemon
-sudo launchctl bootout system/com.microsoft.office.licensingV2.helper 2>/dev/null || true
 sudo rm -f /Library/LaunchDaemons/com.microsoft.office.licensingV2.helper.plist
+sudo rm -rf "/Library/Application Support/Microsoft/MAU2.0"
 ```
 
 ##### Verify
 ```bash
+# Verify application bundle targets
 ls -ld /Applications/Microsoft\ *
-```
-```bash
+
+# Verify native Apple Silicon (arm64) execution slices
 file "/Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word" \
      "/Applications/Microsoft Excel.app/Contents/MacOS/Microsoft Excel" \
      "/Applications/Microsoft PowerPoint.app/Contents/MacOS/Microsoft PowerPoint" \
      "/Applications/Microsoft Teams.app/Contents/MacOS/"*
-```
-```bash
+
+# Verify zero background daemon registrations
 sudo launchctl list | grep -i microsoft || true
 find ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons -name "*microsoft*" -type f 2>/dev/null || true
 ```
