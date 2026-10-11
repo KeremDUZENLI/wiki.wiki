@@ -74,6 +74,7 @@ cat << 'EOF' > ~/.zshrc
 # Terminal Comments
 # ============================================================================== 
 setopt interactivecomments
+EOF
 ```
 ```bash
 source ~/.zshrc
@@ -167,6 +168,7 @@ cat << 'EOF' > ~/.zshrc
 fpath=(/Users/krmdznl/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
+EOF
 ```
 ```bash
 source ~/.zshrc
