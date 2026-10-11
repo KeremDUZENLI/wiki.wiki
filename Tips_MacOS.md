@@ -133,6 +133,25 @@ rm -f /tmp/mactex.pkg
 brew install mpv
 ```
 
+### Photoshop
+```bash
+sudo bash -c 'cat << "EOF" >> /etc/hosts
+
+# Adobe Licensing and Telemetry Sinkhole
+0.0.0.0 ic.adobe.io
+0.0.0.0 cc-api-data.adobe.com
+0.0.0.0 genuine.adobe.com
+0.0.0.0 prod.adobegenuine.com
+0.0.0.0 vajodc.adobe.com
+EOF'
+
+sudo killall -HUP mDNSResponder
+```
+```bash
+rm -rf "$HOME/Library/Application Support/Adobe/OOBE" 2>/dev/null || true
+rm -rf "$HOME/Library/Caches/com.adobe.Photoshop" 2>/dev/null || true
+```
+
 ### Visual Studio Code
 ```bash
 Automator > Quick Action > Open Finder Items
