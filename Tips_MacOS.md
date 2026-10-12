@@ -110,11 +110,6 @@ brew --version
 brew doctor
 ```
 
-### GIT
-```bash
-brew install git
-```
-
 ### Clipboard
 ```bash
 brew install --cask maccy
