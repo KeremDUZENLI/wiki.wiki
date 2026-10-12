@@ -1,5 +1,6 @@
-# Setup Linux
-### GitHub
+# Setup 
+### Linux
+##### GitHub
 ```bash
 pacman -S gnome-keyring
 secret-tool store --label test a b
@@ -8,7 +9,7 @@ secret-tool store --label test a b
 yay -S github-desktop-bin
 ```
 
-### GoogleDrive
+##### GoogleDrive
 ```bash
 pacman -S rclone
 rclone version
@@ -31,7 +32,7 @@ service_account_file>
 e/n/d/r/c/s/q> q
 ```
 
-### OneDrive
+##### OneDrive
 ```bash
 yay -S onedrive-abraunegg   # ldc | liblphobos
 onedrive --version          # check installation
@@ -51,6 +52,7 @@ nano ~/.config/onedrive/config
 
 # Internal Disk --> Cloud
 ### Linux
+##### GoogleDrive
 ```bash
 rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress --dry-run   # safe run
 rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress             # config modification
@@ -60,6 +62,8 @@ rclone sync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                    
 rclone sync /home/kerem/DATA/GoogleDrive gdrive:/ --progress                        # upload local changes
 rclone bisync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                      # sync
 ```
+
+##### OneDrive
 ```bash
 systemctl --user disable onedrive                                                   # disable auto-sync
 onedrive --reauth                                                                   # re-authenticate
@@ -67,6 +71,94 @@ onedrive --reauth                                                               
 onedrive --resync --sync --download-only --cleanup-local-files --verbose            # download from drive
 onedrive --resync --sync --upload-only --verbose                                    # upload local changes
 onedrive --resync --sync --verbose                                                  # full two-way resync
+```
+
+
+
+# Internal Disk --> External Disk
+### Linux
+##### GitHub
+```bash
+rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
+```
+
+##### GoogleDrive
+```bash
+rclone sync /home/krmdznl/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
+```
+
+##### OneDrive
+```bash
+rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
+```
+
+
+### MacOS
+##### GitHub
+```bash
+rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
+  -v \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude "Icon\r" \
+  --exclude ".Trash/**" 2>&1 | \
+  grep -v "modification time"
+```
+
+##### GoogleDrive
+```bash
+rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
+  -v \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude "Icon\r" \
+  --exclude ".Trash/**" 2>&1 | \
+  grep -v "modification time"
+```
+
+##### OneDrive
+```bash
+rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" \
+  -v \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude "Icon\r" \
+  --exclude ".Trash/**" 2>&1 | \
+  grep -v "modification time"
+```
+
+
+### Windows
+##### GitHub
+```bash
+rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*"
+```
+
+##### GoogleDrive
+```bash
+rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*" `
+  --exclude ".tmp.drivetree*"
+```
+
+##### OneDrive
+```bash
+rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
+  --progress `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*" `
+  --exclude ".849C9593*"
 ```
 
 
@@ -135,77 +227,6 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --exclude ".849C9593*" `
   --exclude '$RECYCLE.BIN/**' `
   --exclude "System Volume Information/**"
-```
-
-
-
-# Internal Disk --> External Disk
-### Linux
-```bash
-rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
-```
-```bash
-rclone sync /home/krmdznl/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
-```
-```bash
-rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
-```
-
-### MacOS
-```bash
-rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
-  -v \
-  --exclude "**/._*" \
-  --exclude ".DS_Store" \
-  --exclude "Icon?" \
-  --exclude "Icon\r" \
-  --exclude ".Trash/**" 2>&1 | \
-  grep -v "modification time"
-```
-```bash
-rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
-  -v \
-  --exclude "**/._*" \
-  --exclude ".DS_Store" \
-  --exclude "Icon?" \
-  --exclude "Icon\r" \
-  --exclude ".Trash/**" 2>&1 | \
-  grep -v "modification time"
-```
-```bash
-rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" \
-  -v \
-  --exclude "**/._*" \
-  --exclude ".DS_Store" \
-  --exclude "Icon?" \
-  --exclude "Icon\r" \
-  --exclude ".Trash/**" 2>&1 | \
-  grep -v "modification time"
-```
-
-### Windows
-```bash
-rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" `
-  --progress `
-  --exclude "desktop.ini" `
-  --exclude "Thumbs.db" `
-  --exclude "~$*"
-```
-```bash
-rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" `
-  --progress `
-  --exclude "desktop.ini" `
-  --exclude "Thumbs.db" `
-  --exclude "~$*" `
-  --exclude ".tmp.drivetree*"
-```
-```bash
-rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
-  --progress `
-  --exclude "desktop.ini" `
-  --exclude "Thumbs.db" `
-  --exclude "~$*" `
-  --exclude ".849C9593*"
 ```
 
 
