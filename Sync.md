@@ -71,8 +71,27 @@ https://apps.apple.com/us/app/onedrive/id823766827
 
 ### Windows
 ##### GitHub
+```bash
+https://central.github.com/deployments/desktop/desktop/latest/win32
+```
+```bash
+C:\Users\krmdznl\GitHub
+```
+
 ##### GoogleDrive
+```bash
+https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe
+```
+```bash
+# Mirroring --> Streaming
+C:\Users\krmdznl\GoogleDrive
+```
+
 ##### OneDrive
+```bash
+# Dowload All Files
+C:\Users\krmdznl\OneDrive - Debreceni Egyetem
+```
 
 
 
