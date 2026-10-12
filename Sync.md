@@ -49,6 +49,32 @@ nano ~/.config/onedrive/config
 ```
 
 
+### MacOS
+##### GitHub
+```bash
+brew install --cask github
+```
+
+##### GoogleDrive
+```bash
+brew install --cask google-drive
+```
+```bash
+ls -ld ~/Library/CloudStorage/*
+```
+
+##### OneDrive
+```bash
+https://apps.apple.com/us/app/onedrive/id823766827
+```
+
+
+### Windows
+##### GitHub
+##### GoogleDrive
+##### OneDrive
+
+
 
 # Internal Disk --> Cloud
 ### Linux
