@@ -55,182 +55,6 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 
 
 
-# Cleaning
-### Script
-```bash
-cat << 'EOF' >> ~/.bashrc
-
-# ==============================================================================
-# Application Lifecycle & State Management (Linux / XDG)
-# ==============================================================================
-
-uninstall-app() {
-  local app_name="$1"
-  if [[ -z "$app_name" || ${#app_name} -lt 2 ]]; then
-    echo "[-] Error: Provide a valid package or application name (minimum 2 characters)." >&2
-    return 1
-  fi
-
-  echo "[*] Locating artifacts and package status for: ${app_name}"
-  local -a targets_to_delete
-
-  # 1. Enumerate canonical XDG directories
-  local xdg_dirs=(
-    "${XDG_CONFIG_HOME:-$HOME/.config}"
-    "${XDG_DATA_HOME:-$HOME/.local/share}"
-    "${XDG_CACHE_HOME:-$HOME/.cache}"
-    "${XDG_STATE_HOME:-$HOME/.local/state}"
-  )
-
-  shopt -s nullglob
-  for base in "${xdg_dirs[@]}"; do
-    if [[ -d "$base" ]]; then
-      for match in "$base"/"$app_name"*; do
-        targets_to_delete+=("$match")
-      done
-    fi
-  done
-  shopt -u nullglob
-
-  # 2. Display staged deletion manifest
-  if (( ${#targets_to_delete[@]} > 0 )); then
-    echo -e "\n[!] The following filesystem paths are staged for permanent deletion:"
-    for path in "${targets_to_delete[@]}"; do
-      echo "  -> ${path}"
-    done
-  else
-    echo "[-] No residual user state directories detected."
-  fi
-
-  # 3. Interactive confirmation barrier
-  read -r -p "Proceed with package uninstallation and artifact purge? (y/N): " reply
-  echo ""
-  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
-    echo "[-] Aborted. No changes were made."
-    return 0
-  fi
-
-  # 4. Terminate active processes
-  killall "${app_name}" 2>/dev/null || true
-
-  # 5. Evict system or AUR package via pacman if present
-  if pacman -Qq "$app_name" &>/dev/null; then
-    echo "[*] Removing package via pacman..."
-    sudo pacman -Rns --noconfirm "$app_name"
-  fi
-
-  # 6. Execute deterministic filesystem removal
-  for item in "${targets_to_delete[@]}"; do
-    echo "  -> Removing: $item"
-    rm -rf "$item"
-  done
-
-  echo "[+] Uninstallation and state purge complete for: ${app_name}"
-}
-
-find-orphan() {
-  local dirs=(
-    "${XDG_CONFIG_HOME:-$HOME/.config}"
-    "${XDG_DATA_HOME:-$HOME/.local/share}"
-    "${XDG_CACHE_HOME:-$HOME/.cache}"
-  )
-
-  echo "[*] Scanning XDG directories for unmapped packages..."
-  shopt -s nullglob
-
-  for base in "${dirs[@]}"; do
-    [[ -d "$base" ]] || continue
-    echo "Checking: $base"
-    for dir in "$base"/*/; do
-      local name
-      name="$(basename "$dir")"
-      if ! pacman -Qq | grep -iqx "$name"; then
-        printf "  -> Unmapped candidate: %s\n" "$dir"
-      fi
-    done
-  done
-
-  shopt -u nullglob
-}
-
-purge-orphan() {
-  local target="$1"
-  if [[ -z "$target" || ${#target} -lt 2 ]]; then
-    echo "[-] Error: Target identifier must be at least 2 characters." >&2
-    return 1
-  fi
-
-  echo "[*] Staging artifacts matching target: ${target}"
-  local -a targets_to_delete
-
-  local xdg_dirs=(
-    "${XDG_CONFIG_HOME:-$HOME/.config}"
-    "${XDG_DATA_HOME:-$HOME/.local/share}"
-    "${XDG_CACHE_HOME:-$HOME/.cache}"
-    "${XDG_STATE_HOME:-$HOME/.local/state}"
-  )
-
-  shopt -s nullglob
-  for base in "${xdg_dirs[@]}"; do
-    if [[ -d "$base" ]]; then
-      for match in "$base"/"$target"*; do
-        targets_to_delete+=("$match")
-      done
-    fi
-  done
-  shopt -u nullglob
-
-  if (( ${#targets_to_delete[@]} == 0 )); then
-    echo "[-] No residual artifacts found matching: ${target}"
-    return 0
-  fi
-
-  echo -e "\n[!] The following residual paths are staged for permanent deletion:"
-  for path in "${targets_to_delete[@]}"; do
-    echo "  -> ${path}"
-  done
-
-  read -r -p "Permanently remove these residual items? (y/N): " reply
-  echo ""
-  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
-    echo "[-] Aborted. No items were removed."
-    return 0
-  fi
-
-  for item in "${targets_to_delete[@]}"; do
-    echo "  -> Removing: $item"
-    rm -rf "$item"
-  done
-
-  echo "[+] Purge completed for: ${target}"
-}
-EOF
-
-source ~/.bashrc
-```
-
-### Uninstall App
-```bash
-uninstall-app "xxx"
-```
-
-### Purge Leftover
-```bash
-find-orphan
-
-purge-orphan "yyy"
-```
-
-### Clear Package Manager
-```bash
-sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
-paccache -rk0 -ruk0 && \
-yay -Sc --noconfirm && \
-rm -rf ~/.cache/yay/*
-```
-
-
-
 # Disk Test
 ### Speed Test
 ##### 1. Path
@@ -531,4 +355,90 @@ NAME       ALGORITHM  DISKSIZE  DATA  COMPR  TOTAL  STREAMS  MOUNTPOINT
 
 swapon --show   # Show swap
 free -h         # RAM + swap
+```
+
+
+
+# Cleaning
+### Uninstaller
+```bash
+cat << 'EOF' >> ~/.zshrc
+# ==============================================================================
+# Arch Linux Application & XDG Artifact Uninstaller
+# ==============================================================================
+
+uninstall-app() {
+  local target="$1"
+
+  # Guard clause: require non-empty input
+  if [[ -z "$target" ]]; then
+    echo "[-] Error: Package name required." >&2
+    return 1
+  fi
+
+  echo "[*] Initializing purge sequence for: ${target}"
+
+  # 1. Terminate running process instances
+  killall "${target}" 2>/dev/null || pkill -f "${target}" 2>/dev/null || true
+
+  # 2. System-Level Package Manager Purge
+  if pacman -Qq "$target" >/dev/null 2>&1; then
+    echo "[*] Invoking pacman database state removal (-Rns)..."
+    sudo pacman -Rns "$target"
+  elif command -v yay >/dev/null && yay -Qq "$target" >/dev/null 2>&1; then
+    echo "[*] Invoking AUR database state removal..."
+    yay -Rns "$target"
+  else
+    echo "[!] Warning: '${target}' not found in pacman/AUR. Executing localized artifact purge only."
+  fi
+
+  # 3. Enumerate XDG Base Directory boundaries and legacy dotfiles
+  local config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+  local cache_home="${XDG_CACHE_HOME:-$HOME/.cache}"
+  local data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+  local state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+  local -a targets=(
+    "$config_home/${target}"
+    "$config_home/${target}rc"
+    "$cache_home/${target}"
+    "$data_home/${target}"
+    "$state_home/${target}"
+    "$HOME/.${target}"
+    "$HOME/.${target}rc"
+  )
+
+  # 4. Remove verified artifacts using safe iterator
+  echo "[*] Scanning for orphaned user-space artifacts..."
+  for item in "${targets[@]}"; do
+    if [[ -e "$item" ]]; then
+      echo "  -> Removing: ${item}"
+      /bin/rm -rf "$item"
+    fi
+  done
+
+  echo "[+] Purge completed successfully for: ${target}"
+}
+
+
+EOF
+```
+```bash
+source ~/.zshrc
+```
+
+
+### Uninstall Apps
+```bash
+uninstall-app "Visual Studio Code"
+uninstall-app "/Applications/Slack.app"
+```
+
+
+### Clear Package Manager
+```bash
+sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
+paccache -rk0 -ruk0 && \
+yay -Sc --noconfirm && \
+rm -rf ~/.cache/yay/*
 ```
