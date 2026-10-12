@@ -301,7 +301,7 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
 
 
 
-# Artifact Purging
+# Cleaning
 ### Linux
 ```bash
 find -iname "*Fujitsu*"
