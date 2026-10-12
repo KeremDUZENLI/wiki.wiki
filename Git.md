@@ -1,5 +1,5 @@
 # GIT INSTALL
-### Windows GUI
+### Windows
 ```bash
 ### SCREEN 1: Select Components
 # [ ] Additional icons -> On the Desktop             (Unchecked)
@@ -37,8 +37,6 @@
 # [X] Enable file system caching                     (Checked: core.fscache = true)
 # [ ] Enable symbolic links                          (Unchecked: core.symlinks = false)
 ```
-
-### Windows
 ```bash
 git config --global core.editor "nano"
 git config --global http.sslBackend "schannel"
@@ -51,6 +49,9 @@ git config --global init.defaultBranch "main"
 ```
 
 ### MacOS
+```bash
+brew install git
+```
 ```bash
 git config --global core.editor "nano"
 git config --global core.autocrlf input
