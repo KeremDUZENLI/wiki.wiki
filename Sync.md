@@ -1,21 +1,20 @@
-# Linux
+# Setup Linux
 ### GitHub
 ```bash
 pacman -S gnome-keyring
 secret-tool store --label test a b
-
+```
+```bash
 yay -S github-desktop-bin
 ```
 
 ### GoogleDrive
 ```bash
 pacman -S rclone
-
-rclone version         # check installation
+rclone version
 ```
-
 ```bash
-rclone config          # first-time run
+rclone config
 
 n) New remote
 name>                  gdrive
@@ -32,27 +31,12 @@ service_account_file>
 e/n/d/r/c/s/q> q
 ```
 
-```bash
-rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress --dry-run   # safe run
-rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress             # config modification
-rclone config reconnect gdrive:                                                     # re-authenticate
-```
-
-```bash
-rclone sync gdrive:/ /home/kerem/DATA/GoogleDrive --progress     # download from drive
-rclone sync /home/kerem/DATA/GoogleDrive gdrive:/ --progress     # upload local changes
-rclone bisync gdrive:/ /home/kerem/DATA/GoogleDrive --progress   # sync
-```
-
 ### OneDrive
 ```bash
 yay -S onedrive-abraunegg   # ldc | liblphobos
-
 onedrive --version          # check installation
-
 onedrive                    # first-time run
 ```
-
 ```bash
 nano ~/.config/onedrive/sync_list
 > /FOLDER1/*
@@ -63,20 +47,99 @@ nano ~/.config/onedrive/config
 > threads = "2"
 ```
 
+
+
+# Internal Disk --> Cloud
+### Linux
 ```bash
-systemctl --user disable onedrive   # disable auto-sync
-onedrive --reauth                   # re-authenticate
+rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress --dry-run   # safe run
+rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress             # config modification
+rclone config reconnect gdrive:                                                     # re-authenticate
+
+rclone sync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                        # download from drive
+rclone sync /home/kerem/DATA/GoogleDrive gdrive:/ --progress                        # upload local changes
+rclone bisync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                      # sync
+```
+```bash
+systemctl --user disable onedrive                                                   # disable auto-sync
+onedrive --reauth                                                                   # re-authenticate
+
+onedrive --resync --sync --download-only --cleanup-local-files --verbose            # download from drive
+onedrive --resync --sync --upload-only --verbose                                    # upload local changes
+onedrive --resync --sync --verbose                                                  # full two-way resync
 ```
 
+
+
+# External Disk --> Cloud
+### Linux
 ```bash
-onedrive --resync --sync --download-only --cleanup-local-files --verbose   # download from drive
-onedrive --resync --sync --upload-only --verbose                           # upload local changes
-onedrive --resync --sync --verbose                                         # full two-way resync
+rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
+  --progress \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude ".Trash-*/**" \
+  --exclude "lost+found/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude "~$*" \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
+
+### MacOS
+```bash
+rclone sync "/Volumes/SanDisk" "OneDrive-Kunstuni:SanDisk" \
+  --progress \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude "~$*" \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
+
+### Windows
+```bash
+rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
+  --progress `
+  --transfers 4 `
+  --checkers 8 `
+  --fast-list `
+  --onedrive-chunk-size 100M `
+  --exclude "**/._*" `
+  --exclude ".DS_Store" `
+  --exclude "Icon?" `
+  --exclude 'Icon`r' `
+  --exclude ".Trash/**" `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude "~$*" `
+  --exclude ".849C9593*" `
+  --exclude '$RECYCLE.BIN/**' `
+  --exclude "System Volume Information/**"
 ```
 
 
 
-# Local
+# Internal Disk --> External Disk
 ### Linux
 ```bash
 rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
@@ -89,15 +152,6 @@ rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ```
 
 ### MacOS
-```bash
-rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
-```
-```bash
-rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
-```
-```bash
-rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" -v --exclude "**/._*" --exclude ".DS_Store" --exclude "Icon?" --exclude "Icon\r" --exclude ".Trash/**" 2>&1 | grep -v "modification time"
-```
 ```bash
 rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
   -v \
