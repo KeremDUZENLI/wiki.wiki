@@ -184,19 +184,6 @@ EOF
 source ~/.zshrc
 ```
 
-### GitHub Desktop
-```bash
-brew install --cask github
-```
-
-### GoogleDrive
-```bash
-brew install --cask google-drive
-```
-```bash
-ls -ld ~/Library/CloudStorage/*
-```
-
 ### Chrome
 ##### Downloads 
 ```bash
