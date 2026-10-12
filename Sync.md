@@ -242,6 +242,7 @@ rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --checkers 8 \
   --fast-list \
   --onedrive-chunk-size 100M \
+  --exclude "DATA/GitHub/**" \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
   --exclude "Icon?" \
@@ -251,7 +252,7 @@ rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --exclude "lost+found/**" \
   --exclude "desktop.ini" \
   --exclude "Thumbs.db" \
-  --exclude "~$*" \
+  --exclude '~$*' \
   --exclude ".849C9593*" \
   --exclude '$RECYCLE.BIN/**' \
   --exclude "System Volume Information/**"
@@ -265,6 +266,7 @@ rclone sync "/Volumes/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --checkers 8 \
   --fast-list \
   --onedrive-chunk-size 100M \
+  --exclude "DATA/GitHub/**" \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
   --exclude "Icon?" \
@@ -272,7 +274,7 @@ rclone sync "/Volumes/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --exclude ".Trash/**" \
   --exclude "desktop.ini" \
   --exclude "Thumbs.db" \
-  --exclude "~$*" \
+  --exclude '~$*' \
   --exclude ".849C9593*" \
   --exclude '$RECYCLE.BIN/**' \
   --exclude "System Volume Information/**"
@@ -286,6 +288,7 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --checkers 8 `
   --fast-list `
   --onedrive-chunk-size 100M `
+  --exclude "DATA/GitHub/**" `
   --exclude "**/._*" `
   --exclude ".DS_Store" `
   --exclude "Icon?" `
@@ -293,7 +296,7 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --exclude ".Trash/**" `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
-  --exclude "~$*" `
+  --exclude '~$*' `
   --exclude ".849C9593*" `
   --exclude '$RECYCLE.BIN/**' `
   --exclude "System Volume Information/**"
