@@ -18,18 +18,20 @@ rclone version
 rclone config
 
 n) New remote
-name>                  gdrive
-Storage>               22
-client_id>             ****.apps.googleusercontent.com   # https://console.cloud.google.com/
-client_secret>         ****XXXX
-scope>                 1
-service_account_file>  
-> Edit advanced config? n
-> Use web browser to automatically authenticate? y
-> Configure this as a Shared Drive (Team Drive)? n
-> Keep this "gdrive" remote? y
-
-e/n/d/r/c/s/q> q
+n/s/q                 > n
+name                  > gdrive
+Storage               > 22
+client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com/            
+client_secret         > ****XXXX        
+region                > global
+tenant                >  
+Edit advanced config? > n
+Use web browser?      > y
+config_type           > 1
+config_driveid        > 1
+Drive OK?             > y
+Keep this remote?     > y
+e/n/d/r/c/s/q         > q
 ```
 
 ##### OneDrive
@@ -209,6 +211,29 @@ rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
 
 
 # External Disk --> Cloud
+```bash
+rclone config
+
+n) New remote
+n/s/q                 > n
+name                  > OneDrive-Kunstuni
+Storage               > onedrive
+client_id             >             
+client_secret         >         
+region                > global
+tenant                >  
+Edit advanced config? > n
+Use web browser?      > y
+config_type           > 1
+config_driveid        > 1
+Drive OK?             > y
+Keep this remote?     > y
+e/n/d/r/c/s/q         > q
+```
+```bash
+rclone about OneDrive-Kunstuni:
+```
+
 ### Linux
 ```bash
 rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
