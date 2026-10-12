@@ -292,7 +292,7 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --exclude "**/._*" `
   --exclude ".DS_Store" `
   --exclude "Icon?" `
-  --exclude 'Icon`r' `
+  --exclude "Icon`r" `
   --exclude ".Trash/**" `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
