@@ -46,7 +46,7 @@ nano ~/.config/onedrive/sync_list
 > /FOLDER2/*
 
 nano ~/.config/onedrive/config
-> sync_dir = "/home/kerem/DATA/OneDrive"
+> sync_dir = "$HOME/DATA/OneDrive"
 > threads = "2"
 ```
 
@@ -101,13 +101,13 @@ C:\Users\krmdznl\OneDrive - Debreceni Egyetem
 ### Linux
 ##### GoogleDrive
 ```bash
-rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress --dry-run   # safe run
-rclone bisync --resync gdrive:/ /home/kerem/DATA/GoogleDrive --progress             # config modification
+rclone bisync --resync gdrive:/ $HOME/DATA/GoogleDrive --progress --dry-run   # safe run
+rclone bisync --resync gdrive:/ $HOME/DATA/GoogleDrive --progress             # config modification
 rclone config reconnect gdrive:                                                     # re-authenticate
 
-rclone sync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                        # download from drive
-rclone sync /home/kerem/DATA/GoogleDrive gdrive:/ --progress                        # upload local changes
-rclone bisync gdrive:/ /home/kerem/DATA/GoogleDrive --progress                      # sync
+rclone sync gdrive:/ $HOME/DATA/GoogleDrive --progress                        # download from drive
+rclone sync $HOME/DATA/GoogleDrive gdrive:/ --progress                        # upload local changes
+rclone bisync gdrive:/ $HOME/DATA/GoogleDrive --progress                      # sync
 ```
 
 ##### OneDrive
@@ -126,17 +126,17 @@ onedrive --resync --sync --verbose                                              
 ### Linux
 ##### GitHub
 ```bash
-rclone sync /home/krmdznl/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
+rclone sync $HOME/DATA/GitHub /mnt/SSD/DATA/GitHub --progress
 ```
 
 ##### GoogleDrive
 ```bash
-rclone sync /home/krmdznl/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
+rclone sync $HOME/DATA/GoogleDrive /mnt/SSD/DATA/GoogleDrive --progress
 ```
 
 ##### OneDrive
 ```bash
-rclone sync /home/krmdznl/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
+rclone sync $HOME/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ```
 
 
@@ -301,7 +301,7 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
 
 
 
-# Find File
+# Artifact Purging
 ### Linux
 ```bash
 find -iname "*Fujitsu*"
