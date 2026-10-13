@@ -278,3 +278,101 @@ myEnv/
 .py_cache/
 __pycache__/
 ```
+
+---
+
+# UNITY
+### Unity Hub
+```bash
+Projects > New Project > Universal 3D
+Project Name   : unity-3d-vr-project
+Location       : %USERPROFILE%\GitHub
+Uncheck        : Use AI Assistant
+Uncheck        : Use Unity CLI
+Source control : None
+
+!Once the Unity Editor loads the default scene, close Unity completely to release file locks!
+```
+
+### Powershell
+```bash
+cd "%USERPROFILE%\GitHub\unity-3d-vr-project"
+git init
+git lfs install
+```
+```bash
+nano .gitignore      # Linux | macOS
+
+notepad .gitignore   # Windows
+```
+```bash
+# Unity Cache and Build Output
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# Visual Studio / Rider / IDE Configurations
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+.idea/
+.vs/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+```
+```bash
+git lfs track "*.skp"
+git lfs track "*.skb"
+git lfs track "*.fbx"
+git lfs track "*.obj"
+git lfs track "*.mat"
+git lfs track "*.png"
+git lfs track "*.jpg"
+git lfs track "*.jpeg"
+git lfs track "*.tif"
+git lfs track "*.tiff"
+git lfs track "*.psd"
+git lfs track "*.tga"
+git lfs track "*.mp3"
+git lfs track "*.wav"
+git lfs track "*.mp4"
+```
+```bash
+git add .
+git commit -m "Initial flat URP architecture with LFS and gitignore"
+```
+
+### GitHub
+```bash
+New Repository > unity-3d-vr-project
+Visibility : Private
+Uncheck    : README | license | .gitignore
+```
+```bash
+git remote add origin https://github.com/KeremDUZENLI/unity-3d-vr-project.git
+git branch -M main
+git push -u origin main
+```
+
+### Cross-Platform Run
+```bash
+git lfs install
+```
+```bash
+git clone https://github.com/KeremDUZENLI/unity-3d-vr-project.git
+```
+```bash
+Unity Hub > Add > Add project from disk
+```
