@@ -301,6 +301,45 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --exclude '$RECYCLE.BIN/**' `
   --exclude "System Volume Information/**"
 ```
+```bash
+rclone sync "C:\Users\krmdznl\GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" `
+  --progress `
+  --transfers 4 `
+  --checkers 8 `
+  --fast-list `
+  --onedrive-chunk-size 100M `
+  --exclude "**/._*" `
+  --exclude ".DS_Store" `
+  --exclude "Icon?" `
+  --exclude "Icon`r" `
+  --exclude ".Trash/**" `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude '~$*' `
+  --exclude ".tmp.drivetree*" `
+  --exclude ".849C9593*" `
+  --exclude '$RECYCLE.BIN/**' `
+  --exclude "System Volume Information/**"
+```
+```bash
+rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" `
+  --progress `
+  --transfers 4 `
+  --checkers 8 `
+  --fast-list `
+  --onedrive-chunk-size 100M `
+  --exclude "**/._*" `
+  --exclude ".DS_Store" `
+  --exclude "Icon?" `
+  --exclude "Icon`r" `
+  --exclude ".Trash/**" `
+  --exclude "desktop.ini" `
+  --exclude "Thumbs.db" `
+  --exclude '~$*' `
+  --exclude ".849C9593*" `
+  --exclude '$RECYCLE.BIN/**' `
+  --exclude "System Volume Information/**"
+```
 
 
 
