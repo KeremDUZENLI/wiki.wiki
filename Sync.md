@@ -77,7 +77,7 @@ https://apps.apple.com/us/app/onedrive/id823766827
 https://central.github.com/deployments/desktop/desktop/latest/win32
 ```
 ```bash
-C:\Users\krmdznl\GitHub
+$env:USERPROFILE\GitHub
 ```
 
 ##### GoogleDrive
@@ -86,13 +86,13 @@ https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe
 ```
 ```bash
 # Mirroring --> Streaming
-C:\Users\krmdznl\GoogleDrive
+$env:USERPROFILE\GoogleDrive
 ```
 
 ##### OneDrive
 ```bash
 # Dowload All Files
-C:\Users\krmdznl\OneDrive - Debreceni Egyetem
+$env:USERPROFILE\OneDrive - Debreceni Egyetem
 ```
 
 
@@ -143,7 +143,7 @@ rclone sync $HOME/DATA/OneDrive /mnt/SSD/DATA/OneDrive --progress
 ### MacOS
 ##### GitHub
 ```bash
-rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
+rclone sync "$HOME/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
   -v \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
@@ -155,7 +155,7 @@ rclone sync "/Users/krmdznl/GitHub" "/Volumes/SanDisk/DATA/GitHub" \
 
 ##### GoogleDrive
 ```bash
-rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
+rclone sync "$HOME/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
   -v \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
@@ -167,7 +167,7 @@ rclone sync "/Users/krmdznl/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" \
 
 ##### OneDrive
 ```bash
-rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" \
+rclone sync "$HOME/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Volumes/SanDisk/DATA/OneDrive" \
   -v \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
@@ -181,7 +181,7 @@ rclone sync "/Users/krmdznl/Library/CloudStorage/OneDrive-DebreceniEgyetem" "/Vo
 ### Windows
 ##### GitHub
 ```bash
-rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" `
+rclone sync "$env:USERPROFILE\GitHub" "D:\DATA\GitHub" `
   --progress `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
@@ -190,7 +190,7 @@ rclone sync "C:\Users\krmdznl\GitHub" "D:\DATA\GitHub" `
 
 ##### GoogleDrive
 ```bash
-rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" `
+rclone sync "$env:USERPROFILE\GoogleDrive" "D:\DATA\GoogleDrive" `
   --progress `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
@@ -200,7 +200,7 @@ rclone sync "C:\Users\krmdznl\GoogleDrive" "D:\DATA\GoogleDrive" `
 
 ##### OneDrive
 ```bash
-rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
+rclone sync "$env:USERPROFILE\OneDrive - Debreceni Egyetem" "D:\DATA\OneDrive" `
   --progress `
   --exclude "desktop.ini" `
   --exclude "Thumbs.db" `
@@ -257,6 +257,49 @@ rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --exclude '$RECYCLE.BIN/**' \
   --exclude "System Volume Information/**"
 ```
+```bash
+rclone sync "$HOME/GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" \
+  --progress \
+  --log-file "$HOME/Desktop/GoogleDrive_Sync.log" \
+  --log-level INFO \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude '~$*' \
+  --exclude ".tmp.drivetree*" \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
+```bash
+rclone sync "$HOME/OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" \
+  --progress \
+  --log-file "$HOME/Desktop/OneDrive_Sync.log" \
+  --log-level INFO \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude '~$*' \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
 
 ### MacOS
 ```bash
@@ -267,6 +310,49 @@ rclone sync "/Volumes/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --fast-list \
   --onedrive-chunk-size 100M \
   --exclude "DATA/GitHub/**" \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude '~$*' \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
+```bash
+rclone sync "$HOME/GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" \
+  --progress \
+  --log-file "$HOME/Desktop/GoogleDrive_Sync.log" \
+  --log-level INFO \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
+  --exclude "**/._*" \
+  --exclude ".DS_Store" \
+  --exclude "Icon?" \
+  --exclude $'Icon\r' \
+  --exclude ".Trash/**" \
+  --exclude "desktop.ini" \
+  --exclude "Thumbs.db" \
+  --exclude '~$*' \
+  --exclude ".tmp.drivetree*" \
+  --exclude ".849C9593*" \
+  --exclude '$RECYCLE.BIN/**' \
+  --exclude "System Volume Information/**"
+```
+```bash
+rclone sync "$HOME/OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" \
+  --progress \
+  --log-file "$HOME/Desktop/OneDrive_Sync.log" \
+  --log-level INFO \
+  --transfers 4 \
+  --checkers 8 \
+  --fast-list \
+  --onedrive-chunk-size 100M \
   --exclude "**/._*" \
   --exclude ".DS_Store" \
   --exclude "Icon?" \
@@ -302,8 +388,10 @@ rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --exclude "System Volume Information/**"
 ```
 ```bash
-rclone sync "C:\Users\krmdznl\GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" `
+rclone sync "$env:USERPROFILE\GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" `
   --progress `
+  --log-file "$env:USERPROFILE\Desktop\GoogleDrive_Sync.log" `
+  --log-level INFO `
   --transfers 4 `
   --checkers 8 `
   --fast-list `
@@ -322,8 +410,10 @@ rclone sync "C:\Users\krmdznl\GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/Googl
   --exclude "System Volume Information/**"
 ```
 ```bash
-rclone sync "C:\Users\krmdznl\OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" `
+rclone sync "$env:USERPROFILE\OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" `
   --progress `
+  --log-file "$env:USERPROFILE\Desktop\OneDrive_Sync.log" `
+  --log-level INFO `
   --transfers 4 `
   --checkers 8 `
   --fast-list `
