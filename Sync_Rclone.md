@@ -151,7 +151,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 
 
-# Disk <--> Cloud
+# Internal Disk <--> Cloud
 ### Linux & MacOS
 ##### GoogleDrive
 ```bash
@@ -215,7 +215,7 @@ rclone sync `
 
 
 
-# Disk --> Disk
+# Internal Disk --> External Disk
 ### Linux
 ##### GoogleDrive
 ```bash
@@ -231,13 +231,6 @@ rclone sync \
 rclone sync \
   "$HOME/DATA/OneDrive" \
   "/run/media/$USER/SanDisk/DATA/OneDrive" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
-```bash
-rclone sync \
-  "/run/media/$USER/SanDisk" \
-  "OneDrive:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
@@ -261,13 +254,6 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
-```bash
-rclone sync \
-  "/Volumes/SanDisk" \
-  "OneDrive:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
 
 
 ### Windows
@@ -288,6 +274,29 @@ rclone sync `
   $OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
+
+
+
+# External Disk --> Cloud
+### Linux
+```bash
+rclone sync \
+  "/run/media/$USER/SanDisk" \
+  "OneDrive:" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
+```
+
+### MacOS
+```bash
+rclone sync \
+  "/Volumes/SanDisk" \
+  "OneDrive:" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
+```
+
+### Windows
 ```bash
 rclone sync `
   "D:\" `
