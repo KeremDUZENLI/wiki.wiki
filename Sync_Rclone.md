@@ -27,7 +27,7 @@ name                  > GoogleDrive
 Storage               > drive
 client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com
 client_secret         > ****XXXX
-scope                 > global
+scope                 > 1
 service_account_file  > 
 Edit advanced config? > n
 Use web browser?      > y
@@ -68,6 +68,10 @@ rclone about OneDrive-Kunstuni:
 ### Options
 ##### Unix
 ```bash
+cat << 'EOF' >> ~/.zshrc
+# ==============================================================================
+# Rclone Sync Options
+# ==============================================================================
 OPTS=(
   --progress
   --log-level INFO
@@ -96,10 +100,21 @@ OPTS=(
   --exclude '$RECYCLE.BIN/**'
   --exclude "System Volume Information/**"
 )
+
+
+EOF
+```
+```bash
+source ~/.zshrc
 ```
 
 ##### DOS
 ```bash
+New-Item -ItemType Directory -Path (Split-Path $PROFILE) -Force | Out-Null
+@'
+# ==============================================================================
+# Rclone Sync Options
+# ==============================================================================
 $OPTS = @(
   "--progress",
   "--log-level", "INFO",
@@ -126,6 +141,10 @@ $OPTS = @(
   "--exclude", '$RECYCLE.BIN/**',
   "--exclude", "System Volume Information/**"
 )
+'@ | Add-Content -Path $PROFILE
+```
+```bash
+. $PROFILE
 ```
 
 
@@ -142,7 +161,7 @@ rclone bisync "$HOME/DATA/GoogleDrive" "GoogleDrive:" --log-file "$HOME/Desktop/
 rclone bisync "$HOME/DATA/OneDrive" "OneDrive-Unideb:" --log-file "$HOME/Desktop/Sync_Disk_OneDrive-Unideb.log" "${OPTS[@]}"
 ```
 
-##### Onedrive-Kunstuni
+##### OneDrive-Kunstuni
 ```bash
 rclone bisync "$HOME/DATA/GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" --log-file "$HOME/Desktop/Sync_GoogleDrive_OneDrive-Kunstuni.log" "${OPTS[@]}"
 rclone bisync "$HOME/DATA/OneDrive" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" --log-file "$HOME/Desktop/Sync_OneDrive-Unideb_OneDrive-Kunstuni.log" "${OPTS[@]}"
@@ -160,7 +179,7 @@ rclone bisync "$env:USERPROFILE\DATA\GoogleDrive" "GoogleDrive:" --log-file "$en
 rclone bisync "$env:USERPROFILE\DATA\OneDrive" "OneDrive-Unideb:" --log-file "$env:USERPROFILE\Desktop\Sync_Disk_OneDrive-Unideb.log" @OPTS
 ```
 
-##### Onedrive-Kunstuni
+##### OneDrive-Kunstuni
 ```bash
 rclone bisync "$env:USERPROFILE\DATA\GoogleDrive" "OneDrive-Kunstuni:SanDisk/DATA/GoogleDrive" --log-file "$env:USERPROFILE\Desktop\Sync_GoogleDrive_OneDrive-Kunstuni.log" @OPTS
 rclone bisync "$env:USERPROFILE\DATA\OneDrive" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Unideb_OneDrive-Kunstuni.log" @OPTS
@@ -177,7 +196,7 @@ rclone bisync "$HOME/DATA/GoogleDrive" "/run/media/$USER/SanDisk/DATA/GoogleDriv
 
 ##### OneDrive-Unideb
 ```bash
-rclone bisync "$HOME/DATA/OneDrive" "/run/media/$USER/SanDisk/DATA/OneDrive" --log-file "$HOME/Desktop/Sync_Disk_Disk-OneDrive-Unideb.log" "${OPTS[@]}"
+rclone bisync "$HOME/DATA/OneDrive" "/run/media/$USER/SanDisk/DATA/OneDrive" --log-file "$HOME/Desktop/Sync_Disk_Disk_OneDrive-Unideb.log" "${OPTS[@]}"
 ```
 
 
@@ -189,7 +208,7 @@ rclone bisync "$HOME/DATA/GoogleDrive" "/Volumes/SanDisk/DATA/GoogleDrive" --log
 
 ##### OneDrive-Unideb
 ```bash
-rclone bisync "$HOME/DATA/OneDrive" "/Volumes/SanDisk/DATA/OneDrive" --log-file "$HOME/Desktop/Sync_Disk_Disk-OneDrive-Unideb.log" "${OPTS[@]}"
+rclone bisync "$HOME/DATA/OneDrive" "/Volumes/SanDisk/DATA/OneDrive" --log-file "$HOME/Desktop/Sync_Disk_Disk_OneDrive-Unideb.log" "${OPTS[@]}"
 ```
 
 
@@ -201,5 +220,5 @@ rclone bisync "$env:USERPROFILE\DATA\GoogleDrive" "D:\DATA\GoogleDrive" --log-fi
 
 ##### OneDrive-Unideb
 ```bash
-rclone bisync "$env:USERPROFILE\DATA\OneDrive" "D:\DATA\GoogleDrive" --log-file "$env:USERPROFILE\Desktop\Sync_Disk_Disk-OneDrive-Unideb.log" @OPTS
+rclone bisync "$env:USERPROFILE\DATA\OneDrive" "D:\DATA\OneDrive" --log-file "$env:USERPROFILE\Desktop\Sync_Disk_Disk_OneDrive-Unideb.log" @OPTS
 ```
