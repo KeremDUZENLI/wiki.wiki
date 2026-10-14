@@ -179,6 +179,11 @@ EOF
 source ~/.zshrc
 ```
 
+### Spotify
+```bash
+bash <(curl -sSL https://spotx-official.github.io/run.sh) -B -c -h --installmac
+```
+
 ### Chrome
 ##### Downloads 
 ```bash
