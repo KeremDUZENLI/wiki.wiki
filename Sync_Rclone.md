@@ -45,7 +45,7 @@ rclone config
 
 n) New remote
 n/s/q                 > n
-name                  > OneDrive-Unideb | OneDrive-Kunstuni
+name                  > OneDrive
 Storage               > onedrive
 client_id             > 
 client_secret         > 
@@ -60,11 +60,9 @@ Keep this remote?     > y
 e/n/d/r/c/s/q         > q
 ```
 ```bash
-rclone about OneDrive-Unideb:
+rclone about OneDrive:
 ```
-```bash
-rclone about OneDrive-Kunstuni:
-```
+
 
 
 ### Options
@@ -168,33 +166,20 @@ rclone bisync \
   --recover
 ```
 
-##### OneDrive-Unideb
-```bash
-rclone bisync \
-  "$HOME/DATA/OneDrive" \
-  "OneDrive-Unideb:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
-```
-
-##### OneDrive-Kunstuni
+##### OneDrive
 ```bash
 rclone sync \
   "$HOME/DATA/GoogleDrive" \
-  "OneDrive-Kunstuni:DATA/GoogleDrive" \
+  "OneDrive:DATA/GoogleDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 ```bash
 rclone sync \
   "$HOME/DATA/OneDrive" \
-  "OneDrive-Kunstuni:DATA/OneDrive" \
+  "OneDrive:DATA/OneDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 
 
@@ -212,33 +197,20 @@ rclone bisync `
   --recover
 ```
 
-##### OneDrive-Unideb
-```bash
-rclone bisync `
-  "$env:USERPROFILE\DATA\OneDrive" `
-  "OneDrive-Unideb:" `
-  @OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Unideb.log" `
-  --conflict-resolve=newer `
-  --conflict-loser=delete `
-  --resilient `
-  --recover
-```
-
-##### OneDrive-Kunstuni
+##### OneDrive
 ```bash
 rclone sync `
   "$env:USERPROFILE\DATA\GoogleDrive" `
-  "OneDrive-Kunstuni:DATA/GoogleDrive" `
+  "OneDrive:DATA/GoogleDrive" `
   $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Kunstuni.log"
+  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 ```bash
 rclone sync `
   "$env:USERPROFILE\DATA\OneDrive" `
-  "OneDrive-Kunstuni:DATA/OneDrive" `
+  "OneDrive:DATA/OneDrive" `
   $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Kunstuni.log"
+  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 
 
@@ -254,22 +226,20 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_GoogleDrive.log"
 ```
 
-##### OneDrive-Unideb
+##### OneDrive
 ```bash
 rclone sync \
   "$HOME/DATA/OneDrive" \
   "/run/media/$USER/SanDisk/DATA/OneDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
-
-##### OneDrive-Kunstuni
 ```bash
 rclone sync \
   "/run/media/$USER/SanDisk" \
   "OneDrive-Kunstuni:" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 
 
@@ -283,22 +253,20 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_GoogleDrive.log"
 ```
 
-##### OneDrive-Unideb
+##### OneDrive
 ```bash
 rclone sync \
   "$HOME/DATA/OneDrive" \
   "/Volumes/SanDisk/DATA/OneDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
-
-##### OneDrive-Kunstuni
 ```bash
 rclone sync \
   "/Volumes/SanDisk" \
-  "OneDrive-Kunstuni:" \
+  "OneDrive:" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 
 
@@ -312,22 +280,20 @@ rclone sync `
   --log-file "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log"
 ```
 
-##### OneDrive-Unideb
+##### OneDrive
 ```bash
 rclone sync `
   "$env:USERPROFILE\DATA\OneDrive" `
   "D:\DATA\OneDrive" `
   $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Unideb.log"
+  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
-
-##### OneDrive-Kunstuni
 ```bash
 rclone sync `
   "D:\" `
-  "OneDrive-Kunstuni:" `
+  "OneDrive:" `
   $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive-Kunstuni.log"
+  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 
 
@@ -339,14 +305,9 @@ rclone sync `
 grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive.log"
 ```
 
-##### OneDrive-Unideb
+##### OneDrive
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Unideb.log"
-```
-
-##### OneDrive-Kunstuni
-```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive.log"
 ```
 
 
@@ -358,12 +319,7 @@ Get-Content "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log" | Select-String "Cop
 
 ##### OneDrive-Unideb
 ```bash
-Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive-Unideb.log" | Select-String "Copied", "Deleted", "Renamed"
-```
-
-##### OneDrive-Kunstuni
-```bash
-Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive-Kunstuni.log" | Select-String "Copied", "Deleted", "Renamed"
+Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied", "Deleted", "Renamed"
 ```
 
 
