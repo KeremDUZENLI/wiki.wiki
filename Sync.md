@@ -238,6 +238,8 @@ rclone about OneDrive-Kunstuni:
 ```bash
 rclone sync "/run/media/$USER/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --progress \
+  --log-file "$HOME/Desktop/Sync.log" \
+  --log-level INFO \
   --transfers 4 \
   --checkers 8 \
   --fast-list \
@@ -305,6 +307,8 @@ rclone sync "$HOME/OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA
 ```bash
 rclone sync "/Volumes/SanDisk" "OneDrive-Kunstuni:SanDisk" \
   --progress \
+  --log-file "$HOME/Desktop/Sync.log" \
+  --log-level INFO \
   --transfers 4 \
   --checkers 8 \
   --fast-list \
@@ -370,6 +374,8 @@ rclone sync "$HOME/OneDrive - Debreceni Egyetem" "OneDrive-Kunstuni:SanDisk/DATA
 ```bash
 rclone sync "D:\" "OneDrive-Kunstuni:SanDisk" `
   --progress `
+  --log-file "$env:USERPROFILE\Desktop\Sync.log" `
+  --log-level INFO `
   --transfers 4 `
   --checkers 8 `
   --fast-list `
