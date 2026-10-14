@@ -49,7 +49,7 @@ name                  > OneDrive-Unideb | OneDrive-Kunstuni
 Storage               > onedrive
 client_id             > 
 client_secret         > 
-region                > global
+region                > 1
 tenant                > 
 Edit advanced config? > n
 Use web browser?      > y
