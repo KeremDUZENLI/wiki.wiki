@@ -66,7 +66,7 @@ rclone about OneDrive-Kunstuni:
 
 
 ### Options
-##### Unix
+##### Linux & MacOS
 ```bash
 cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
@@ -103,7 +103,7 @@ OPTS=(
 
 rclone() {
   if [[ "$1" == "bisync" ]]; then
-    mkdir -p "$2"
+    [[ "$2" == "$HOME"* ]] && mkdir -p "$2"
     command rclone "$@" || {
       grep -q "cannot find prior Path1 or Path2 listings" "$5" 2>/dev/null &&
       command rclone "$@" --resync-mode newer
@@ -120,7 +120,7 @@ EOF
 source ~/.zshrc
 ```
 
-##### DOS
+##### Windows
 ```bash
 New-Item -ItemType Directory -Path (Split-Path $PROFILE) -Force | Out-Null
 @'
@@ -156,10 +156,14 @@ $OPTS = @(
 
 function rclone {
   if ($args[0] -eq "bisync") {
-    New-Item -ItemType Directory -Path $args[1] -Force | Out-Null
+    if ($args[1] -like "$env:USERPROFILE*") {
+      New-Item -ItemType Directory -Path $args[1] -Force | Out-Null
+    }
     & rclone.exe @args
-    if ($LASTEXITCODE -ne 0 -and (Select-String -Path$args[4] -Pattern "cannot find prior Path1 or Path2 listings" -Quiet -ErrorAction SilentlyContinue)) {
-      & rclone.exe @args --resync-mode newer
+    if ($LASTEXITCODE -ne 0) {
+      if (Select-String -Quiet -Pattern "cannot find prior Path1 or Path2 listings" -Path $args[4] -ErrorAction SilentlyContinue) {
+        & rclone.exe @args --resync-mode newer
+      }
     }
   } else {
     & rclone.exe @args
@@ -174,7 +178,7 @@ function rclone {
 
 
 # Disk --> Cloud
-### Unix
+### Linux & MacOS
 ##### GoogleDrive
 ```bash
 rclone bisync "$HOME/DATA/GoogleDrive" "GoogleDrive:" --log-file "$HOME/Desktop/Sync_Disk_GoogleDrive.log" "${OPTS[@]}"
@@ -192,7 +196,7 @@ rclone bisync "$HOME/DATA/OneDrive" "OneDrive-Kunstuni:SanDisk/DATA/OneDrive" --
 ```
 
 
-### DOS
+### Windows
 ##### GoogleDrive
 ```bash
 rclone bisync "$env:USERPROFILE\DATA\GoogleDrive" "GoogleDrive:" --log-file "$env:USERPROFILE\Desktop\Sync_Disk_GoogleDrive.log" @OPTS
@@ -260,4 +264,56 @@ rclone bisync "$env:USERPROFILE\DATA\OneDrive" "D:\DATA\OneDrive" --log-file "$e
 ##### OneDrive-Kunstuni
 ```bash
 rclone bisync "D:\" "OneDrive-Kunstuni:SanDisk" --log-file "$env:USERPROFILE\Desktop\Sync_Disk_Disk_OneDrive-Kunstuni.log" @OPTS
+```
+
+
+
+# Cleaning
+### Linux
+```bash
+find "/run/media/$USER/SanDisk" -depth "(" \
+  -name "._*" -o \
+  -name ".DS_Store" -o \
+  -name "Icon?" -o \
+  -name $'Icon\r' -o \
+  -name "desktop.ini" -o \
+  -name "Thumbs.db" -o \
+  -name '~$*' -o \
+  -name ".tmp.drivetree*" -o \
+  -name ".849C9593*" -o \
+  -path "*/.Trash*" \
+")" -delete
+```
+
+
+### MacOS
+```bash
+find "/Volumes/SanDisk" -depth "(" \
+  -name "._*" -o \
+  -name ".DS_Store" -o \
+  -name "Icon?" -o \
+  -name $'Icon\r' -o \
+  -name "desktop.ini" -o \
+  -name "Thumbs.db" -o \
+  -name '~$*' -o \
+  -name ".tmp.drivetree*" -o \
+  -name ".849C9593*" -o \
+  -path "*/.Trash*" \
+")" -delete
+```
+
+
+### Windows
+```bash
+Get-ChildItem -Path "D:\" -Recurse -Force -ErrorAction SilentlyContinue -Include @(
+  "._*",
+  ".DS_Store",
+  "Icon?",
+  "Icon`r",
+  "desktop.ini",
+  "Thumbs.db",
+  '~$*',
+  ".tmp.drivetree*",
+  ".849C9593*"
+) | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue
 ```
