@@ -1,4 +1,4 @@
-# Package Manager
+# Arch Linux Fix
 ### pacman
 ```bash
 nano /etc/pacman.conf
@@ -13,6 +13,7 @@ Include = /etc/pacman.d/mirrorlist
 ```bash
 pacman -Syyu gthumb  # Refresh all package databases
 ```
+
 
 ### yay
 ```bash
@@ -33,7 +34,7 @@ nano ~/.config/yay/config.json
 
 
 
-# Programs
+# Programs Fix
 ### pacman
 ```bash
 pacman -S fastfetch
@@ -60,6 +61,7 @@ pacman -S libreoffice-fresh
 pacman -S blender
 ```
 
+
 ### yay
 ```bash
 yay -S neofetch
@@ -67,8 +69,8 @@ yay -S google-chrome
 yay -S ddcui                # monitor settings (monitorian)
 ```
 
-### git
-##### peazip
+
+### peazip
 ```bash
 git clone https://aur.archlinux.org/peazip-qt-bin.git
 cd peazip-qt-bin
@@ -80,8 +82,6 @@ rm -rf peazip-qt-bin
 ```
 
 
-
-# Programs Extended
 ### VSCode
 ```bash
 yay -S visual-studio-code-bin
@@ -111,6 +111,7 @@ code --list-extensions --show-versions
 ```bash
 code --uninstall-extension <extension>
 ```
+
 
 ### Unity
 ```bash
@@ -147,23 +148,21 @@ Categories=Development;
 TryExec=unityhub
 MimeType=x-scheme-handler/unityhub;
 ```
-
 ```bash
 desktop-file-install --dir=$HOME/.local/share/applications ~/Desktop/unityhub-scaled.desktop
 update-desktop-database ~/.local/share/applications
 ```
-
 ```bash
 # Original File
 /usr/share/applications/unityhub.desktop
 ```
+
 
 ### Thunderbird
 ##### Linux
 ```bash
 pacman -S thunderbird systray-x-common
 ```
-
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Minimize : Default minimize
@@ -171,7 +170,6 @@ Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Icon     : Minimize to tray
 > Startup  : Start application in tray
 ```
-
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: Thunderbird
@@ -206,7 +204,7 @@ Start the week on        : Monday
 
 
 
-# Programs Drive
+# Drive Fix
 ### GitHub
 ```bash
 pacman -S gnome-keyring     # secret-tool store --label test a b
