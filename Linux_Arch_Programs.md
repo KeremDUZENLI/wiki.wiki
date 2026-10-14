@@ -5,8 +5,6 @@ pacman -S fastfetch
 pacman -S chromium
 pacman -S transmission-gtk  # .torrent
 
-pacman -S gnome-keyring     # secret-tool store --label test a b
-
 pacman -S python            # python --version
 pacman -S python-pip        # pip --version
 pacman -S python-black      # formatter
@@ -31,7 +29,6 @@ pacman -S blender
 ```bash
 yay -S neofetch
 yay -S google-chrome
-yay -S github-desktop-bin
 yay -S ddcui                # monitor settings (monitorian)
 ```
 
@@ -170,4 +167,46 @@ Start the week on        : Monday
 
 3. Open prefs.js
 > user_pref("mail.accountmanager.accounts", "account1,account2,account3")
+```
+
+
+
+# Programs Drive
+### GitHub
+```bash
+pacman -S gnome-keyring     # secret-tool store --label test a b
+```
+```bash
+yay -S github-desktop-bin
+```
+
+
+### GoogleDrive
+```bash
+pacman -S rclone
+```
+
+
+### OneDrive
+```bash
+yay -S onedrive-abraunegg   # ldc | liblphobos
+onedrive --version          # check installation
+onedrive                    # first-time run
+```
+```bash
+nano ~/.config/onedrive/sync_list
+> /FOLDER1/*
+> /FOLDER2/*
+
+nano ~/.config/onedrive/config
+> sync_dir = "$HOME/DATA/OneDrive"
+> threads = "2"
+```
+```bash
+systemctl --user disable onedrive                                          # disable auto-sync
+onedrive --reauth                                                          # re-authenticate
+
+onedrive --resync --sync --download-only --cleanup-local-files --verbose   # download from drive
+onedrive --resync --sync --upload-only --verbose                           # upload local changes
+onedrive --resync --sync --verbose                                         # full two-way resync
 ```
