@@ -61,6 +61,8 @@ e/n/d/r/c/s/q         > q
 ```
 ```bash
 rclone about OneDrive-Unideb:
+```
+```bash
 rclone about OneDrive-Kunstuni:
 ```
 
@@ -334,17 +336,17 @@ rclone sync `
 ### Linux & MacOS
 ##### GoogleDrive
 ```bash
-
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive.log"
 ```
 
 ##### OneDrive-Unideb
 ```bash
-
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Unideb.log"
 ```
 
 ##### OneDrive-Kunstuni
 ```bash
-
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
