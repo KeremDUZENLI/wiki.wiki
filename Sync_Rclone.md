@@ -70,7 +70,7 @@ rclone about OneDrive-Kunstuni:
 ```bash
 cat << 'EOF' >> ~/.zshrc
 # ==============================================================================
-# Rclone Sync Options
+# Rclone Sync Options & Auto-Resync Wrapper
 # ==============================================================================
 OPTS=(
   --progress
@@ -101,6 +101,18 @@ OPTS=(
   --exclude "System Volume Information/**"
 )
 
+rclone() {
+  if [[ "$1" == "bisync" ]]; then
+    mkdir -p "$2"
+    command rclone "$@" || {
+      grep -q "cannot find prior Path1 or Path2 listings" "$5" 2>/dev/null &&
+      command rclone "$@" --resync-mode newer
+    }
+  else
+    command rclone "$@"
+  fi
+}
+
 
 EOF
 ```
@@ -113,7 +125,7 @@ source ~/.zshrc
 New-Item -ItemType Directory -Path (Split-Path $PROFILE) -Force | Out-Null
 @'
 # ==============================================================================
-# Rclone Sync Options
+# Rclone Sync Options & Auto-Resync Wrapper
 # ==============================================================================
 $OPTS = @(
   "--progress",
@@ -141,6 +153,18 @@ $OPTS = @(
   "--exclude", '$RECYCLE.BIN/**',
   "--exclude", "System Volume Information/**"
 )
+
+function rclone {
+  if ($args[0] -eq "bisync") {
+    New-Item -ItemType Directory -Path $args[1] -Force | Out-Null
+    & rclone.exe @args
+    if ($LASTEXITCODE -ne 0 -and (Select-String -Path$args[4] -Pattern "cannot find prior Path1 or Path2 listings" -Quiet -ErrorAction SilentlyContinue)) {
+      & rclone.exe @args --resync-mode newer
+    }
+  } else {
+    & rclone.exe @args
+  }
+}
 '@ | Add-Content -Path $PROFILE
 ```
 ```bash
