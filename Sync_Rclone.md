@@ -175,11 +175,15 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 ```bash
-rclone sync \
+rclone bisync \
   "$HOME/DATA/OneDrive" \
   "OneDrive:DATA/OneDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
+  --log-file "$HOME/Desktop/Sync_OneDrive.log" \
+  --conflict-resolve=newer \
+  --conflict-loser=delete \
+  --resilient \
+  --recover
 ```
 
 
@@ -206,11 +210,15 @@ rclone sync `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 ```bash
-rclone sync `
+rclone bisync `
   "$env:USERPROFILE\DATA\OneDrive" `
   "OneDrive:DATA/OneDrive" `
-  $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
+  @OPTS `
+  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log" `
+  --conflict-resolve=newer `
+  --conflict-loser=delete `
+  --resilient `
+  --recover
 ```
 
 
@@ -299,7 +307,7 @@ rclone sync \
 ### Windows
 ```bash
 rclone sync `
-  "D:\" `
+  "D:/" `
   "OneDrive:" `
   $OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
@@ -370,7 +378,7 @@ find "/Volumes/SanDisk" -depth "(" \
 
 ### Windows
 ```bash
-Get-ChildItem -Path "D:\" -Recurse -Force -ErrorAction SilentlyContinue -Include @(
+Get-ChildItem -Path "D:/" -Recurse -Force -ErrorAction SilentlyContinue -Include @(
   "._*",
   ".DS_Store",
   "Icon?",
