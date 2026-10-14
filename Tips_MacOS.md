@@ -269,6 +269,27 @@ find ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons -name "
 
 
 
+# Drive Fix
+### GitHub Desktop
+```bash
+brew install --cask github
+```
+
+### GoogleDrive
+```bash
+brew install --cask google-drive
+```
+```bash
+ls -ld ~/Library/CloudStorage/*
+```
+
+### OneDrive
+```bash
+https://apps.apple.com/us/app/onedrive/id823766827
+```
+
+
+
 # Cleaning
 ### Uninstaller
 ```bash
