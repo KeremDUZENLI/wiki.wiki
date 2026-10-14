@@ -237,7 +237,7 @@ rclone sync \
 ```bash
 rclone sync \
   "/run/media/$USER/SanDisk" \
-  "OneDrive-Kunstuni:" \
+  "OneDrive:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
@@ -317,7 +317,7 @@ grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive.log"
 Get-Content "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log" | Select-String "Copied", "Deleted", "Renamed"
 ```
 
-##### OneDrive-Unideb
+##### OneDrive
 ```bash
 Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied", "Deleted", "Renamed"
 ```
