@@ -210,3 +210,89 @@ onedrive --resync --sync --download-only --cleanup-local-files --verbose   # dow
 onedrive --resync --sync --upload-only --verbose                           # upload local changes
 onedrive --resync --sync --verbose                                         # full two-way resync
 ```
+
+
+
+# Cleaning
+### Uninstaller
+```bash
+cat << 'EOF' >> ~/.zshrc
+# ==============================================================================
+# Arch Linux Application Uninstaller
+# ==============================================================================
+
+uninstall-app() {
+  local target="$1"
+
+  # Guard clause: require non-empty input
+  if [[ -z "$target" ]]; then
+    echo "[-] Error: Package name required." >&2
+    return 1
+  fi
+
+  echo "[*] Initializing purge sequence for: ${target}"
+
+  # 1. Terminate running process instances
+  killall "${target}" 2>/dev/null || pkill -f "${target}" 2>/dev/null || true
+
+  # 2. System-Level Package Manager Purge
+  if pacman -Qq "$target" >/dev/null 2>&1; then
+    echo "[*] Invoking pacman database state removal (-Rns)..."
+    sudo pacman -Rns "$target"
+  elif command -v yay >/dev/null && yay -Qq "$target" >/dev/null 2>&1; then
+    echo "[*] Invoking AUR database state removal..."
+    yay -Rns "$target"
+  else
+    echo "[!] Warning: '${target}' not found in pacman/AUR. Executing localized artifact purge only."
+  fi
+
+  # 3. Enumerate XDG Base Directory boundaries and legacy dotfiles
+  local config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+  local cache_home="${XDG_CACHE_HOME:-$HOME/.cache}"
+  local data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+  local state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+  local -a targets=(
+    "$config_home/${target}"
+    "$config_home/${target}rc"
+    "$cache_home/${target}"
+    "$data_home/${target}"
+    "$state_home/${target}"
+    "$HOME/.${target}"
+    "$HOME/.${target}rc"
+  )
+
+  # 4. Remove verified artifacts using safe iterator
+  echo "[*] Scanning for orphaned user-space artifacts..."
+  for item in "${targets[@]}"; do
+    if [[ -e "$item" ]]; then
+      echo "  -> Removing: ${item}"
+      /bin/rm -rf "$item"
+    fi
+  done
+
+  echo "[+] Purge completed successfully for: ${target}"
+}
+
+
+EOF
+```
+```bash
+source ~/.zshrc
+```
+
+
+### Uninstall Apps
+```bash
+uninstall-app "Visual Studio Code"
+uninstall-app "/Applications/Slack.app"
+```
+
+
+### Clear Package Manager
+```bash
+sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
+paccache -rk0 -ruk0 && \
+yay -Sc --noconfirm && \
+rm -rf ~/.cache/yay/*
+```
