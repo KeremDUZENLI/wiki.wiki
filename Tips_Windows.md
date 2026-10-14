@@ -343,6 +343,32 @@ Set-ItemProperty -Path $attachPath -Name "ScanWithAntiVirus" -Value 1 -Type DWor
 
 
 
+# Drive Fix
+### GitHub
+```bash
+https://central.github.com/deployments/desktop/desktop/latest/win32
+```
+```bash
+$env:USERPROFILE\GitHub
+```
+
+### GoogleDrive
+```bash
+https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe
+```
+```bash
+# Mirroring --> Streaming
+$env:USERPROFILE\GoogleDrive
+```
+
+### OneDrive
+```bash
+# Dowload All Files
+$env:USERPROFILE\OneDrive - Debreceni Egyetem
+```
+
+
+
 # Cleaning
 ### Clear Package Manager
 ```bash
