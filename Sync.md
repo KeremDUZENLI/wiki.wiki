@@ -103,7 +103,7 @@ $env:USERPROFILE\OneDrive - Debreceni Egyetem
 ```bash
 rclone bisync --resync gdrive:/ $HOME/DATA/GoogleDrive --progress --dry-run   # safe run
 rclone bisync --resync gdrive:/ $HOME/DATA/GoogleDrive --progress             # config modification
-rclone config reconnect gdrive:                                                     # re-authenticate
+rclone config reconnect gdrive:                                               # re-authenticate
 
 rclone sync gdrive:/ $HOME/DATA/GoogleDrive --progress                        # download from drive
 rclone sync $HOME/DATA/GoogleDrive gdrive:/ --progress                        # upload local changes
