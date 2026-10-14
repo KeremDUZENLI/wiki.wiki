@@ -330,6 +330,42 @@ rclone sync `
 
 
 
+# Verify
+### Linux & MacOS
+##### GoogleDrive
+```bash
+
+```
+
+##### OneDrive-Unideb
+```bash
+
+```
+
+##### OneDrive-Kunstuni
+```bash
+
+```
+
+
+### Windows
+##### GoogleDrive
+```bash
+Get-Content "$env:USERPROFILE\Desktop\Sync_Disk_GoogleDrive.log" | Select-String "Copied", "Deleted", "Renamed"
+```
+
+##### OneDrive-Unideb
+```bash
+
+```
+
+##### OneDrive-Kunstuni
+```bash
+
+```
+
+
+
 # Cleaning
 ### Linux
 ```bash
