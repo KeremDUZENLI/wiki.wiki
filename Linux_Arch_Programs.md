@@ -5,6 +5,8 @@ pacman -S fastfetch
 pacman -S chromium
 pacman -S transmission-gtk  # .torrent
 
+pacman -S gnome-keyring     # secret-tool store --label test a b
+
 pacman -S python            # python --version
 pacman -S python-pip        # pip --version
 pacman -S python-black      # formatter
@@ -29,6 +31,7 @@ pacman -S blender
 ```bash
 yay -S neofetch
 yay -S google-chrome
+yay -S github-desktop-bin
 yay -S ddcui                # monitor settings (monitorian)
 ```
 
