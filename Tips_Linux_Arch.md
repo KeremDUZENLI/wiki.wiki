@@ -56,6 +56,9 @@ echo -e "\e[32m[+] Profile backed up successfully.\e[0m"
 
 ##### After Format
 ```bash
+pacman -S thunderbird
+```
+```bash
 pkill -f thunderbird 2>/dev/null
 
 targetDir="$HOME/.thunderbird"
@@ -69,7 +72,7 @@ thunderbird &
 
 ##### Startup Apps
 ```bash
-pacman -S thunderbird systray-x-common
+pacman -S systray-x-common
 ```
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
