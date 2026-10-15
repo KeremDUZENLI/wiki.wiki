@@ -21,6 +21,92 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 
 
 
+# Backup & Restore
+### SSH
+##### Before Format
+```bash
+cp -R ~/.ssh/ /run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh/ 2>/dev/null || true
+```
+
+##### After Format
+```bash
+mkdir -p ~/.ssh
+cp -R /run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh/* ~/.ssh/
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_rsa
+chmod 644 ~/.ssh/id_rsa.pub
+chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
+```
+```bash
+ssh-add ~/.ssh/id_rsa
+```
+
+
+### Thunderbird
+##### Before Format
+```bash
+pkill -f thunderbird 2>/dev/null
+
+backupDir="/run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird"
+mkdir -p "$backupDir"
+cp -r ~/.thunderbird/* "$backupDir/"
+
+echo -e "\e[32m[+] Profile backed up successfully.\e[0m"
+```
+
+##### After Format
+```bash
+pkill -f thunderbird 2>/dev/null
+
+targetDir="$HOME/.thunderbird"
+mkdir -p "$targetDir"
+cp -r /run/media/$USER/SanDisk/Programs/Backup/Thunderbird/* "$targetDir/"
+
+echo -e "\e[32m[+] Thunderbird state restored successfully.\e[0m"
+
+thunderbird &
+```
+
+##### Startup Apps
+```bash
+pacman -S thunderbird systray-x-common
+```
+```bash
+Thunderbird → Add-ons & Themes → Extensions → SysTray-X
+> Minimize : Default minimize
+> Close    : Minimize main to tray, close children
+> Icon     : Minimize to tray
+> Startup  : Start application in tray
+```
+```bash
+Preferences > LXQt Settings > Session Settings > Autostart
+> Name: Thunderbird
+> Command: thunderbird
+> Wait for system tray
+```
+
+##### Other Settings
+```bash
+Thunderbird Start Page   : None
+System Integration       : Minimize Start | No Check
+Account hub              : None
+Date and Time Formatting : Regional settings locale: Turkish (Turkey)
+Start the week on        : Monday
+```
+
+##### Accounts Order
+```bash
+1. Close Thunderbird completely
+
+2. Navigate to your Thunderbird profile folder
+> ~/.thunderbird/<your‑profile>/ | %APPDATA%\Thunderbird\Profiles\<your‑profile>\
+
+3. Open prefs.js
+> user_pref("mail.accountmanager.accounts", "account1,account2,account3")
+```
+
+
+
 # Arch Linux Fix
 ### pacman
 ```bash
@@ -178,51 +264,6 @@ update-desktop-database ~/.local/share/applications
 ```bash
 # Original File
 /usr/share/applications/unityhub.desktop
-```
-
-
-### Thunderbird
-##### Linux
-```bash
-pacman -S thunderbird systray-x-common
-```
-```bash
-Thunderbird → Add-ons & Themes → Extensions → SysTray-X
-> Minimize : Default minimize
-> Close    : Minimize main to tray, close children
-> Icon     : Minimize to tray
-> Startup  : Start application in tray
-```
-```bash
-Preferences > LXQt Settings > Session Settings > Autostart
-> Name: Thunderbird
-> Command: thunderbird
-> Wait for system tray
-```
-
-##### Windows
-```bash
-Simple Startup Minimizer
-```
-
-##### Other Settings
-```bash
-Thunderbird Start Page   : None
-System Integration       : Minimize Start | No Check
-Account hub              : None
-Date and Time Formatting : Regional settings locale: Turkish (Turkey)
-Start the week on        : Monday
-```
-
-##### Accounts Order
-```bash
-1. Close Thunderbird completely
-
-2. Navigate to your Thunderbird profile folder
-> %APPDATA%\Thunderbird\Profiles\<your‑profile>\ | ~/.thunderbird/<your‑profile>/
-
-3. Open prefs.js
-> user_pref("mail.accountmanager.accounts", "account1,account2,account3")
 ```
 
 
