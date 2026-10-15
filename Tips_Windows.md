@@ -1,4 +1,5 @@
-# Rufus
+# Preparation
+### Rufus
 ```bash
 Unchecked : Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0   
 Checked   : Remove requirement for an online Microsoft account   
@@ -10,6 +11,15 @@ Checked   : Disable BitLocker automatic device encryption
 Checked   : QoL improvements (Don't force Copilot, OneDrive, Outlook, Fast Startup, etc.)   
 Unchecked : Use 'Windows CA 2023' signed bootloaders (Requires a compatible target PC)   
 Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562) 
+```
+
+### Apps Installed
+```bash
+Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | 
+    Where-Object { $_.DisplayName } | 
+    Select-Object DisplayName, DisplayVersion, Publisher | 
+    Sort-Object @{Expression={$_.Publisher -notmatch 'Microsoft'}}, DisplayName | 
+    Format-Table -AutoSize
 ```
 
 
