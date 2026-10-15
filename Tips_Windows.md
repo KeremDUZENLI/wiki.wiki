@@ -33,20 +33,12 @@ Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "D:\PROGRAMS\Backup\.ssh" -
 
 ##### After Format
 ```bash
-# 1. Create the .ssh directory in your new user profile
 New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
-
-# 2. Copy the key files from the external SSD
 Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
-
-# 3. Strip inherited permissions from the private key
 icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
-
-# 4. Grant read-only access strictly to the current user
 icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
 ```
 ```bash
-# 5. Windows OpenSSH agent is disabled by default. Enable the daemon, start it, and load your private key into volatile memory
 Set-Service -Name ssh-agent -StartupType Automatic
 Start-Service -Name ssh-agent
 ssh-add "$env:USERPROFILE\.ssh\id_rsa"
@@ -56,35 +48,27 @@ ssh-add "$env:USERPROFILE\.ssh\id_rsa"
 ### Thunderbird
 ##### Before Format
 ```bash
-# 1. Terminate Thunderbird to release SQLite database locks
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
-# 2. Ensure the destination directory exists on the Desktop
 $backupDir = Join-Path $env:USERPROFILE "D:\PROGRAMS\Backup\Thunderbird"
 if (-not (Test-Path $backupDir)) {
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 }
 
-# 3. Execute the backup
 Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
-
 Write-Host "[+] Profile backed up successfully to Desktop." -ForegroundColor Green
 ```
 
 ##### After Format
 ```bash
-# 1. Terminate any running Thunderbird instances
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
-# 2. Ensure the parent destination directory exists
 $targetDir = Join-Path $env:APPDATA "Thunderbird"
 if (-not (Test-Path $targetDir)) {
     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 }
 
-# 3. Synchronize backup artifacts with overwrite enforcement
 Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
-
 Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 
 # 4. Launch Thunderbird
@@ -93,15 +77,11 @@ Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 
 ##### Startup apps
 ```bash
-# 1. Define target executable and startup directory payload
 $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
 $startupPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
-
-# 2. Instantiate the Windows Script Host COM object
 $wshShell = New-Object -ComObject WScript.Shell
-$shortcut = $wshShell.CreateShortcut($startupPath)
 
-# 3. Apply binary parameters and structural constraints
+$shortcut = $wshShell.CreateShortcut($startupPath)
 $shortcut.TargetPath = $targetExe
 $shortcut.WindowStyle = 7
 $shortcut.Save()
