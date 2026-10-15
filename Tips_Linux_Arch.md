@@ -45,6 +45,11 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ```
 
+##### Verify
+```bash
+ssh -T git@github.com   # type "yes"
+```
+
 
 ### Thunderbird
 ##### Before Format
