@@ -28,8 +28,10 @@ Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HK
 ### SSH
 ##### Before Format
 ```bash
-New-Item -ItemType Directory -Path "D:\PROGRAMS\Backup\.ssh" -Force | Out-Null
-Copy-Item -Path "$env:USERPROFILE\.ssh\*" -Destination "D:\PROGRAMS\Backup\.ssh" -Recurse -Force
+$sshBackup = "D:\PROGRAMS\Backup\.ssh"
+if (Test-Path $sshBackup) { Remove-Item $sshBackup -Recurse -Force }
+New-Item -ItemType Directory -Path $sshBackup -Force | Out-Null
+Copy-Item -Path "$env:USERPROFILE\.ssh\*" -Destination $sshBackup -Recurse -Force
 ```
 
 ##### After Format
@@ -50,28 +52,20 @@ ssh-add "$env:USERPROFILE\.ssh\id_rsa"
 ##### Before Format
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-
 $backupDir = "D:\PROGRAMS\Backup\Thunderbird"
-if (-not (Test-Path $backupDir)) {
-    New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-}
+if (Test-Path $backupDir) { Remove-Item $backupDir -Recurse -Force }
+New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
-
-Write-Host "[+] Thunderbird profile backed up successfully." -ForegroundColor Green
 ```
 
 ##### After Format
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-
 $targetDir = "$env:APPDATA\Thunderbird"
 if (-not (Test-Path $targetDir)) {
     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 }
 Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
-
-Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
-
 & "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
@@ -80,13 +74,10 @@ Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
 $startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
 $wshShell = New-Object -ComObject WScript.Shell
-
 $shortcut = $wshShell.CreateShortcut($startupPath)
 $shortcut.TargetPath = $targetExe
 $shortcut.WindowStyle = 7
 $shortcut.Save()
-
-Write-Host "[+] Minimized startup payload deployed successfully." -ForegroundColor Green
 ```
 
 
