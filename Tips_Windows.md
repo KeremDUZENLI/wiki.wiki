@@ -54,7 +54,6 @@ $backupDir = Join-Path $env:USERPROFILE "D:\PROGRAMS\Backup\Thunderbird"
 if (-not (Test-Path $backupDir)) {
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 }
-
 Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
 
 Write-Host "[+] Profile backed up successfully to Desktop." -ForegroundColor Green
@@ -68,7 +67,6 @@ $targetDir = Join-Path $env:APPDATA "Thunderbird"
 if (-not (Test-Path $targetDir)) {
     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 }
-
 Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
 
 Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
@@ -76,7 +74,7 @@ Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 & "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
-##### Startup apps
+##### Startup Apps
 ```bash
 $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
 $startupPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
