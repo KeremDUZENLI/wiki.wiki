@@ -50,13 +50,13 @@ ssh-add "$env:USERPROFILE\.ssh\id_rsa"
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
-$backupDir = Join-Path $env:USERPROFILE "D:\PROGRAMS\Backup\Thunderbird"
+$backupDir = "D:\PROGRAMS\Backup\Thunderbird"
 if (-not (Test-Path $backupDir)) {
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 }
 Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
 
-Write-Host "[+] Profile backed up successfully to Desktop." -ForegroundColor Green
+Write-Host "[+] Thunderbird profile backed up successfully." -ForegroundColor Green
 ```
 
 ##### After Format
