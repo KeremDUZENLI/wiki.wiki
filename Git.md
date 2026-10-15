@@ -46,6 +46,7 @@ git config --global credential.helper "manager"
 git config --global core.fscache true
 git config --global core.symlinks false
 git config --global init.defaultBranch "main"
+git config --global url."git@github.com:".insteadOf "https://github.com/"
 ```
 
 ### MacOS
@@ -60,6 +61,7 @@ git config --global credential.helper osxkeychain
 git config --global core.filemode false
 git config --global core.symlinks true
 git config --global init.defaultBranch main
+git config --global url."git@github.com:".insteadOf "https://github.com/"
 
 echo ".DS_Store" >> ~/.gitignore_global
 echo "._.DS_Store" >> ~/.gitignore_global
@@ -95,25 +97,28 @@ Command Plate > GitLab: Add Account to VS Code
 ---
 
 # SSH KEY MANAGEMENT
-### RSA Key for GitHub
+### RSA
 ```bash
 ssh-keygen -t rsa -b 4096 -C "...@gmail.com"
 cat ~/.ssh/id_rsa.pub
 ```
 
+### ED25519
+```bash
+ssh-keygen -t ed25519 -C "...@gmail.com"
+cat ~/.ssh/id_ed25519.pub
+```
+
+### GitHub Verify
 ```bash
 # github.com/settings/keys --> Create SHA256
-
-git config --global url."git@github.com:".insteadOf "https://github.com/"
 
 ssh -T git@github.com   # type "yes"
 ```
 
-### ED25519 Key for GitLab
+### GitLab Verify
 ```bash
-ssh-keygen -t ed25519 -C "...@gmail.com"
-cd ~/.ssh/
-cat id_ed25519.pub
+# gitlab.com --> Create ed25519
 
 ssh -T git@gitlab.com
 ```
