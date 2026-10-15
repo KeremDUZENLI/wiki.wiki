@@ -109,16 +109,16 @@ ssh-keygen -t ed25519 -C "...@gmail.com"
 cat ~/.ssh/id_ed25519.pub
 ```
 
-### GitHub Verify
+### GitHub
 ```bash
-# github.com/settings/keys --> Create SHA256
+# github.com/settings/keys --> New SSH key
 
 ssh -T git@github.com   # type "yes"
 ```
 
-### GitLab Verify
+### GitLab
 ```bash
-# gitlab.com --> Create ed25519
+# gitlab.com/settings/keys --> New SSH key
 
 ssh -T git@gitlab.com
 ```
