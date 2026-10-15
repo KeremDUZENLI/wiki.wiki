@@ -28,13 +28,14 @@ Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HK
 ### SSH
 ##### Before Format
 ```bash
-Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "D:\PROGRAMS\Backup\.ssh" -Recurse -Force
+New-Item -ItemType Directory -Path "D:\PROGRAMS\Backup\.ssh" -Force | Out-Null
+Copy-Item -Path "$env:USERPROFILE\.ssh\*" -Destination "D:\PROGRAMS\Backup\.ssh" -Recurse -Force
 ```
 
 ##### After Format
 ```bash
 New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
-Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Recurse -Force
 icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
 icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
 ```
@@ -63,7 +64,7 @@ Write-Host "[+] Thunderbird profile backed up successfully." -ForegroundColor Gr
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
-$targetDir = Join-Path $env:APPDATA "Thunderbird"
+$targetDir = "$env:APPDATA\Thunderbird"
 if (-not (Test-Path $targetDir)) {
     New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 }
@@ -77,7 +78,7 @@ Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 ##### Startup Apps
 ```bash
 $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
-$startupPath = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
+$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
 $wshShell = New-Object -ComObject WScript.Shell
 
 $shortcut = $wshShell.CreateShortcut($startupPath)
