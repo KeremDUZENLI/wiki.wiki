@@ -23,7 +23,6 @@ for app in /Applications/*.app; do echo "$(basename "$app" .app): $(defaults rea
 ### SSH
 ##### Before Format
 ```bash
-mkdir -p ~/Desktop/.ssh
 cp -R ~/.ssh/ /Volumes/SanDisk/PROGRAMS/Backup/.ssh/ 2>/dev/null || true
 ```
 
