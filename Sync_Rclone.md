@@ -23,7 +23,7 @@ rclone config
 
 n) New remote
 n/s/q                 > n
-name                  > GoogleDrive
+name                  > GoogleDrive-Aiesec
 Storage               > drive
 client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com
 client_secret         > ****XXXX
@@ -36,7 +36,7 @@ Keep this remote?     > y
 e/n/d/r/c/s/q         > q
 ```
 ```bash
-rclone about GoogleDrive:
+rclone about GoogleDrive-Aiesec:
 ```
 
 ##### OneDrive
@@ -45,7 +45,7 @@ rclone config
 
 n) New remote
 n/s/q                 > n
-name                  > OneDrive
+name                  > OneDrive-Kunstuni
 Storage               > onedrive
 client_id             > 
 client_secret         > 
@@ -60,7 +60,7 @@ Keep this remote?     > y
 e/n/d/r/c/s/q         > q
 ```
 ```bash
-rclone about OneDrive:
+rclone about OneDrive-Kunstuni:
 ```
 
 
@@ -157,7 +157,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 ```bash
 rclone bisync \
   "$HOME/DATA/GoogleDrive" \
-  "GoogleDrive:" \
+  "GoogleDrive-Aiesec:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive.log" \
   --conflict-resolve=newer \
@@ -170,14 +170,14 @@ rclone bisync \
 ```bash
 rclone sync \
   "$HOME/DATA/GoogleDrive" \
-  "OneDrive:DATA/GoogleDrive" \
+  "OneDrive-Kunstuni:DATA/GoogleDrive" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
 ```bash
 rclone bisync \
   "$HOME/DATA/OneDrive" \
-  "OneDrive:DATA/OneDrive" \
+  "OneDrive-Kunstuni:DATA/OneDrive" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log" \
   --conflict-resolve=newer \
@@ -192,7 +192,7 @@ rclone bisync \
 ```bash
 rclone bisync `
   "$env:USERPROFILE\DATA\GoogleDrive" `
-  "GoogleDrive:" `
+  "GoogleDrive-Aiesec:" `
   @OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log" `
   --conflict-resolve=newer `
@@ -205,14 +205,14 @@ rclone bisync `
 ```bash
 rclone sync `
   "$env:USERPROFILE\DATA\GoogleDrive" `
-  "OneDrive:DATA/GoogleDrive" `
+  "OneDrive-Kunstuni:DATA/GoogleDrive" `
   $OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 ```bash
 rclone bisync `
   "$env:USERPROFILE\DATA\OneDrive" `
-  "OneDrive:DATA/OneDrive" `
+  "OneDrive-Kunstuni:DATA/OneDrive" `
   @OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log" `
   --conflict-resolve=newer `
@@ -290,7 +290,7 @@ rclone sync `
 ```bash
 rclone sync \
   "/run/media/$USER/SanDisk" \
-  "OneDrive:" \
+  "OneDrive-Kunstuni:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
@@ -299,7 +299,7 @@ rclone sync \
 ```bash
 rclone sync \
   "/Volumes/SanDisk" \
-  "OneDrive:" \
+  "OneDrive-Kunstuni:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive.log"
 ```
@@ -308,7 +308,7 @@ rclone sync \
 ```bash
 rclone sync `
   "D:/" `
-  "OneDrive:" `
+  "OneDrive-Kunstuni:" `
   $OPTS `
   --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
