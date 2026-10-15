@@ -1,3 +1,26 @@
+# Preparation
+### Apps Installed
+##### Check Packages
+```bash
+pacman -Q           # all packages
+pacman -Qs appname  # check packages
+pacman -Qdt         # not used pacakges
+pacman -Q | wc -l   # total number of packages
+```
+
+##### Check Packages (chronological)
+```bash
+grep '\[ALPM\] installed' /var/log/pacman.log \
+  | awk '{ print $1, $2, $(NF-1) }' \
+  | while read date time pkg; do
+      if pacman -Qq "$pkg" &>/dev/null; then
+        echo "$date $time   $pkg"
+      fi
+    done
+```
+
+
+
 # Arch Linux Fix
 ### pacman
 ```bash
@@ -328,25 +351,4 @@ sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null || true && \
 paccache -rk0 -ruk0 && \
 yay -Sc --noconfirm && \
 rm -rf ~/.cache/yay/*
-```
-
-
-### Installed Packages
-##### Check Packages
-```bash
-pacman -Q           # all packages
-pacman -Qs appname  # check packages
-pacman -Qdt         # not used pacakges
-pacman -Q | wc -l   # total number of packages
-```
-
-##### Check Packages (chronological)
-```bash
-grep '\[ALPM\] installed' /var/log/pacman.log \
-  | awk '{ print $1, $2, $(NF-1) }' \
-  | while read date time pkg; do
-      if pacman -Qq "$pkg" &>/dev/null; then
-        echo "$date $time   $pkg"
-      fi
-    done
 ```
