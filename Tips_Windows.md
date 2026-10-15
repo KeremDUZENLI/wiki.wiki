@@ -18,7 +18,7 @@ Unchecked : Apply SkuSiPolicy.p7b on installation (See KB5042562)
 ### SSH
 ##### Before Format
 ```bash
-Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.ssh" -Recurse -Force
+Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "D:\PROGRAMS\Backup\.ssh" -Recurse -Force
 ```
 
 ##### After Format
@@ -27,7 +27,7 @@ Copy-Item -Path "$env:USERPROFILE\.ssh" -Destination "$env:USERPROFILE\Desktop\.
 New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
 
 # 2. Copy the key files from the external SSD
-Copy-Item -Path "D:\BACKUP\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
+Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Force
 
 # 3. Strip inherited permissions from the private key
 icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
@@ -50,7 +50,7 @@ ssh-add "$env:USERPROFILE\.ssh\id_rsa"
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
 # 2. Ensure the destination directory exists on the Desktop
-$backupDir = Join-Path $env:USERPROFILE "Desktop\Thunderbird"
+$backupDir = Join-Path $env:USERPROFILE "D:\PROGRAMS\Backup\Thunderbird"
 if (-not (Test-Path $backupDir)) {
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
 }
@@ -73,7 +73,7 @@ if (-not (Test-Path $targetDir)) {
 }
 
 # 3. Synchronize backup artifacts with overwrite enforcement
-Copy-Item -Path "D:\BACKUP\Thunderbird\*" -Destination $targetDir -Recurse -Force
+Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
 
 Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 
