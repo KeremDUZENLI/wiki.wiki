@@ -26,6 +26,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 ##### Before Format
 ```bash
 sshBackup="/run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh"
+rm -rf "$sshBackup"
 mkdir -p "$sshBackup"
 cp -R ~/.ssh/* "$sshBackup/"
 ```
@@ -49,12 +50,10 @@ ssh-add ~/.ssh/id_rsa
 ##### Before Format
 ```bash
 pkill -f thunderbird 2>/dev/null
-
 backupDir="/run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird"
+rm -rf "$backupDir"
 mkdir -p "$backupDir"
 cp -r ~/.thunderbird/* "$backupDir/"
-
-echo -e "\e[32m[+] Profile backed up successfully.\e[0m"
 ```
 
 ##### After Format
@@ -63,13 +62,9 @@ pacman -S thunderbird
 ```
 ```bash
 pkill -f thunderbird 2>/dev/null
-
 targetDir="$HOME/.thunderbird"
 mkdir -p "$targetDir"
 cp -r /run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird/* "$targetDir/"
-
-echo -e "\e[32m[+] Thunderbird state restored successfully.\e[0m"
-
 thunderbird --allow-downgrade &
 ```
 
