@@ -24,13 +24,13 @@ for app in /Applications/*.app; do echo "$(basename "$app" .app): $(defaults rea
 ##### Before Format
 ```bash
 mkdir -p ~/Desktop/.ssh
-cp -R ~/.ssh/ /Volumes/SanDisk/Programs/Backup/.ssh/ 2>/dev/null || true
+cp -R ~/.ssh/ /Volumes/SanDisk/PROGRAMS/Backup/.ssh/ 2>/dev/null || true
 ```
 
 ##### After Format
 ```bash
 mkdir -p ~/.ssh
-cp -R /Volumes/SanDisk/Programs/Backup/.ssh/* ~/.ssh/
+cp -R /Volumes/SanDisk/PROGRAMS/Backup/.ssh/* ~/.ssh/
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/id_rsa
 chmod 644 ~/.ssh/id_rsa.pub
