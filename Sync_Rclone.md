@@ -64,11 +64,17 @@ rclone about OneDrive-Kunstuni:
 ```
 
 
-
 ### Options
-##### Linux & MacOS
 ```bash
-cat << 'EOF' >> ~/.zshrc
+# Append to ~/.zshrc or ~/.bashrc
+if [ -f "$HOME/.zshrc" ]; then
+    TARGET_RC="$HOME/.zshrc"
+else
+    TARGET_RC="$HOME/.bashrc"
+fi
+
+# Add the sync options to the file
+cat << 'EOF' >> "$TARGET_RC"
 # ==============================================================================
 # Rclone Sync Options
 # ==============================================================================
@@ -99,44 +105,8 @@ OPTS=(
 
 
 EOF
-```
-```bash
-source ~/.zshrc
-```
 
-##### Windows
-```bash
-New-Item -ItemType Directory -Path (Split-Path $PROFILE) -Force | Out-Null
-@'
-# ==============================================================================
-# Rclone Sync Options
-# ==============================================================================
-$OPTS = @(
-  "--progress",
-  "--log-level=INFO",
-  "--transfers=4",
-  "--checkers=8",
-  "--fast-list",
-  "--modify-window=2s",
-  "--onedrive-chunk-size=100M",
-  "--exclude", "DATA/GitHub/**",
-  "--exclude", "**/._*",
-  "--exclude", ".DS_Store",
-  "--exclude", "Icon?",
-  "--exclude", "Icon`r",
-  "--exclude", ".Trash/**",
-  "--exclude", "desktop.ini",
-  "--exclude", "Thumbs.db",
-  "--exclude", '~$*',
-  "--exclude", ".tmp.drivetree*",
-  "--exclude", ".849C9593*",
-  "--exclude", '$RECYCLE.BIN/**',
-  "--exclude", "System Volume Information/**"
-)
-'@ | Add-Content -Path $PROFILE
-```
-```bash
-. $PROFILE
+source "$TARGET_RC"
 ```
 
 
@@ -152,72 +122,57 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 
 # Internal Disk <--> Cloud
-### Linux & MacOS
-##### GoogleDrive
+### Partial
+##### GoogleDrive-Personal
 ```bash
 rclone bisync \
   "$HOME/DATA/GoogleDrive" \
-  "GoogleDrive-Aiesec:" \
+  "GoogleDrive-Personal:DATA/GoogleDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive.log" \
+  --log-file "$HOME/Desktop/Sync_GoogleDrive-Personal.log" \
   --conflict-resolve=newer \
   --conflict-loser=delete \
   --resilient \
   --recover
 ```
 
-##### OneDrive
-```bash
-rclone sync \
-  "$HOME/DATA/GoogleDrive" \
-  "OneDrive-Kunstuni:DATA/GoogleDrive" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
+##### OneDrive-Unideb
 ```
-```bash
 rclone bisync \
   "$HOME/DATA/OneDrive" \
-  "OneDrive-Kunstuni:DATA/OneDrive" \
+  "OneDrive-Unideb:DATA/OneDrive" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log" \
+  --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log" \
   --conflict-resolve=newer \
   --conflict-loser=delete \
   --resilient \
   --recover
 ```
 
-
-### Windows
-##### GoogleDrive
+### Full
+##### GoogleDrive-Aiesec
 ```bash
-rclone bisync `
-  "$env:USERPROFILE\DATA\GoogleDrive" `
-  "GoogleDrive-Aiesec:" `
-  @OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log" `
-  --conflict-resolve=newer `
-  --conflict-loser=delete `
-  --resilient `
+rclone bisync \
+  "$HOME/DATA" \
+  "GoogleDrive-Aiesec:DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
+  --conflict-resolve=newer \
+  --conflict-loser=delete \
+  --resilient \
   --recover
 ```
 
-##### OneDrive
-```bash
-rclone sync `
-  "$env:USERPROFILE\DATA\GoogleDrive" `
-  "OneDrive-Kunstuni:DATA/GoogleDrive" `
-  $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
+##### OneDrive-Kunstuni
 ```
-```bash
-rclone bisync `
-  "$env:USERPROFILE\DATA\OneDrive" `
-  "OneDrive-Kunstuni:DATA/OneDrive" `
-  @OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log" `
-  --conflict-resolve=newer `
-  --conflict-loser=delete `
-  --resilient `
+rclone bisync \
+  "$HOME/DATA" \
+  "OneDrive-Kunstuni:DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log" \
+  --conflict-resolve=newer \
+  --conflict-loser=delete \
+  --resilient \
   --recover
 ```
 
