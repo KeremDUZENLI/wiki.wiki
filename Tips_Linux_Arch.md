@@ -36,13 +36,13 @@ cp -R ~/.ssh/* "$sshBackup/"
 mkdir -p ~/.ssh
 cp -R /run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh/* ~/.ssh/
 chmod 700 ~/.ssh
-chmod 600 ~/.ssh/id_rsa
-chmod 644 ~/.ssh/id_rsa.pub
+chmod 600 ~/.ssh/id_ed25519
+chmod 644 ~/.ssh/id_ed25519.pub
 chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
 ```
 ```bash
 eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 ```
 
 
