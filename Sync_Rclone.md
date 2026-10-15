@@ -16,54 +16,6 @@ winget install Rclone.Rclone
 ```
 
 
-### Config
-##### GoogleDrive
-```bash
-rclone config
-
-n) New remote
-n/s/q                 > n
-name                  > GoogleDrive-Aiesec
-Storage               > drive
-client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com
-client_secret         > ****XXXX
-scope                 > 1
-service_account_file  > 
-Edit advanced config? > n
-Use web browser?      > y
-Configure Shared Drive> n
-Keep this remote?     > y
-e/n/d/r/c/s/q         > q
-```
-```bash
-rclone about GoogleDrive-Aiesec:
-```
-
-##### OneDrive
-```bash
-rclone config
-
-n) New remote
-n/s/q                 > n
-name                  > OneDrive-Kunstuni
-Storage               > onedrive
-client_id             > 
-client_secret         > 
-region                > 1
-tenant                > 
-Edit advanced config? > n
-Use web browser?      > y
-config_type           > 1
-config_driveid        > 1
-Drive OK?             > y
-Keep this remote?     > y
-e/n/d/r/c/s/q         > q
-```
-```bash
-rclone about OneDrive-Kunstuni:
-```
-
-
 ### Options
 ```bash
 # Append to ~/.zshrc or ~/.bashrc
@@ -117,6 +69,54 @@ rclone config reconnect <DriveName>:   # re-authenticate
 --resync-mode newer                    # cannot find prior listings
 
 --dry-run                              # safe run
+```
+
+
+### Config
+##### GoogleDrive
+```bash
+rclone config
+
+n) New remote
+n/s/q                 > n
+name                  > GoogleDrive-Aiesec
+Storage               > drive
+client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com
+client_secret         > ****XXXX
+scope                 > 1
+service_account_file  > 
+Edit advanced config? > n
+Use web browser?      > y
+Configure Shared Drive> n
+Keep this remote?     > y
+e/n/d/r/c/s/q         > q
+```
+```bash
+rclone about GoogleDrive-Aiesec:
+```
+
+##### OneDrive
+```bash
+rclone config
+
+n) New remote
+n/s/q                 > n
+name                  > OneDrive-Kunstuni
+Storage               > onedrive
+client_id             > 
+client_secret         > 
+region                > 1
+tenant                > 
+Edit advanced config? > n
+Use web browser?      > y
+config_type           > 1
+config_driveid        > 1
+Drive OK?             > y
+Keep this remote?     > y
+e/n/d/r/c/s/q         > q
+```
+```bash
+rclone about OneDrive-Kunstuni:
 ```
 
 
