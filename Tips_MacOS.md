@@ -42,6 +42,11 @@ chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
 ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 ```
 
+##### Verify
+```bash
+ssh -T git@github.com   # type "yes"
+```
+
 
 
 # MacOS Fix
