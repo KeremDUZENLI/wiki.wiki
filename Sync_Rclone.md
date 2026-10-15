@@ -23,7 +23,7 @@ rclone config
 
 n) New remote
 n/s/q                 > n
-name                  > GoogleDrive-Aiesec
+name                  > GoogleDrive-Personal | GoogleDrive-Aiesec
 Storage               > drive
 client_id             > ****.apps.googleusercontent.com   # https://console.cloud.google.com
 client_secret         > ****XXXX
@@ -36,6 +36,7 @@ Keep this remote?     > y
 e/n/d/r/c/s/q         > q
 ```
 ```bash
+rclone about GoogleDrive-Personal:
 rclone about GoogleDrive-Aiesec:
 ```
 
@@ -45,7 +46,7 @@ rclone config
 
 n) New remote
 n/s/q                 > n
-name                  > OneDrive-Kunstuni
+name                  > OneDrive-Unideb | OneDrive-Kunstuni
 Storage               > onedrive
 client_id             > 
 client_secret         > 
@@ -60,6 +61,7 @@ Keep this remote?     > y
 e/n/d/r/c/s/q         > q
 ```
 ```bash
+rclone about OneDrive-Unideb:
 rclone about OneDrive-Kunstuni:
 ```
 
@@ -127,7 +129,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 ```bash
 rclone bisync \
   "$HOME/DATA/GoogleDrive" \
-  "GoogleDrive-Personal:DATA/GoogleDrive" \
+  "GoogleDrive-Personal:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Personal.log" \
   --conflict-resolve=newer \
@@ -140,7 +142,7 @@ rclone bisync \
 ```
 rclone bisync \
   "$HOME/DATA/OneDrive" \
-  "OneDrive-Unideb:DATA/OneDrive" \
+  "OneDrive-Unideb:" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log" \
   --conflict-resolve=newer \
@@ -152,28 +154,20 @@ rclone bisync \
 ### Full
 ##### GoogleDrive-Aiesec
 ```bash
-rclone bisync \
+rclone sync \
   "$HOME/DATA" \
   "GoogleDrive-Aiesec:DATA" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
 ```
 
 ##### OneDrive-Kunstuni
 ```
-rclone bisync \
+rclone sync \
   "$HOME/DATA" \
   "OneDrive-Kunstuni:DATA" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
 ```
 
 
