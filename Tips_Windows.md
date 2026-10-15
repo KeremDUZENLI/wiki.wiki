@@ -56,6 +56,7 @@ if (-not (Test-Path $backupDir)) {
 }
 
 Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
+
 Write-Host "[+] Profile backed up successfully to Desktop." -ForegroundColor Green
 ```
 
@@ -69,9 +70,9 @@ if (-not (Test-Path $targetDir)) {
 }
 
 Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
+
 Write-Host "[+] Thunderbird state restored successfully." -ForegroundColor Green
 
-# 4. Launch Thunderbird
 & "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
