@@ -25,7 +25,9 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 ### SSH
 ##### Before Format
 ```bash
-cp -R ~/.ssh/ /run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh/ 2>/dev/null || true
+sshBackup="/run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh"
+mkdir -p "$sshBackup"
+cp -R ~/.ssh/* "$sshBackup/"
 ```
 
 ##### After Format
@@ -38,6 +40,7 @@ chmod 644 ~/.ssh/id_rsa.pub
 chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
 ```
 ```bash
+eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 
@@ -63,16 +66,16 @@ pkill -f thunderbird 2>/dev/null
 
 targetDir="$HOME/.thunderbird"
 mkdir -p "$targetDir"
-cp -r /run/media/$USER/SanDisk/Programs/Backup/Thunderbird/* "$targetDir/"
+cp -r /run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird/* "$targetDir/"
 
 echo -e "\e[32m[+] Thunderbird state restored successfully.\e[0m"
 
-thunderbird &
+thunderbird --allow-downgrade &
 ```
 
 ##### Startup Apps
 ```bash
-pacman -S systray-x-common
+yay -S systray-x-common
 ```
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
