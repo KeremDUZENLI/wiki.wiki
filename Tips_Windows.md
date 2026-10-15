@@ -38,13 +38,13 @@ Copy-Item -Path "$env:USERPROFILE\.ssh\*" -Destination $sshBackup -Recurse -Forc
 ```bash
 New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
 Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Recurse -Force
-icacls "$env:USERPROFILE\.ssh\id_rsa" /inheritance:r
-icacls "$env:USERPROFILE\.ssh\id_rsa" /grant:r "$($env:USERNAME):(R)"
+icacls "$env:USERPROFILE\.ssh\id_ed25519" /inheritance:r
+icacls "$env:USERPROFILE\.ssh\id_ed25519" /grant:r "$($env:USERNAME):(R)"
 ```
 ```bash
 Set-Service -Name ssh-agent -StartupType Automatic
 Start-Service -Name ssh-agent
-ssh-add "$env:USERPROFILE\.ssh\id_rsa"
+ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
 ```
 
 
