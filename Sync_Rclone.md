@@ -328,9 +328,11 @@ Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied
 
 
 # Cleaning
-### Linux
+### Metadata Cleaner
 ```bash
-find "/run/media/$USER/SanDisk" -depth "(" \
+# Run in target folder
+
+find . -depth "(" \
   -name "._*" -o \
   -name ".DS_Store" -o \
   -name "Icon?" -o \
@@ -345,34 +347,56 @@ find "/run/media/$USER/SanDisk" -depth "(" \
 ```
 
 
-### MacOS
+### GitHub Cleaner
 ```bash
-find "/Volumes/SanDisk" -depth "(" \
-  -name "._*" -o \
-  -name ".DS_Store" -o \
-  -name "Icon?" -o \
-  -name $'Icon\r' -o \
-  -name "desktop.ini" -o \
-  -name "Thumbs.db" -o \
-  -name '~$*' -o \
-  -name ".tmp.drivetree*" -o \
-  -name ".849C9593*" -o \
-  -path "*/.Trash*" \
-")" -delete
-```
+targetDir="$HOME/GitHub"
 
+# 1. Calculate stats BEFORE cleaning
+sizeBefore=$(du -sh "$targetDir" | cut -f1)
+foldersBefore=$(find "$targetDir" -mindepth 1 -type d | wc -l | tr -d ' ')
+filesBefore=$(find "$targetDir" -type f | wc -l | tr -d ' ')
 
-### Windows
-```bash
-Get-ChildItem -Path "D:/" -Recurse -Force -ErrorAction SilentlyContinue -Include @(
-  "._*",
-  ".DS_Store",
-  "Icon?",
-  "Icon`r",
-  "desktop.ini",
-  "Thumbs.db",
-  '~$*',
-  ".tmp.drivetree*",
-  ".849C9593*"
-) | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue
+echo "Cleaning GitHub cache bloat..."
+
+# 2. Prune build directories and compiler artifacts
+find "$targetDir" -mindepth 2 "(" \
+  -type d "(" \
+    -name "Obj" -o \
+    -name "Temp" -o \
+    -name "build" -o \
+    -name "dist" -o \
+    -name "venv" -o \
+    -name ".venv" -o \
+    -name "__pycache__" -o \
+    -name ".pytest_cache" -o \
+    -name ".ipynb_checkpoints" -o \
+    -name "Downloads" -o \
+    -name "node_modules" -o \
+    -name "Library" -o \
+    -name "Logs" -o \
+    -name "UserSettings" -o \
+    -name ".vscode" \
+  ")" -prune -exec rm -rf {} + -o \
+  -type f "(" \
+    -name "*.csproj" -o \
+    -name "*.sln" -o \
+    -name "*.slnx" -o \
+    -name ".DS_Store" -o \
+    -name "._*" -o \
+    -name "Thumbs.db" -o \
+    -name "desktop.ini" \
+  ")" -exec rm -f {} + \
+")"
+
+# 3. Calculate stats AFTER cleaning
+sizeAfter=$(du -sh "$targetDir" | cut -f1)
+foldersAfter=$(find "$targetDir" -mindepth 1 -type d | wc -l | tr -d ' ')
+filesAfter=$(find "$targetDir" -type f | wc -l | tr -d ' ')
+
+# 4. Display clean summary
+echo ""
+echo "================ CLEANUP SUMMARY ================"
+echo "Beginning : $sizeBefore | $foldersBefore Folders | $filesBefore Files"
+echo "End       : $sizeAfter | $foldersAfter Folders | $filesAfter Files"
+echo "================================================="
 ```
