@@ -386,7 +386,7 @@ $env:USERPROFILE\GoogleDrive
 
 ### OneDrive
 ```bash
-# Dowload All Files
+# Download All Files
 $env:USERPROFILE\OneDrive - Debreceni Egyetem
 ```
 
