@@ -139,8 +139,6 @@ OPTS=(
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 )
-
-
 EOF
 
 source "$TARGET_RC"
