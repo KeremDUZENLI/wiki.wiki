@@ -147,9 +147,7 @@ source "$TARGET_RC"
 ### Errors
 ```bash
 rclone config reconnect <DriveName>:   # re-authenticate
-
 --resync-mode newer                    # cannot find prior listings
-
 --dry-run                              # safe run
 ```
 
@@ -158,9 +156,12 @@ rclone config reconnect <DriveName>:   # re-authenticate
 # Internal HD -> Cloud
 ### GoogleDrive-Aiesec
 ```bash
+dirLocal="$HOME/DATA"
+dirRemote="GoogleDrive-Aiesec:DATA"
+
 rclone bisync \
-  "$HOME/DATA" \
-  "GoogleDrive-Aiesec:DATA" \
+  "$dirLocal" \
+  "$dirRemote" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
   --conflict-resolve=newer \
@@ -169,13 +170,17 @@ rclone bisync \
   --recover
 ```
 
+
 ### OneDrive-Kunstuni
 ```
+dirFrom="$HOME/DATA"
+dirTo="OneDrive-Kunstuni:DATA"
+
 rclone sync \
-  "$HOME/DATA" \
-  "OneDrive-Kunstuni:DATA" \
+  "$dirFrom" \
+  "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log" \
+  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -183,24 +188,55 @@ rclone sync \
 # External HD -> Cloud
 ### GoogleDrive-Aiesec
 ```bash
-rclone bisync \
-  "$HOME/DATA" \
-  "GoogleDrive-Aiesec:DATA" \
+dirFrom_Linux="/run/media/$USER/SanDisk/DATA"
+dirFrom_MacOS="/Volumes/SanDisk/DATA"
+dirFrom_Windows="D:/DATA"
+dirTo="GoogleDrive-Aiesec:DATA"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
+  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
+
 
 ### OneDrive-Kunstuni
 ```
+dirFrom_Linux="/run/media/$USER/SanDisk/DATA"
+dirFrom_MacOS="/Volumes/SanDisk/DATA"
+dirFrom_Windows="D:/DATA"
+dirTo="OneDrive-Kunstuni:DATA"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
 rclone sync \
-  "$HOME/DATA" \
-  "OneDrive-Kunstuni:DATA" \
+  "$dirFrom" \
+  "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log" \
+  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -213,7 +249,6 @@ dirTo_MacOS="/Volumes/SanDisk/DATA"
 dirTo_Windows="D:/DATA"
 
 os_name="$(uname -s)"
-
 if [ "$os_name" = "Linux" ]; then
     dirTo="$dirTo_Linux"
 elif [ "$os_name" = "Darwin" ]; then
