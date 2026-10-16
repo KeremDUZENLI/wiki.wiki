@@ -1,23 +1,20 @@
 # Setup
 ### Install
-##### Linux
 ```bash
+# Linux
 pacman -S rclone
-```
 
-##### MacOS
-```bash
+# MacOS
 brew install rclone
-```
 
-##### Windows
-```bash
+# Windows
 winget install Rclone.Rclone
 ```
 
 
-### Config
-##### GoogleDrive
+
+# Config
+### GoogleDrive
 ```bash
 # Google Cloud API Credential Create
 https://console.cloud.google.com
@@ -77,7 +74,8 @@ rclone about GoogleDrive-Personal:
 rclone about GoogleDrive-Aiesec:
 ```
 
-##### OneDrive
+
+### OneDrive
 ```bash
 rclone config
 
