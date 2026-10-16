@@ -53,6 +53,83 @@ ssh -T git@github.com   # type "yes"
 ```
 
 
+### GitHub
+##### Before Format
+```bash
+$TargetDir = "$HOME\GitHub"
+
+if (-not (Test-Path $TargetDir)) {
+    Write-Host "Directory $TargetDir does not exist." -ForegroundColor Red
+    exit
+}
+
+# 1. Calculate stats BEFORE cleaning
+$BeforeFiles = Get-ChildItem $TargetDir -Recurse -File -Force -ErrorAction SilentlyContinue
+$BeforeFolders = Get-ChildItem $TargetDir -Recurse -Directory -Force -ErrorAction SilentlyContinue
+$BeforeSize = ($BeforeFiles | Measure-Object -Property Length -Sum).Sum
+
+[Math]::Round($BeforeSize / 1GB, 2) | ForEach-Object { 
+    Write-Host "Beginning : $_ GB | $($BeforeFolders.Count) Folders | $($BeforeFiles.Count) Files" -ForegroundColor Yellow 
+}
+
+# 2. Define exact items to delete (Precise & Clean)
+$TargetNames = @(
+    "Obj",                  # Object build files
+    "Temp",                 # Temporary compiler files
+    "build",                # Python build directory
+    "dist",                 # Python distribution directory
+    "venv",                 # Python virtual environment
+    ".venv",                # Python virtual environment
+    "__pycache__",          # Python bytecode cache
+    ".pytest_cache",        # Pytest test cache
+    ".ipynb_checkpoints",   # Jupyter Notebook checkpoints
+    "Downloads",            # Jupyter Notebook downloads subfolder
+    "node_modules",         # JavaScript/Node packages
+    "Library",              # Unity cache
+    "Logs",                 # Unity/App logs
+    "UserSettings"          # Unity editor layout state
+)
+
+$TargetExtensions = @("*.csproj", "*.sln", "*.slnx", ".DS_Store", "._*", "Thumbs.db", "desktop.ini")
+
+Write-Host "Cleaning GitHub cache bloat..." -ForegroundColor Cyan
+
+$DirInfo = New-Object System.IO.DirectoryInfo($TargetDir)
+
+foreach ($RepoDir in $DirInfo.EnumerateDirectories()) {
+    $RepoDir.EnumerateFileSystemInfos("*", [System.IO.SearchOption]::AllDirectories) | 
+        Where-Object {
+            $item = $_
+            $isDir = ($item.Attributes -match 'Directory')
+            
+            $matchDir = $isDir -and ($TargetNames -contains $item.Name)
+            $matchFile = (-not $isDir) -and ($TargetExtensions | Where-Object { $item.Name -like $_ })
+            
+            $matchDir -or $matchFile
+        } | ForEach-Object {
+            try {
+                Remove-Item -Path $_.FullName -Recurse -Force -ErrorAction Stop
+            } catch {
+                # Skip locked files safely
+            }
+        }
+}
+
+# 3. Calculate stats AFTER cleaning
+$AfterFiles = Get-ChildItem $TargetDir -Recurse -File -Force -ErrorAction SilentlyContinue
+$AfterFolders = Get-ChildItem $TargetDir -Recurse -Directory -Force -ErrorAction SilentlyContinue
+$AfterSize = ($AfterFiles | Measure-Object -Property Length -Sum).Sum
+
+[Math]::Round($AfterSize / 1GB, 2) | ForEach-Object { 
+    Write-Host "End       : $_ GB | $($AfterFolders.Count) Folders | $($AfterFiles.Count) Files" -ForegroundColor Green 
+}
+```
+
+##### After Format
+```bash
+```
+
+
 ### Thunderbird
 ##### Before Format
 ```bash
