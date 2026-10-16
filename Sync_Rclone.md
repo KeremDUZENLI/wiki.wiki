@@ -182,7 +182,6 @@ rclone sync \
 
 
 # External HD -> Cloud
-```bash
 ### GoogleDrive-Aiesec
 ```bash
 rclone bisync \
