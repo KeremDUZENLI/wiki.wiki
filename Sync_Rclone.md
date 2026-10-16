@@ -156,45 +156,47 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 
 
-# Internal Disk <--> Cloud
-### Partial
-##### GoogleDrive-Personal
+# Internal HD -> Cloud
+### GoogleDrive-Aiesec
 ```bash
 rclone bisync \
-  "$HOME/DATA/GoogleDrive" \
-  "GoogleDrive-Personal:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive-Personal.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
-```
-
-##### OneDrive-Unideb
-```
-rclone bisync \
-  "$HOME/DATA/OneDrive" \
-  "OneDrive-Unideb:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Unideb.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
-```
-
-### Full
-##### GoogleDrive-Aiesec
-```bash
-rclone sync \
   "$HOME/DATA" \
   "GoogleDrive-Aiesec:DATA" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
+  --conflict-resolve=newer \
+  --conflict-loser=delete \
+  --resilient \
+  --recover
 ```
 
-##### OneDrive-Kunstuni
+### OneDrive-Kunstuni
+```
+rclone sync \
+  "$HOME/DATA" \
+  "OneDrive-Kunstuni:DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log" \
+```
+
+
+
+# External HD -> Cloud
+```bash
+### GoogleDrive-Aiesec
+```bash
+rclone bisync \
+  "$HOME/DATA" \
+  "GoogleDrive-Aiesec:DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
+  --conflict-resolve=newer \
+  --conflict-loser=delete \
+  --resilient \
+  --recover
+```
+
+### OneDrive-Kunstuni
 ```
 rclone sync \
   "$HOME/DATA" \
@@ -230,36 +232,6 @@ rclone sync \
   "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_SanDisk.log"
-```
-
-
-
-# External Disk --> Cloud
-### Linux
-```bash
-rclone sync \
-  "/run/media/$USER/SanDisk" \
-  "OneDrive-Kunstuni:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
-
-### MacOS
-```bash
-rclone sync \
-  "/Volumes/SanDisk" \
-  "OneDrive-Kunstuni:" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
-
-### Windows
-```bash
-rclone sync `
-  "D:/" `
-  "OneDrive-Kunstuni:" `
-  $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
 ```
 
 
