@@ -156,12 +156,12 @@ rclone config reconnect <DriveName>:   # re-authenticate
 # Internal HD -> Cloud
 ### GoogleDrive-Aiesec
 ```bash
-dirLocal="$HOME/DATA"
-dirRemote="GoogleDrive-Aiesec:DATA"
+dirFrom="$HOME/DATA"
+dirTo="GoogleDrive-Aiesec:DATA"
 
 rclone bisync \
-  "$dirLocal" \
-  "$dirRemote" \
+  "$dirFrom" \
+  "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
   --conflict-resolve=newer \
