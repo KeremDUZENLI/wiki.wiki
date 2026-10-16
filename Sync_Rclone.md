@@ -331,11 +331,9 @@ Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied
 ### Metadata Cleaner
 ```bash
 # Run in target folder
-
 find . -depth "(" \
   -name "._*" -o \
   -name ".DS_Store" -o \
-  -name "Icon?" -o \
   -name $'Icon\r' -o \
   -name "desktop.ini" -o \
   -name "Thumbs.db" -o \
