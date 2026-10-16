@@ -129,7 +129,6 @@ OPTS=(
   --exclude="Thumbs.db"
   --exclude='~$*'
   --exclude="**/._*"
-  --exclude="Icon?"
   --exclude=$'Icon\r'
   --exclude=".DS_Store"
   --exclude=".Trash/**"
@@ -331,12 +330,12 @@ Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied
 ```bash
 # Run in target folder
 find . -depth "(" \
-  -name "._*" -o \
-  -name ".DS_Store" -o \
-  -name $'Icon\r' -o \
   -name "desktop.ini" -o \
   -name "Thumbs.db" -o \
   -name '~$*' -o \
+  -name "._*" -o \
+  -name ".DS_Store" -o \
+  -name $'Icon\r' -o \
   -name ".tmp.drivetree*" -o \
   -name ".849C9593*" -o \
   -path "*/.Trash*" \
