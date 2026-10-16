@@ -28,18 +28,24 @@ Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HK
 ### SSH
 ##### Before Format
 ```bash
-$sshBackup = "D:\PROGRAMS\Backup\.ssh"
-if (Test-Path $sshBackup) { Remove-Item $sshBackup -Recurse -Force }
-New-Item -ItemType Directory -Path $sshBackup -Force | Out-Null
-Copy-Item -Path "$env:USERPROFILE\.ssh\*" -Destination $sshBackup -Recurse -Force
+$dirFrom = "$env:USERPROFILE\.ssh"
+$dirTo   = "D:\PROGRAMS\Backup\.ssh"
+
+if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
+New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
+Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
 ```
 
 ##### After Format
 ```bash
-New-Item -Path "$env:USERPROFILE\.ssh" -ItemType Directory -Force
-Copy-Item -Path "D:\PROGRAMS\Backup\.ssh\*" -Destination "$env:USERPROFILE\.ssh\" -Recurse -Force
-icacls "$env:USERPROFILE\.ssh\id_ed25519" /inheritance:r
-icacls "$env:USERPROFILE\.ssh\id_ed25519" /grant:r "$($env:USERNAME):(R)"
+$dirFrom = "D:\PROGRAMS\Backup\.ssh"
+$dirTo   = "$env:USERPROFILE\.ssh"
+
+if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
+Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
+
+icacls "$dirTo\id_ed25519" /inheritance:r
+icacls "$dirTo\id_ed25519" /grant:r "$($env:USERNAME):(R)"
 ```
 ```bash
 Set-Service -Name ssh-agent -StartupType Automatic
@@ -56,90 +62,26 @@ ssh -T git@github.com   # type "yes"
 ### GitHub
 ##### Before Format
 ```bash
-function GitHub-Cleanup {
-    $TargetDir = "$HOME\GitHub"
+$dirFrom = "$env:USERPROFILE\GitHub"
+$dirTo   = "D:\PROGRAMS\Backup\GitHub"
 
-    if (-not (Test-Path $TargetDir)) {
-        Write-Host "Directory $TargetDir does not exist." -ForegroundColor Red
-        return
-    }
-
-    Write-Host "Analyzing files... (This may take a moment)" -ForegroundColor Cyan
-
-    # 1. Calculate stats BEFORE cleaning
-    $BeforeFiles = Get-ChildItem $TargetDir -Recurse -File -Force -ErrorAction SilentlyContinue
-    $BeforeFolders = Get-ChildItem $TargetDir -Recurse -Directory -Force -ErrorAction SilentlyContinue
-    $BeforeSize = ($BeforeFiles | Measure-Object -Property Length -Sum).Sum
-
-    $GBBefore = [Math]::Round($BeforeSize / 1GB, 2)
-    $FolderCountBefore = @($BeforeFolders).Count
-    $FileCountBefore = @($BeforeFiles).Count
-
-    # 2. Define exact items to delete
-    $TargetNames = @(
-        "Obj",                  # Object build files
-        "Temp",                 # Temporary compiler files
-        "build",                # Python build directory
-        "dist",                 # Python distribution directory
-        "venv",                 # Python virtual environment
-        ".venv",                # Python virtual environment
-        "__pycache__",          # Python bytecode cache
-        ".pytest_cache",        # Pytest test cache
-        ".ipynb_checkpoints",   # Jupyter Notebook checkpoints
-        "Downloads",            # Jupyter Notebook downloads subfolder
-        "node_modules",         # JavaScript/Node packages
-        "Library",              # Unity cache
-        "Logs",                 # Unity/App logs
-        "UserSettings"          # Unity editor layout state
-    )
-
-    $TargetExtensions = @("*.csproj", "*.sln", "*.slnx", ".DS_Store", "._*", "Thumbs.db", "desktop.ini")
-
-    Write-Host "Cleaning GitHub cache bloat..." -ForegroundColor Cyan
-
-    $DirInfo = New-Object System.IO.DirectoryInfo($TargetDir)
-
-    foreach ($RepoDir in $DirInfo.EnumerateDirectories()) {
-        $RepoDir.EnumerateFileSystemInfos("*", [System.IO.SearchOption]::AllDirectories) | 
-            Where-Object {
-                $item = $_
-                $isDir = ($item.Attributes -match 'Directory')
-                
-                $matchDir = $isDir -and ($TargetNames -contains $item.Name)
-                $matchFile = (-not $isDir) -and ($TargetExtensions | Where-Object { $item.Name -like $_ })
-                
-                $matchDir -or $matchFile
-            } | ForEach-Object {
-                try {
-                    Remove-Item -Path $_.FullName -Recurse -Force -ErrorAction Stop
-                } catch {
-                    # Skip locked files safely
-                }
-            }
-    }
-
-    # 3. Calculate stats AFTER cleaning
-    $AfterFiles = Get-ChildItem $TargetDir -Recurse -File -Force -ErrorAction SilentlyContinue
-    $AfterFolders = Get-ChildItem $TargetDir -Recurse -Directory -Force -ErrorAction SilentlyContinue
-    $AfterSize = ($AfterFiles | Measure-Object -Property Length -Sum).Sum
-
-    $GBAfter = [Math]::Round($AfterSize / 1GB, 2)
-    $FolderCountAfter = @($AfterFolders).Count
-    $FileCountAfter = @($AfterFiles).Count
-
-    # 4. Final Output Results
-    Write-Host "`n================ CLEANUP SUMMARY ================" -ForegroundColor Cyan
-    Write-Host "Beginning : $GBBefore GB | $FolderCountBefore Folders | $FileCountBefore Files" -ForegroundColor Yellow
-    Write-Host "End       : $GBAfter GB | $FolderCountAfter Folders | $FileCountAfter Files" -ForegroundColor Green
-    Write-Host "=================================================" -ForegroundColor Cyan
-}
-```
-```bash
-GitHub-Cleanup
+if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
+robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
 ```
 
 ##### After Format
 ```bash
+$dirFrom = "D:\PROGRAMS\Backup\GitHub"
+$dirTo   = "$env:USERPROFILE\GitHub"
+
+if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
+robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
+```
+
+##### Verify
+```bash
+git config --global --add safe.directory "*"
+git -C "$env:USERPROFILE\GitHub\wiki" status
 ```
 
 
@@ -147,20 +89,25 @@ GitHub-Cleanup
 ##### Before Format
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-$backupDir = "D:\PROGRAMS\Backup\Thunderbird"
-if (Test-Path $backupDir) { Remove-Item $backupDir -Recurse -Force }
-New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-Copy-Item -Path "$env:APPDATA\Thunderbird\*" -Destination $backupDir -Recurse -Force
+
+$dirFrom = "$env:APPDATA\Thunderbird"
+$dirTo   = "D:\PROGRAMS\Backup\Thunderbird"
+
+if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
+New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
+Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
 ```
 
 ##### After Format
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-$targetDir = "$env:APPDATA\Thunderbird"
-if (-not (Test-Path $targetDir)) {
-    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
-}
-Copy-Item -Path "D:\PROGRAMS\Backup\Thunderbird\*" -Destination $targetDir -Recurse -Force
+
+$dirFrom = "D:\PROGRAMS\Backup\Thunderbird"
+$dirTo   = "$env:APPDATA\Thunderbird"
+
+if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
+Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
+
 & "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
 ```
 
