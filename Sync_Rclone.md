@@ -152,7 +152,7 @@ source "$TARGET_RC"
 ### Errors
 ```bash
 rclone config reconnect <DriveName>:   # re-authenticate
---resync-mode newer                    # cannot find prior listings
+--resync --resync-mode=newer           # cannot find prior listings
 --dry-run                              # safe run
 ```
 
@@ -177,7 +177,7 @@ rclone bisync \
 
 
 ### OneDrive-Kunstuni
-```
+```bash
 dirFrom="$HOME/DATA"
 dirTo="OneDrive-Kunstuni:DATA"
 
