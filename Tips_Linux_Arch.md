@@ -51,6 +51,32 @@ ssh -T git@github.com   # type "yes"
 ```
 
 
+### GitHub
+##### Before Format
+```bash
+dirFrom="$HOME/GitHub"
+dirTo="/run/media/$USER/SanDisk/PROGRAMS/Backup/GitHub"
+
+mkdir -p "$dirTo"
+rsync -aP --delete "$dirFrom/" "$dirTo/"
+```
+
+##### After Format
+```bash
+dirFrom="/run/media/$USER/SanDisk/PROGRAMS/Backup/GitHub"
+dirTo="$HOME/GitHub"
+
+mkdir -p "$dirTo"
+rsync -aP --delete "$dirFrom/" "$dirTo/"
+```
+
+##### Verify
+```bash
+git config --global --add safe.directory "*"
+git -C "$HOME/GitHub/wiki" status
+```
+
+
 ### Thunderbird
 ##### Before Format
 ```bash
