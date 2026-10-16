@@ -206,63 +206,30 @@ rclone sync \
 
 
 # Internal Disk --> External Disk
-### Linux
-##### GoogleDrive
 ```bash
+dirFrom="$HOME/DATA"
+dirTo_Linux="/run/media/$USER/SanDisk/DATA"
+dirTo_MacOS="/Volumes/SanDisk/DATA"
+dirTo_Windows="D:/DATA"
+
+os_name="$(uname -s)"
+
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
 rclone sync \
-  "$HOME/DATA/GoogleDrive" \
-  "/run/media/$USER/SanDisk/DATA/GoogleDrive" \
+  "$dirFrom" \
+  "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive.log"
-```
-
-##### OneDrive
-```bash
-rclone sync \
-  "$HOME/DATA/OneDrive" \
-  "/run/media/$USER/SanDisk/DATA/OneDrive" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
-
-
-### MacOS
-##### GoogleDrive
-```bash
-rclone sync \
-  "$HOME/DATA/GoogleDrive" \
-  "/Volumes/SanDisk/DATA/GoogleDrive" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive.log"
-```
-
-##### OneDrive
-```bash
-rclone sync \
-  "$HOME/DATA/OneDrive" \
-  "/Volumes/SanDisk/DATA/OneDrive" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive.log"
-```
-
-
-### Windows
-##### GoogleDrive
-```bash
-rclone sync `
-  "$env:USERPROFILE\DATA\GoogleDrive" `
-  "D:\DATA\GoogleDrive" `
-  $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log"
-```
-
-##### OneDrive
-```bash
-rclone sync `
-  "$env:USERPROFILE\DATA\OneDrive" `
-  "D:\DATA\OneDrive" `
-  $OPTS `
-  --log-file "$env:USERPROFILE\Desktop\Sync_OneDrive.log"
+  --log-file "$HOME/Desktop/Sync_SanDisk.log"
 ```
 
 
