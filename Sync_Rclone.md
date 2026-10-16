@@ -19,6 +19,7 @@ winget install Rclone.Rclone
 ### Config
 ##### GoogleDrive
 ```bash
+# Google Cloud API Credential Create
 https://console.cloud.google.com
 
 Level_1-Project  : ☰ > IAM & Admin > Settings
@@ -50,6 +51,9 @@ Level_3-Client : ☰ > APIs & Services > Credentials
   └── Additional information (visible in full screen)
     └── Client ID
     └── Client secret
+
+# Google Drive API Enable
+https://console.developers.google.com/apis/api/drive.googleapis.com/overview?project=430144072377
 ```
 ```bash
 rclone config
