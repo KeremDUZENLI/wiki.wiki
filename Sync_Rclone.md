@@ -265,27 +265,8 @@ rclone sync `
 
 
 # Verify
-### Linux & MacOS
-##### GoogleDrive
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive.log"
-```
-
-##### OneDrive
-```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive.log"
-```
-
-
-### Windows
-##### GoogleDrive
-```bash
-Get-Content "$env:USERPROFILE\Desktop\Sync_GoogleDrive.log" | Select-String "Copied", "Deleted", "Renamed"
-```
-
-##### OneDrive
-```bash
-Get-Content "$env:USERPROFILE\Desktop\Sync_OneDrive.log" | Select-String "Copied", "Deleted", "Renamed"
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_<DriveName>.log"
 ```
 
 
