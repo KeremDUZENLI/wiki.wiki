@@ -205,7 +205,7 @@ rclone sync \
 
 
 
-# Internal Disk --> External Disk
+# Internal Disk -> External Disk
 ```bash
 dirFrom="$HOME/DATA"
 dirTo_Linux="/run/media/$USER/SanDisk/DATA"
