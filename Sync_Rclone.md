@@ -104,11 +104,13 @@ rclone about OneDrive-Kunstuni:
 # Configuration
 ### Options
 ```bash
-# Append to ~/.zshrc or ~/.bashrc
+# Append to ~/.zshrc, ~/.bashrc, or ~/.bash_profile
 if [ -f "$HOME/.zshrc" ]; then
     TARGET_RC="$HOME/.zshrc"
-else
+elif [ -f "$HOME/.bashrc" ]; then
     TARGET_RC="$HOME/.bashrc"
+else
+    TARGET_RC="$HOME/.bash_profile"
 fi
 
 # Add the sync options to the file
@@ -132,6 +134,9 @@ OPTS=(
   --exclude=".DS_Store"
   --exclude=".Trash/**"
   --exclude=".Trash-*/**"
+  --exclude=".Spotlight-V100/**"
+  --exclude=".fseventsd/**"
+  --exclude=".TemporaryItems/**"
   --exclude=".tmp.drivetree*"
   --exclude=".849C9593*"
   --exclude="lost+found/**"
@@ -188,10 +193,10 @@ rclone sync \
 # External HD -> Cloud
 ### GoogleDrive-Aiesec
 ```bash
-dirFrom_Linux="/run/media/$USER/SanDisk/DATA"
-dirFrom_MacOS="/Volumes/SanDisk/DATA"
-dirFrom_Windows="D:/DATA"
-dirTo="GoogleDrive-Aiesec:DATA"
+dirFrom_Linux="/run/media/$USER/SanDisk"
+dirFrom_MacOS="/Volumes/SanDisk"
+dirFrom_Windows="D:/"
+dirTo="GoogleDrive-Aiesec:"
 
 os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
@@ -205,6 +210,11 @@ else
     exit 1
 fi
 
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: External disk not found at $dirFrom"
+    exit 1
+fi
+
 rclone sync \
   "$dirFrom" \
   "$dirTo" \
@@ -215,10 +225,10 @@ rclone sync \
 
 ### OneDrive-Kunstuni
 ```
-dirFrom_Linux="/run/media/$USER/SanDisk/DATA"
-dirFrom_MacOS="/Volumes/SanDisk/DATA"
-dirFrom_Windows="D:/DATA"
-dirTo="OneDrive-Kunstuni:DATA"
+dirFrom_Linux="/run/media/$USER/SanDisk"
+dirFrom_MacOS="/Volumes/SanDisk"
+dirFrom_Windows="D:/"
+dirTo="OneDrive-Kunstuni:"
 
 os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
@@ -229,6 +239,11 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirFrom="$dirFrom_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: External disk not found at $dirFrom"
     exit 1
 fi
 
@@ -244,25 +259,30 @@ rclone sync \
 # Internal HD -> External HD
 ```bash
 dirFrom="$HOME/DATA"
-dirTo_Linux="/run/media/$USER/SanDisk/DATA"
-dirTo_MacOS="/Volumes/SanDisk/DATA"
-dirTo_Windows="D:/DATA"
+usb_Linux="/run/media/$USER/SanDisk"
+usb_MacOS="/Volumes/SanDisk"
+usb_Windows="D:/"
 
 os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
-    dirTo="$dirTo_Linux"
+    usbRoot="$usb_Linux"
 elif [ "$os_name" = "Darwin" ]; then
-    dirTo="$dirTo_MacOS"
+    usbRoot="$usb_MacOS"
 elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirTo="$dirTo_Windows"
+    usbRoot="$usb_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
     exit 1
 fi
 
+if [ ! -d "$usbRoot" ]; then
+    echo "Error: External disk not mounted at $usbRoot"
+    exit 1
+fi
+
 rclone sync \
   "$dirFrom" \
-  "$dirTo" \
+  "$usbRoot/DATA" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_SanDisk.log"
 ```
