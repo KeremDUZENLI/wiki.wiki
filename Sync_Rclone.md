@@ -21,25 +21,35 @@ winget install Rclone.Rclone
 ```bash
 https://console.cloud.google.com
 
-Level1-Project : ☰ > IAM & Admin > Settings
-└── Project name : Rclone-GoogleDrive-Personal
+Level_1-Project  : ☰ > IAM & Admin > Settings
+└── Organization : None | aiesec.org.br
+└── Project name : Rclone-GoogleDrive-Personal | Rclone-GoogleDrive-Aiesec
 
-Level2-App     : ☰ > APIs & Services > OAuth consent screen
+Level_2-App   : ☰ > APIs & Services > OAuth consent screen
+└── User type : External | Internal
 > Branding
 └── App Information
   └── App name : Rclone-App
+  └── User support email : XXX@gmail.com | XXX@aiesec.org.br
 └── App domain
   └── Application home page           : https://rclone.org
   └── Application privacy policy link : https://rclone.org/privacy/
 └── Authorized domains
   └── Authorized domain 1 : rclone.org
+└── Developer contact information
+  └── Email addresses : XXX@gmail.com | XXX@aiesec.org.br
 > Audience
-└── Publishing status
-  └── In production
+└── Publishing status : In production | None
+└── User type         : External | Internal
 
-Level3-Client  : ☰ > APIs & Services > Credentials
+Level_3-Client : ☰ > APIs & Services > Credentials
 > OAuth 2.0 Client IDs
-└── Rclone-Client --> (client_id + client_secret)
+└── Rclone-Client
+  └── Type : Desktop app
+  └── Name : Rclone-Client
+  └── Additional information (visible in full screen)
+    └── Client ID
+    └── Client secret
 ```
 ```bash
 rclone config
