@@ -1,5 +1,4 @@
-# Setup
-### Install
+# Install
 ```bash
 # Linux
 pacman -S rclone
@@ -101,6 +100,8 @@ rclone about OneDrive-Kunstuni:
 ```
 
 
+
+# Configuration
 ### Options
 ```bash
 # Append to ~/.zshrc or ~/.bashrc
