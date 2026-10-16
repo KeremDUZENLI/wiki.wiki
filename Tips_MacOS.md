@@ -48,6 +48,32 @@ ssh -T git@github.com   # type "yes"
 ```
 
 
+### GitHub
+##### Before Format
+```bash
+dirFrom="$HOME/GitHub"
+dirTo="/Volumes/SanDisk/PROGRAMS/Backup/GitHub"
+
+mkdir -p "$dirTo"
+rsync -aP --delete "$dirFrom/" "$dirTo/"
+```
+
+##### After Format
+```bash
+dirFrom="/Volumes/SanDisk/PROGRAMS/Backup/GitHub"
+dirTo="$HOME/GitHub"
+
+mkdir -p "$dirTo"
+rsync -aP --delete "$dirFrom/" "$dirTo/"
+```
+
+##### Verify
+```bash
+git config --global --add safe.directory "*"
+git -C "$HOME/GitHub/wiki" status
+```
+
+
 
 # MacOS Fix
 ### MacOS Update Dismiss
