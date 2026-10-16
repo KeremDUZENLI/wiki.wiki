@@ -47,6 +47,20 @@ git config --global core.fscache true
 git config --global core.symlinks false
 git config --global init.defaultBranch "main"
 git config --global url."git@github.com:".insteadOf "https://github.com/"
+
+git config --global core.excludesfile ~/.gitignore_global
+cat << 'EOF' > ~/.gitignore_global
+__pycache__/
+*.pyc
+*.csproj
+*.sln
+*.slnx
+.DS_Store
+._.DS_Store
+.vs/
+.idea/
+Thumbs.db
+EOF
 ```
 
 ### MacOS
@@ -63,9 +77,19 @@ git config --global core.symlinks true
 git config --global init.defaultBranch main
 git config --global url."git@github.com:".insteadOf "https://github.com/"
 
-echo ".DS_Store" >> ~/.gitignore_global
-echo "._.DS_Store" >> ~/.gitignore_global
 git config --global core.excludesfile ~/.gitignore_global
+cat << 'EOF' > ~/.gitignore_global
+__pycache__/
+*.pyc
+*.csproj
+*.sln
+*.slnx
+.DS_Store
+._.DS_Store
+.vs/
+.idea/
+Thumbs.db
+EOF
 ```
 
 ---
