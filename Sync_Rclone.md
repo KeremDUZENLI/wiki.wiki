@@ -125,19 +125,18 @@ OPTS=(
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
-  --exclude="DATA/GitHub/**"
-  --exclude="**/._*"
-  --exclude=".DS_Store"
-  --exclude="Icon?"
-  --exclude=$'Icon\r'
-  --exclude=".Trash/**"
-  --exclude=".Trash-*/**"
-  --exclude="lost+found/**"
   --exclude="desktop.ini"
   --exclude="Thumbs.db"
   --exclude='~$*'
+  --exclude="**/._*"
+  --exclude="Icon?"
+  --exclude=$'Icon\r'
+  --exclude=".DS_Store"
+  --exclude=".Trash/**"
+  --exclude=".Trash-*/**"
   --exclude=".tmp.drivetree*"
   --exclude=".849C9593*"
+  --exclude="lost+found/**"
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 )
