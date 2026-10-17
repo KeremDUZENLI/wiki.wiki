@@ -167,7 +167,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 ---
 
 # SYNC_COLD
-### Internal HD <-> GoogleDrive
+### InternalHD <-> GoogleDrive
 ```bash
 rclone mount GoogleDrive-Aiesec:SYNC_COLD X: --vfs-cache-mode writes
 ```
@@ -189,7 +189,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneD
 ```
 
 
-### GoogleDrive --> External HD
+### GoogleDrive --> ExternalHD
 ```bash
 dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
@@ -224,7 +224,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_Exte
 ```
 
 
-### External HD --> GoogleDrive
+### ExternalHD --> GoogleDrive
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD"
@@ -261,68 +261,83 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_ExternalHD_Googl
 ---
 
 # SYNC_HOT
-### Internal HD <-> GoogleDrive-Aiesec
+### InternalHD <-> GoogleDrive
 ```bash
-```
-
-### GoogleDrive-Aiesec --> OneDrive-Kunstuni
-```bash
-```
-
-### Internal HD --> External HD
-```bash
-```
-
-### External HD --> GoogleDrive-Aiesec
-```bash
-```
-
----
-
-# Sync
-### Internal HD -> Cloud
-##### GoogleDrive-Aiesec
-```bash
-dirFrom="$HOME/DATA"
-dirTo="GoogleDrive-Aiesec:DATA"
+dirFrom="$HOME/SYNC_HOT"
+dirTo="GoogleDrive-Aiesec:SYNC_HOT"
 
 rclone bisync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log" \
+  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log" \
   --conflict-resolve=newer \
   --conflict-loser=delete \
   --resilient \
   --recover
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log"
 ```
 
-##### OneDrive-Kunstuni
+
+### GoogleDrive --> OneDrive
 ```bash
-dirFrom="$HOME/DATA"
-dirTo="OneDrive-Kunstuni:DATA"
+dirFrom="GoogleDrive-Aiesec:SYNC_HOT"
+dirTo="OneDrive-Kunstuni:SYNC_HOT"
 
 rclone sync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDrive.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDrive.log"
 ```
 
 
-### External HD -> Cloud
-##### GoogleDrive-Aiesec
+### InternalHD --> ExternalHD
 ```bash
-dirFrom_Linux="/run/media/$USER/SanDisk"
-dirFrom_MacOS="/Volumes/SanDisk"
-dirFrom_Windows="D:/"
-dirTo="GoogleDrive-Aiesec:"
+dirFrom="$HOME/SYNC_HOT"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
+dirTo_Windows="D:/SYNC_HOT"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirTo" ]; then
+    echo "Error: External disk not mounted at $dirTo"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo/DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+```
+
+
+### ExternalHD --> GoogleDrive
+```bash
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_HOT"
+dirFrom_Windows="D:/SYNC_HOT"
+dirTo="GoogleDrive-Aiesec:SYNC_HOT"
 
 os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
@@ -345,95 +360,10 @@ rclone sync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+  --log-file "$HOME/Desktop/SYNC_HOT_ExternalHD_GoogleDrive.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
-```
-
-##### OneDrive-Kunstuni
-```bash
-dirFrom_Linux="/run/media/$USER/SanDisk"
-dirFrom_MacOS="/Volumes/SanDisk"
-dirFrom_Windows="D:/"
-dirTo="OneDrive-Kunstuni:"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    dirFrom="$dirFrom_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    dirFrom="$dirFrom_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirFrom="$dirFrom_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$dirFrom" ]; then
-    echo "Error: External disk not found at $dirFrom"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
-```
-
-
-### Internal HD -> External HD
-```bash
-dirFrom="$HOME/DATA"
-usb_Linux="/run/media/$USER/SanDisk"
-usb_MacOS="/Volumes/SanDisk"
-usb_Windows="D:/"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    usbRoot="$usb_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    usbRoot="$usb_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    usbRoot="$usb_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$usbRoot" ]; then
-    echo "Error: External disk not mounted at $usbRoot"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$usbRoot/DATA" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_SanDisk.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_SanDisk.log"
-```
-
-
-### Cloud -> Cloud
-```bash
-dirFrom="GoogleDrive-Aiesec:"
-dirTo="OneDrive-Kunstuni:"
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/Sync_Cloud.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_Cloud.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_ExternalHD_GoogleDrive.log"
 ```
 
 ---
