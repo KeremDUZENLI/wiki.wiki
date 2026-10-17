@@ -2,17 +2,19 @@
 ### Install
 ##### Linux
 ```bash
-pacman -S rclone
+pacman -S rclone fuse3
 ````
 
 ##### MacOS
 ```bash
 brew install rclone
+brew install --cask macfuse
 ```
 
 ##### Windows
 ```bash
 winget install Rclone.Rclone
+winget install WinFsp.WinFsp
 ```
 
 
@@ -169,7 +171,26 @@ rclone config reconnect <DriveName>:   # re-authenticate
 # SYNC_COLD
 ### InternalHD <-> GoogleDrive
 ```bash
-rclone mount GoogleDrive-Aiesec:SYNC_COLD X: --vfs-cache-mode writes
+dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
+mount_Linux="$HOME/SYNC_COLD"
+mount_MacOS="$HOME/SYNC_COLD"
+mount_Windows="X:"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    mkdir -p "$mount_Linux"
+    mountPoint="$mount_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    mkdir -p "$mount_MacOS"
+    mountPoint="$mount_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    mountPoint="$mount_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+rclone mount "$dirFrom" "$mountPoint" --vfs-cache-mode writes
 ```
 
 
