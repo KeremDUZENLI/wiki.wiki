@@ -104,16 +104,21 @@ rclone about OneDrive-Kunstuni:
 # Configuration
 ### Options
 ```bash
-# Append to ~/.zshrc, ~/.bashrc, or ~/.bash_profile
-if [ -f "$HOME/.zshrc" ]; then
+os_name="$(uname -s)"
+if [ "$os_name" = "Darwin" ]; then
     TARGET_RC="$HOME/.zshrc"
-elif [ -f "$HOME/.bashrc" ]; then
+elif [ "$os_name" = "Linux" ]; then
     TARGET_RC="$HOME/.bashrc"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    TARGET_RC="$HOME/.bashrc"
+    if [ ! -f "$HOME/.bash_profile" ] || ! grep -q ".bashrc" "$HOME/.bash_profile"; then
+        echo 'test -f ~/.bashrc && source ~/.bashrc' >> "$HOME/.bash_profile"
+    fi
 else
-    TARGET_RC="$HOME/.bash_profile"
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
 fi
 
-# Add the sync options to the file
 cat << 'EOF' >> "$TARGET_RC"
 # ==============================================================================
 # Rclone Sync Options
