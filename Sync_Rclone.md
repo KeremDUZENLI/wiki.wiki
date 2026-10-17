@@ -166,6 +166,119 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 ---
 
+# SYNC_COLD
+### Internal HD <-> GoogleDrive-Aiesec
+```bash
+rclone mount GoogleDrive-Aiesec:SYNC_COLD X: --vfs-cache-mode writes
+```
+
+
+### GoogleDrive-Aiesec --> OneDrive-Kunstuni
+```bash
+dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
+dirTo="OneDrive-Kunstuni:SYNC_COLD"
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneDrive.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneDrive.log"
+```
+
+
+### GoogleDrive-Aiesec --> External HD
+```bash
+dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD"
+dirTo_Windows="D:/SYNC_COLD"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirTo" ]; then
+    echo "Error: External disk not found at $dirTo"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_COLD_GoogleDrive_ExternalHD.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_ExternalHD.log"
+```
+
+
+### External HD --> GoogleDrive-Aiesec
+```bash
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD"
+dirFrom_Windows="D:/SYNC_COLD"
+dirTo="GoogleDrive-Aiesec:SYNC_COLD"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: External disk not found at $dirFrom"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_COLD_ExternalHD_GoogleDrive.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_ExternalHD_GoogleDrive.log"
+```
+
+---
+
+# SYNC_HOT
+### Internal HD <-> GoogleDrive-Aiesec
+```bash
+```
+
+### GoogleDrive-Aiesec --> OneDrive-Kunstuni
+```bash
+```
+
+### Internal HD --> External HD
+```bash
+```
+
+### External HD --> GoogleDrive-Aiesec
+```bash
+```
+
+---
+
 # Sync
 ### Internal HD -> Cloud
 ##### GoogleDrive-Aiesec
