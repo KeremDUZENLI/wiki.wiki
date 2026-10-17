@@ -190,7 +190,13 @@ else
     exit 1
 fi
 
-rclone mount "$dirFrom" "$mountPoint" --vfs-cache-mode writes
+rclone mount "$dirFrom" "$mountPoint" \
+  --vfs-cache-mode writes \
+  --buffer-size 64M
+```
+```bash
+du -sh "$LOCALAPPDATA/rclone/vfs" 2>/dev/null || echo "Cache empty"
+rm -rf "$LOCALAPPDATA/rclone/vfs"
 ```
 
 
