@@ -25,7 +25,7 @@ grep '\[ALPM\] installed' /var/log/pacman.log \
 ### SSH
 ##### Before Format
 ```bash
-sshBackup="/run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh"
+sshBackup="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
 rm -rf "$sshBackup"
 mkdir -p "$sshBackup"
 cp -R ~/.ssh/* "$sshBackup/"
@@ -34,7 +34,7 @@ cp -R ~/.ssh/* "$sshBackup/"
 ##### After Format
 ```bash
 mkdir -p ~/.ssh
-cp -R /run/media/$USER/SanDisk/PROGRAMS/Backup/.ssh/* ~/.ssh/
+cp -R /run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh/* ~/.ssh/
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/id_ed25519
 chmod 644 ~/.ssh/id_ed25519.pub
@@ -55,7 +55,7 @@ ssh -T git@github.com   # type "yes"
 ##### Before Format
 ```bash
 dirFrom="$HOME/GitHub"
-dirTo="/run/media/$USER/SanDisk/PROGRAMS/Backup/GitHub"
+dirTo="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
 
 mkdir -p "$dirTo"
 rsync -aP --delete "$dirFrom/" "$dirTo/"
@@ -63,7 +63,7 @@ rsync -aP --delete "$dirFrom/" "$dirTo/"
 
 ##### After Format
 ```bash
-dirFrom="/run/media/$USER/SanDisk/PROGRAMS/Backup/GitHub"
+dirFrom="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
 dirTo="$HOME/GitHub"
 
 mkdir -p "$dirTo"
@@ -81,7 +81,7 @@ git -C "$HOME/GitHub/wiki" status
 ##### Before Format
 ```bash
 pkill -f thunderbird 2>/dev/null
-backupDir="/run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird"
+backupDir="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
 rm -rf "$backupDir"
 mkdir -p "$backupDir"
 cp -r ~/.thunderbird/* "$backupDir/"
@@ -95,7 +95,7 @@ pacman -S thunderbird
 pkill -f thunderbird 2>/dev/null
 targetDir="$HOME/.thunderbird"
 mkdir -p "$targetDir"
-cp -r /run/media/$USER/SanDisk/PROGRAMS/Backup/Thunderbird/* "$targetDir/"
+cp -r /run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird/* "$targetDir/"
 thunderbird --allow-downgrade &
 ```
 
