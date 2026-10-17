@@ -154,7 +154,7 @@ source "$TARGET_RC"
 ```
 
 
-### Errors
+### Tips
 ```bash
 rclone config reconnect <DriveName>:   # re-authenticate
 --resync --resync-mode=newer           # cannot find prior listings
@@ -180,7 +180,7 @@ rclone bisync \
   --recover
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
 
 
@@ -196,7 +196,7 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -233,7 +233,7 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
 
 
@@ -268,7 +268,7 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -304,15 +304,15 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_SanDisk.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_SanDisk.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_SanDisk.log"
 ```
 
 
 
 # Cloud -> Cloud
 ```bash
-dirFrom="GoogleDrive-Aiesec:DATA"
-dirTo="OneDrive-Kunstuni:DATA"
+dirFrom="GoogleDrive-Aiesec:"
+dirTo="OneDrive-Kunstuni:"
 
 rclone sync \
   "$dirFrom" \
@@ -321,7 +321,7 @@ rclone sync \
   --log-file "$HOME/Desktop/Sync_Cloud.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_SanDisk.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_Cloud.log"
 ```
 
 
