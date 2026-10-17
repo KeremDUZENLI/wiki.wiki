@@ -297,9 +297,9 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDr
 ```
 
 
-### InternalHD --> ExternalHD
+### GoogleDrive --> ExternalHD
 ```bash
-dirFrom="$HOME/SYNC_HOT"
+dirFrom="GoogleDrive-Aiesec:SYNC_HOT"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
 dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
 dirTo_Windows="D:/SYNC_HOT"
@@ -317,18 +317,18 @@ else
 fi
 
 if [ ! -d "$dirTo" ]; then
-    echo "Error: External disk not mounted at $dirTo"
+    echo "Error: External disk not found at $dirTo"
     exit 1
 fi
 
 rclone sync \
   "$dirFrom" \
-  "$dirTo/DATA" \
+  "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive_ExternalHD.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_ExternalHD.log"
 ```
 
 
@@ -364,6 +364,41 @@ rclone sync \
 ```
 ```bash
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_ExternalHD_GoogleDrive.log"
+```
+
+
+### InternalHD --> ExternalHD
+```bash
+dirFrom="$HOME/SYNC_HOT"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
+dirTo_Windows="D:/SYNC_HOT"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirTo" ]; then
+    echo "Error: External disk not mounted at $dirTo"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo/DATA" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
 ```
 
 ---
