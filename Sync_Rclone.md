@@ -229,7 +229,7 @@ rclone sync \
 
 
 ### OneDrive-Kunstuni
-```
+```bash
 dirFrom_Linux="/run/media/$USER/SanDisk"
 dirFrom_MacOS="/Volumes/SanDisk"
 dirFrom_Windows="D:/"
