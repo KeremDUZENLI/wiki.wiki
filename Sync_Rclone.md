@@ -179,6 +179,9 @@ rclone bisync \
   --resilient \
   --recover
 ```
+```bash
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+```
 
 
 ### OneDrive-Kunstuni
@@ -191,6 +194,9 @@ rclone sync \
   "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -226,6 +232,9 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
+```bash
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+```
 
 
 ### OneDrive-Kunstuni
@@ -257,6 +266,9 @@ rclone sync \
   "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 ```
 
 
@@ -291,18 +303,24 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/Sync_SanDisk.log"
 ```
-
-
-
-# Verify
 ```bash
-# GoogleDrive
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_SanDisk.log"
+```
 
-# OneDrive
-grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
 
-# External HD
+
+# Cloud -> Cloud
+```bash
+dirFrom="GoogleDrive-Aiesec:DATA"
+dirTo="OneDrive-Kunstuni:DATA"
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/Sync_Cloud.log"
+```
+```bash
 grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_SanDisk.log"
 ```
 
