@@ -393,7 +393,7 @@ fi
 
 rclone sync \
   "$dirFrom" \
-  "$dirTo/DATA" \
+  "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
 ```
