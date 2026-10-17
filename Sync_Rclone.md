@@ -296,8 +296,13 @@ rclone sync \
 
 # Verify
 ```bash
+# GoogleDrive
 grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
+
+# OneDrive
 grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log"
+
+# External HD
 grep -E "Copied|Deleted|Renamed" "$HOME/Desktop/Sync_SanDisk.log"
 ```
 
