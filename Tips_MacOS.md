@@ -23,7 +23,7 @@ for app in /Applications/*.app; do echo "$(basename "$app" .app): $(defaults rea
 ### SSH
 ##### Before Format
 ```bash
-sshBackup="/Volumes/SanDisk/PROGRAMS/Backup/.ssh"
+sshBackup="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
 rm -rf "$sshBackup"
 mkdir -p "$sshBackup"
 COPYFILE_DISABLE=1 cp -R ~/.ssh/* "$sshBackup/"
@@ -32,7 +32,7 @@ COPYFILE_DISABLE=1 cp -R ~/.ssh/* "$sshBackup/"
 ##### After Format
 ```bash
 mkdir -p ~/.ssh
-cp -R /Volumes/SanDisk/PROGRAMS/Backup/.ssh/* ~/.ssh/
+cp -R /Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh/* ~/.ssh/
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/id_ed25519
 chmod 644 ~/.ssh/id_ed25519.pub
@@ -52,7 +52,7 @@ ssh -T git@github.com   # type "yes"
 ##### Before Format
 ```bash
 dirFrom="$HOME/GitHub"
-dirTo="/Volumes/SanDisk/PROGRAMS/Backup/GitHub"
+dirTo="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
 
 mkdir -p "$dirTo"
 rsync -aP --delete "$dirFrom/" "$dirTo/"
@@ -60,7 +60,7 @@ rsync -aP --delete "$dirFrom/" "$dirTo/"
 
 ##### After Format
 ```bash
-dirFrom="/Volumes/SanDisk/PROGRAMS/Backup/GitHub"
+dirFrom="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
 dirTo="$HOME/GitHub"
 
 mkdir -p "$dirTo"
