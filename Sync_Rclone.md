@@ -1,19 +1,23 @@
-# Install
+# Setup
+### Install
+##### Linux
 ```bash
-# Linux
 pacman -S rclone
+````
 
-# MacOS
+##### MacOS
+```bash
 brew install rclone
+```
 
-# Windows
+##### Windows
+```bash
 winget install Rclone.Rclone
 ```
 
 
-
-# Config
-### GoogleDrive
+### Config
+##### GoogleDrive
 ```bash
 # Google Cloud API Credential Create
 https://console.cloud.google.com
@@ -74,7 +78,7 @@ rclone about GoogleDrive-Aiesec:
 ```
 
 
-### OneDrive
+##### OneDrive
 ```bash
 rclone config
 
@@ -99,7 +103,7 @@ rclone about OneDrive-Unideb:
 rclone about OneDrive-Kunstuni:
 ```
 
-
+---
 
 # Configuration
 ### Options
@@ -161,10 +165,11 @@ rclone config reconnect <DriveName>:   # re-authenticate
 --dry-run                              # safe run
 ```
 
+---
 
-
-# Internal HD -> Cloud
-### GoogleDrive-Aiesec
+# SYNC
+### Internal HD -> Cloud
+##### GoogleDrive-Aiesec
 ```bash
 dirFrom="$HOME/DATA"
 dirTo="GoogleDrive-Aiesec:DATA"
@@ -183,8 +188,7 @@ rclone bisync \
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
 
-
-### OneDrive-Kunstuni
+##### OneDrive-Kunstuni
 ```bash
 dirFrom="$HOME/DATA"
 dirTo="OneDrive-Kunstuni:DATA"
@@ -200,9 +204,8 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log
 ```
 
 
-
-# External HD -> Cloud
-### GoogleDrive-Aiesec
+### External HD -> Cloud
+##### GoogleDrive-Aiesec
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk"
 dirFrom_MacOS="/Volumes/SanDisk"
@@ -236,8 +239,7 @@ rclone sync \
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_GoogleDrive-Aiesec.log"
 ```
 
-
-### OneDrive-Kunstuni
+##### OneDrive-Kunstuni
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk"
 dirFrom_MacOS="/Volumes/SanDisk"
@@ -272,8 +274,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_OneDrive-Kunstuni.log
 ```
 
 
-
-# Internal HD -> External HD
+### Internal HD -> External HD
 ```bash
 dirFrom="$HOME/DATA"
 usb_Linux="/run/media/$USER/SanDisk"
@@ -308,8 +309,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_SanDisk.log"
 ```
 
 
-
-# Cloud -> Cloud
+### Cloud -> Cloud
 ```bash
 dirFrom="GoogleDrive-Aiesec:"
 dirTo="OneDrive-Kunstuni:"
@@ -324,7 +324,7 @@ rclone sync \
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/Sync_Cloud.log"
 ```
 
-
+---
 
 # Cleaning
 ### Metadata Cleaner
