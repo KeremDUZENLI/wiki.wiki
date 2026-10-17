@@ -29,7 +29,7 @@ Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HK
 ##### Before Format
 ```bash
 $dirFrom = "$env:USERPROFILE\.ssh"
-$dirTo   = "D:\PROGRAMS\Backup\.ssh"
+$dirTo   = "D:\SYNC_COLD\BACKUP\.ssh"
 
 if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
 New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
@@ -38,7 +38,7 @@ Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
 
 ##### After Format
 ```bash
-$dirFrom = "D:\PROGRAMS\Backup\.ssh"
+$dirFrom = "D:\SYNC_COLD\BACKUP\.ssh"
 $dirTo   = "$env:USERPROFILE\.ssh"
 
 if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
@@ -63,7 +63,7 @@ ssh -T git@github.com   # type "yes"
 ##### Before Format
 ```bash
 $dirFrom = "$env:USERPROFILE\GitHub"
-$dirTo   = "D:\PROGRAMS\Backup\GitHub"
+$dirTo   = "D:\SYNC_COLD\BACKUP\GitHub"
 
 if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
 robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
@@ -71,7 +71,7 @@ robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
 
 ##### After Format
 ```bash
-$dirFrom = "D:\PROGRAMS\Backup\GitHub"
+$dirFrom = "D:\SYNC_COLD\BACKUP\GitHub"
 $dirTo   = "$env:USERPROFILE\GitHub"
 
 if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
@@ -91,7 +91,7 @@ git -C "$env:USERPROFILE\GitHub\wiki" status
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
 $dirFrom = "$env:APPDATA\Thunderbird"
-$dirTo   = "D:\PROGRAMS\Backup\Thunderbird"
+$dirTo   = "D:\SYNC_COLD\BACKUP\Thunderbird"
 
 if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
 New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
@@ -102,7 +102,7 @@ Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
 ```bash
 Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
 
-$dirFrom = "D:\PROGRAMS\Backup\Thunderbird"
+$dirFrom = "D:\SYNC_COLD\BACKUP\Thunderbird"
 $dirTo   = "$env:APPDATA\Thunderbird"
 
 if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
