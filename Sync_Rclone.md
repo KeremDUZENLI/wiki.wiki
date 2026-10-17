@@ -167,13 +167,13 @@ rclone config reconnect <DriveName>:   # re-authenticate
 ---
 
 # SYNC_COLD
-### Internal HD <-> GoogleDrive-Aiesec
+### Internal HD <-> GoogleDrive
 ```bash
 rclone mount GoogleDrive-Aiesec:SYNC_COLD X: --vfs-cache-mode writes
 ```
 
 
-### GoogleDrive-Aiesec --> OneDrive-Kunstuni
+### GoogleDrive --> OneDrive
 ```bash
 dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
 dirTo="OneDrive-Kunstuni:SYNC_COLD"
@@ -189,7 +189,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneD
 ```
 
 
-### GoogleDrive-Aiesec --> External HD
+### GoogleDrive --> External HD
 ```bash
 dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
@@ -224,7 +224,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_Exte
 ```
 
 
-### External HD --> GoogleDrive-Aiesec
+### External HD --> GoogleDrive
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD"
