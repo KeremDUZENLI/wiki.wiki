@@ -166,7 +166,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 ---
 
-# SYNC
+# Sync
 ### Internal HD -> Cloud
 ##### GoogleDrive-Aiesec
 ```bash
