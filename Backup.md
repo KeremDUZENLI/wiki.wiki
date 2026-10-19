@@ -98,6 +98,58 @@ ssh -T git@github.com   # type "yes"
 # GitHub
 ### Before Format
 ```bash
+targetDir="$HOME/GitHub"
+
+# 1. Calculate stats BEFORE cleaning
+sizeBefore=$(du -sh "$targetDir" | cut -f1)
+foldersBefore=$(find "$targetDir" -mindepth 1 -type d | wc -l | tr -d ' ')
+filesBefore=$(find "$targetDir" -type f | wc -l | tr -d ' ')
+
+echo "Cleaning GitHub cache bloat..."
+
+# 2. Prune build directories and compiler artifacts
+find "$targetDir" -mindepth 2 "(" \
+  -type d "(" \
+    -name "Obj" -o \
+    -name "Temp" -o \
+    -name "build" -o \
+    -name "dist" -o \
+    -name "venv" -o \
+    -name ".venv" -o \
+    -name "__pycache__" -o \
+    -name ".pytest_cache" -o \
+    -name ".ipynb_checkpoints" -o \
+    -name "Downloads" -o \
+    -name "node_modules" -o \
+    -name "Library" -o \
+    -name "Logs" -o \
+    -name "UserSettings" -o \
+    -name ".vscode" \
+  ")" -prune -exec rm -rf {} + -o \
+  -type f "(" \
+    -name "*.csproj" -o \
+    -name "*.sln" -o \
+    -name "*.slnx" -o \
+    -name ".DS_Store" -o \
+    -name "._*" -o \
+    -name "Thumbs.db" -o \
+    -name "desktop.ini" \
+  ")" -exec rm -f {} + \
+")"
+
+# 3. Calculate stats AFTER cleaning
+sizeAfter=$(du -sh "$targetDir" | cut -f1)
+foldersAfter=$(find "$targetDir" -mindepth 1 -type d | wc -l | tr -d ' ')
+filesAfter=$(find "$targetDir" -type f | wc -l | tr -d ' ')
+
+# 4. Display clean summary
+echo ""
+echo "================ CLEANUP SUMMARY ================"
+echo "Beginning : $sizeBefore | $foldersBefore Folders | $filesBefore Files"
+echo "End       : $sizeAfter | $foldersAfter Folders | $filesAfter Files"
+echo "================================================="
+```
+```bash
 dirFrom="$HOME/GitHub"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
 dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
