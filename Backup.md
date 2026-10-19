@@ -1,5 +1,7 @@
 # SSH
+
 ### Before Format
+
 ```bash
 dirFrom="$HOME/.ssh"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
@@ -30,8 +32,8 @@ rclone sync \
   --delete-excluded
 ```
 
-
 ### After Format
+
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
@@ -80,16 +82,16 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
 fi
 ```
 
-
 ### Verify
+
 ```bash
 ssh -T git@github.com   # type "yes"
 ```
 
-
-
 # GitHub
+
 ### Before Format
+
 ```bash
 dirFrom="$HOME/GitHub"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
@@ -120,8 +122,8 @@ rclone sync \
   --delete-excluded
 ```
 
-
 ### After Format
+
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
@@ -152,17 +154,17 @@ rclone sync \
   "${OPTS[@]}"
 ```
 
-
 ### Verify
+
 ```bash
 git config --global --add safe.directory "*"
 git -C "$HOME/GitHub/wiki" status
 ```
 
-
-
 # Thunderbird
+
 ### Before Format
+
 ```bash
 dirFrom_Linux="$HOME/.thunderbird"
 dirFrom_MacOS="$HOME/Library/Thunderbird"
@@ -214,13 +216,14 @@ rclone sync \
   --delete-excluded
 ```
 
-
 ### After Format
+
 ```bash
 # Linux   : pacman -S thunderbird
 # MacOS   : brew install --cask thunderbird
 # Windows : winget install Mozilla.Thunderbird
 ```
+
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
@@ -268,8 +271,8 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
 fi
 ```
 
-
 ### Other Settings
+
 ```bash
 Thunderbird Start Page   : None
 System Integration       : Minimize Start | No Check
@@ -278,8 +281,8 @@ Date and Time Formatting : Regional settings locale: Turkish (Turkey)
 Start the week on        : Monday
 ```
 
-
 ### Accounts Order
+
 ```bash
 1. Close Thunderbird completely
 
@@ -292,12 +295,14 @@ Start the week on        : Monday
 > user_pref("mail.accountmanager.accounts", "account1,account2,account3")
 ```
 
-
 ### Startup Apps
+
 ##### Linux
+
 ```bash
 yay -S systray-x-common
 ```
+
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Minimize : Default minimize
@@ -305,6 +310,7 @@ Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Icon     : Minimize to tray
 > Startup  : Start application in tray
 ```
+
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: Thunderbird
@@ -313,6 +319,7 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ```
 
 ##### Windows
+
 ```bash
 powershell -Command '
   $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
