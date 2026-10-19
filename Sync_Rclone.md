@@ -194,7 +194,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_EDUCATION.log"
 ---
 
 # SYNC_HOT
-### InternalHD <-> GoogleDrive
+### InternalHD --> GoogleDrive
 ```bash
 dirFrom="$HOME/SYNC_HOT"
 dirTo="GoogleDrive-Aiesec:SYNC_HOT"
