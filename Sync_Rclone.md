@@ -1,23 +1,4 @@
 # Setup
-### Install
-##### Linux
-```bash
-pacman -S rclone fuse3
-````
-
-##### MacOS
-```bash
-brew install rclone
-brew install --cask macfuse
-```
-
-##### Windows
-```bash
-winget install Rclone.Rclone
-winget install WinFsp.WinFsp
-```
-
-
 ### Config
 ##### GoogleDrive
 ```bash
