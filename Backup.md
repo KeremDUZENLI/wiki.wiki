@@ -210,14 +210,15 @@ rclone sync \
   --exclude="parent.lock" \
   --exclude="*.sqlite-wal" \
   --exclude="*.sqlite-shm" \
-  --delete-excluded \
-  --log-file "$HOME/Desktop/BACKUP_Thunderbird_BeforeFormat.log"
+  --delete-excluded
 ```
 
 
 ### After Format
 ```bash
-pacman -S thunderbird
+# Linux   : pacman -S thunderbird
+# MacOS   : brew install --cask thunderbird
+# Windows : winget install Mozilla.Thunderbird
 ```
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
@@ -312,11 +313,13 @@ Preferences > LXQt Settings > Session Settings > Autostart
 
 ##### Windows
 ```bash
-$targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
-$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
-$wshShell = New-Object -ComObject WScript.Shell
-$shortcut = $wshShell.CreateShortcut($startupPath)
-$shortcut.TargetPath = $targetExe
-$shortcut.WindowStyle = 7
-$shortcut.Save()
+powershell -Command '
+  $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
+  $startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
+  $wshShell = New-Object -ComObject WScript.Shell
+  $shortcut = $wshShell.CreateShortcut($startupPath)
+  $shortcut.TargetPath = $targetExe
+  $shortcut.WindowStyle = 7
+  $shortcut.Save()
+'
 ```
