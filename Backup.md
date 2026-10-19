@@ -214,7 +214,8 @@ rclone sync \
   --log-file "$HOME/Desktop/BACKUP_Thunderbird_BeforeFormat.log"
 ```
 
-##### After Format
+
+### After Format
 ```bash
 pacman -S thunderbird
 ```
@@ -318,60 +319,4 @@ $shortcut = $wshShell.CreateShortcut($startupPath)
 $shortcut.TargetPath = $targetExe
 $shortcut.WindowStyle = 7
 $shortcut.Save()
-```
-
-
-
-# Backup & Restore
-### SSH
-##### Before Format
-```bash
-sshBackup="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
-rm -rf "$sshBackup"
-mkdir -p "$sshBackup"
-COPYFILE_DISABLE=1 cp -R ~/.ssh/* "$sshBackup/"
-```
-
-##### After Format
-```bash
-mkdir -p ~/.ssh
-cp -R /Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh/* ~/.ssh/
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/id_ed25519
-chmod 644 ~/.ssh/id_ed25519.pub
-chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
-```
-```bash
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519
-```
-
-##### Verify
-```bash
-ssh -T git@github.com   # type "yes"
-```
-
-
-### GitHub
-##### Before Format
-```bash
-dirFrom="$HOME/GitHub"
-dirTo="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
-
-mkdir -p "$dirTo"
-rsync -aP --delete "$dirFrom/" "$dirTo/"
-```
-
-##### After Format
-```bash
-dirFrom="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
-dirTo="$HOME/GitHub"
-
-mkdir -p "$dirTo"
-rsync -aP --delete "$dirFrom/" "$dirTo/"
-```
-
-##### Verify
-```bash
-git config --global --add safe.directory "*"
-git -C "$HOME/GitHub/wiki" status
 ```
