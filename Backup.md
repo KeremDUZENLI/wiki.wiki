@@ -395,3 +395,98 @@ powershell -Command '
   $shortcut.Save()
 '
 ```
+
+
+
+# Rclone
+### Before Format
+```bash
+dirFrom_Linux="$HOME/.config/rclone"
+dirFrom_MacOS="$HOME/.config/rclone"
+dirFrom_Windows="${APPDATA//\\//}/rclone"
+
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Rclone"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Rclone"
+dirTo_Windows="D:/SYNC_COLD/BACKUP/Rclone"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    return 1 2>/dev/null || exit 1
+fi
+
+if [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    checkDir="${dirTo%%/SYNC_COLD*}/"
+else
+    checkDir="${dirTo%/SYNC_COLD*}"
+fi
+
+if [ ! -d "$checkDir" ]; then
+    echo "Error: External disk not found at $checkDir"
+    return 1 2>/dev/null || exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --delete-excluded
+```
+
+
+### After Format
+```bash
+# Linux   : pacman -S rclone fuse3
+# MacOS   : brew install rclone && brew install --cask macfuse
+# Windows : winget install Rclone.Rclone && winget install WinFsp.WinFsp
+```
+```bash
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Rclone"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Rclone"
+dirFrom_Windows="D:/SYNC_COLD/BACKUP/Rclone"
+
+dirTo_Linux="$HOME/.config/rclone"
+dirTo_MacOS="$HOME/.config/rclone"
+dirTo_Windows="${APPDATA//\\//}/rclone"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    return 1 2>/dev/null || exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: Backup directory not found at $dirFrom"
+    return 1 2>/dev/null || exit 1
+fi
+
+mkdir -p "$dirTo"
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}"
+```
+
+
+### Verify
+```bash
+rclone listremotes
+```
