@@ -1,74 +1,217 @@
-# Backup & Restore
-### SSH
-##### Before Format
+# SSH
+### Before Format
 ```bash
-sshBackup="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
-rm -rf "$sshBackup"
-mkdir -p "$sshBackup"
-cp -R ~/.ssh/* "$sshBackup/"
+dirFrom="$HOME/.ssh"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
+dirTo_Windows="D:/SYNC_COLD/BACKUP/.ssh"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
+    echo "Error: External disk not found"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --delete-excluded
 ```
 
-##### After Format
+
+### After Format
 ```bash
-mkdir -p ~/.ssh
-cp -R /run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh/* ~/.ssh/
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/id_ed25519
-chmod 644 ~/.ssh/id_ed25519.pub
-chmod 644 ~/.ssh/known_hosts 2>/dev/null || true
-```
-```bash
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
+dirFrom_Windows="D:/SYNC_COLD/BACKUP/.ssh"
+dirTo="$HOME/.ssh"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: Backup directory not found at $dirFrom"
+    exit 1
+fi
+
+mkdir -p "$dirTo"
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}"
+
+if [[ "$os_name" == "Linux" || "$os_name" == "Darwin" ]]; then
+    chmod 700 "$dirTo"
+    chmod 600 "$dirTo/id_ed25519"
+    chmod 644 "$dirTo/id_ed25519.pub"
+    chmod 644 "$dirTo/known_hosts" 2>/dev/null || true
+    eval "$(ssh-agent -s)"
+    if [ "$os_name" = "Darwin" ]; then
+        ssh-add --apple-use-keychain "$dirTo/id_ed25519"
+    else
+        ssh-add "$dirTo/id_ed25519"
+    fi
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    icacls "$(cygpath -w "$dirTo/id_ed25519")" //inheritance:r
+    icacls "$(cygpath -w "$dirTo/id_ed25519")" //grant:r "$USERNAME:(R)"
+    powershell -Command "Set-Service -Name ssh-agent -StartupType Automatic; Start-Service -Name ssh-agent"
+    ssh-add "$dirTo/id_ed25519"
+fi
 ```
 
-##### Verify
+### Verify
 ```bash
 ssh -T git@github.com   # type "yes"
 ```
 
 
-### GitHub
-##### Before Format
+
+# GitHub
+### Before Format
 ```bash
 dirFrom="$HOME/GitHub"
-dirTo="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirTo_Windows="D:/SYNC_COLD/BACKUP/GitHub"
 
-mkdir -p "$dirTo"
-rsync -aP --delete "$dirFrom/" "$dirTo/"
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
+    echo "Error: External disk not found"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --delete-excluded
 ```
 
-##### After Format
+
+### After Format
 ```bash
-dirFrom="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
+dirFrom_Windows="D:/SYNC_COLD/BACKUP/GitHub"
 dirTo="$HOME/GitHub"
 
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: Backup directory not found at $dirFrom"
+    exit 1
+fi
+
 mkdir -p "$dirTo"
-rsync -aP --delete "$dirFrom/" "$dirTo/"
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}"
 ```
 
-##### Verify
+
+### Verify
 ```bash
 git config --global --add safe.directory "*"
 git -C "$HOME/GitHub/wiki" status
 ```
 
 
-### Thunderbird
-##### Before Format
+
+# Thunderbird
+### Before Format
 ```bash
-pkill -f thunderbird 2>/dev/null
-while pgrep -f thunderbird >/dev/null; do
-    sleep 1
-done
+dirFrom_Linux="$HOME/.thunderbird"
+dirFrom_MacOS="$HOME/Library/Thunderbird"
+dirFrom_Windows="${APPDATA//\\//}/Thunderbird"
 
-backupDir="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
-rm -rf "$backupDir"
-mkdir -p "$backupDir"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
+dirTo_Windows="D:/SYNC_COLD/BACKUP/Thunderbird"
 
-cp -a "$HOME/.thunderbird/." "$backupDir/"
-find "$backupDir" -type f \( -name "lock" -o -name ".parentlock" -o -name "*.sqlite-wal" -o -name "*.sqlite-shm" \) -delete
-find "$backupDir" -type d \( -name "cache2" -o -name "startupCache" -o -name "shader-cache" \) -exec rm -rf {} +
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+    dirTo="$dirTo_Linux"
+    pkill -f -i thunderbird 2>/dev/null || true
+    while pgrep -f -i thunderbird >/dev/null; do sleep 1; done
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+    dirTo="$dirTo_MacOS"
+    pkill -f -i thunderbird 2>/dev/null || true
+    while pgrep -f -i thunderbird >/dev/null; do sleep 1; done
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+    dirTo="$dirTo_Windows"
+    taskkill //IM thunderbird.exe 2>/dev/null || true
+    while tasklist 2>/dev/null | grep -i "thunderbird.exe" >/dev/null; do sleep 1; done
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
+    echo "Error: External disk not found"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --exclude="cache2/**" \
+  --exclude="startupCache/**" \
+  --exclude="shader-cache/**" \
+  --exclude="datareporting/archived/**" \
+  --exclude="lock" \
+  --exclude=".parentlock" \
+  --exclude="parent.lock" \
+  --exclude="*.sqlite-wal" \
+  --exclude="*.sqlite-shm" \
+  --delete-excluded \
+  --log-file "$HOME/Desktop/BACKUP_Thunderbird_BeforeFormat.log"
 ```
 
 ##### After Format
@@ -76,14 +219,79 @@ find "$backupDir" -type d \( -name "cache2" -o -name "startupCache" -o -name "sh
 pacman -S thunderbird
 ```
 ```bash
-pkill -f thunderbird 2>/dev/null
-targetDir="$HOME/.thunderbird"
-mkdir -p "$targetDir"
-cp -r /run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird/* "$targetDir/"
-thunderbird --allow-downgrade &
+dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
+dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
+dirFrom_Windows="D:/SYNC_COLD/BACKUP/Thunderbird"
+
+dirTo_Linux="$HOME/.thunderbird"
+dirTo_MacOS="$HOME/Library/Thunderbird"
+dirTo_Windows="${APPDATA//\\//}/Thunderbird"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+    dirTo="$dirTo_Linux"
+    pkill -f -i thunderbird 2>/dev/null || true
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+    dirTo="$dirTo_MacOS"
+    pkill -f -i thunderbird 2>/dev/null || true
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+    dirTo="$dirTo_Windows"
+    taskkill //IM thunderbird.exe 2>/dev/null || true
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: Backup directory not found at $dirFrom"
+    exit 1
+fi
+
+mkdir -p "$dirTo"
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}"
+
+if [ "$os_name" = "Linux" ]; then
+    thunderbird --allow-downgrade &
+elif [ "$os_name" = "Darwin" ]; then
+    /Applications/Thunderbird.app/Contents/MacOS/thunderbird --allow-downgrade &
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    "/c/Program Files/Mozilla Thunderbird/thunderbird.exe" --allow-downgrade &
+fi
 ```
 
-##### Startup Apps
+
+### Other Settings
+```bash
+Thunderbird Start Page   : None
+System Integration       : Minimize Start | No Check
+Account hub              : None
+Date and Time Formatting : Regional settings locale: Turkish (Turkey)
+Start the week on        : Monday
+```
+
+
+### Accounts Order
+```bash
+1. Close Thunderbird completely
+
+2. Navigate to your Thunderbird profile folder
+> Linux   : ~/.thunderbird/<your-profile>/
+> MacOS   : ~/Library/Thunderbird/Profiles/<your-profile>/
+> Windows : %APPDATA%\Thunderbird\Profiles\<your-profile>\
+
+3. Open prefs.js
+> user_pref("mail.accountmanager.accounts", "account1,account2,account3")
+```
+
+
+### Startup Apps
+##### Linux
 ```bash
 yay -S systray-x-common
 ```
@@ -101,24 +309,15 @@ Preferences > LXQt Settings > Session Settings > Autostart
 > Wait for system tray
 ```
 
-##### Other Settings
+##### Windows
 ```bash
-Thunderbird Start Page   : None
-System Integration       : Minimize Start | No Check
-Account hub              : None
-Date and Time Formatting : Regional settings locale: Turkish (Turkey)
-Start the week on        : Monday
-```
-
-##### Accounts Order
-```bash
-1. Close Thunderbird completely
-
-2. Navigate to your Thunderbird profile folder
-> ~/.thunderbird/<your‑profile>/ | %APPDATA%\Thunderbird\Profiles\<your‑profile>\
-
-3. Open prefs.js
-> user_pref("mail.accountmanager.accounts", "account1,account2,account3")
+$targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
+$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
+$wshShell = New-Object -ComObject WScript.Shell
+$shortcut = $wshShell.CreateShortcut($startupPath)
+$shortcut.TargetPath = $targetExe
+$shortcut.WindowStyle = 7
+$shortcut.Save()
 ```
 
 
@@ -175,105 +374,4 @@ rsync -aP --delete "$dirFrom/" "$dirTo/"
 ```bash
 git config --global --add safe.directory "*"
 git -C "$HOME/GitHub/wiki" status
-```
-
-
-
-
-# Backup & Restore
-### SSH
-##### Before Format
-```bash
-$dirFrom = "$env:USERPROFILE\.ssh"
-$dirTo   = "D:\SYNC_COLD\BACKUP\.ssh"
-
-if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
-New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
-Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
-```
-
-##### After Format
-```bash
-$dirFrom = "D:\SYNC_COLD\BACKUP\.ssh"
-$dirTo   = "$env:USERPROFILE\.ssh"
-
-if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
-Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
-
-icacls "$dirTo\id_ed25519" /inheritance:r
-icacls "$dirTo\id_ed25519" /grant:r "$($env:USERNAME):(R)"
-```
-```bash
-Set-Service -Name ssh-agent -StartupType Automatic
-Start-Service -Name ssh-agent
-ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
-```
-
-##### Verify
-```bash
-ssh -T git@github.com   # type "yes"
-```
-
-
-### GitHub
-##### Before Format
-```bash
-$dirFrom = "$env:USERPROFILE\GitHub"
-$dirTo   = "D:\SYNC_COLD\BACKUP\GitHub"
-
-if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
-robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
-```
-
-##### After Format
-```bash
-$dirFrom = "D:\SYNC_COLD\BACKUP\GitHub"
-$dirTo   = "$env:USERPROFILE\GitHub"
-
-if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
-robocopy "$dirFrom" "$dirTo" /MIR /R:1 /W:1 /NFL /NDL /NP
-```
-
-##### Verify
-```bash
-git config --global --add safe.directory "*"
-git -C "$env:USERPROFILE\GitHub\wiki" status
-```
-
-
-### Thunderbird
-##### Before Format
-```bash
-Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-
-$dirFrom = "$env:APPDATA\Thunderbird"
-$dirTo   = "D:\SYNC_COLD\BACKUP\Thunderbird"
-
-if (Test-Path $dirTo) { Remove-Item $dirTo -Recurse -Force }
-New-Item -ItemType Directory -Path $dirTo -Force | Out-Null
-Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
-```
-
-##### After Format
-```bash
-Stop-Process -Name thunderbird -Force -ErrorAction SilentlyContinue
-
-$dirFrom = "D:\SYNC_COLD\BACKUP\Thunderbird"
-$dirTo   = "$env:APPDATA\Thunderbird"
-
-if (-not (Test-Path $dirTo)) { New-Item -ItemType Directory -Path $dirTo -Force | Out-Null }
-Copy-Item -Path "$dirFrom\*" -Destination $dirTo -Recurse -Force
-
-& "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" --allow-downgrade
-```
-
-##### Startup Apps
-```bash
-$targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
-$startupPath = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Thunderbird.lnk"
-$wshShell = New-Object -ComObject WScript.Shell
-$shortcut = $wshShell.CreateShortcut($startupPath)
-$shortcut.TargetPath = $targetExe
-$shortcut.WindowStyle = 7
-$shortcut.Save()
 ```
