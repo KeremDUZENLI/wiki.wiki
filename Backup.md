@@ -1,7 +1,5 @@
 # SSH
-
 ### Before Format
-
 ```bash
 dirFrom="$HOME/.ssh"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
@@ -17,7 +15,7 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirTo="$dirTo_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 # Extract base check path safely with trailing slash for Windows drives
@@ -29,7 +27,7 @@ fi
 
 if [ ! -d "$checkDir" ]; then
     echo "Error: External disk not found at $checkDir"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
@@ -39,8 +37,8 @@ rclone sync \
   --delete-excluded
 ```
 
-### After Format
 
+### After Format
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/.ssh"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/.ssh"
@@ -56,12 +54,12 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirFrom="$dirFrom_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -d "$dirFrom" ]; then
     echo "Error: Backup directory not found at $dirFrom"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 mkdir -p "$dirTo"
@@ -89,16 +87,16 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
 fi
 ```
 
-### Verify
 
+### Verify
 ```bash
 ssh -T git@github.com   # type "yes"
 ```
 
+
+
 # GitHub
-
 ### Before Format
-
 ```bash
 dirFrom="$HOME/GitHub"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
@@ -114,12 +112,18 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirTo="$dirTo_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
-if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
-    echo "Error: External disk not found"
-    exit 1
+if [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    checkDir="${dirTo%%/SYNC_COLD*}/"
+else
+    checkDir="${dirTo%/SYNC_COLD*}"
+fi
+
+if [ ! -d "$checkDir" ]; then
+    echo "Error: External disk not found at $checkDir"
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
@@ -129,8 +133,8 @@ rclone sync \
   --delete-excluded
 ```
 
-### After Format
 
+### After Format
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/GitHub"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/GitHub"
@@ -146,12 +150,12 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirFrom="$dirFrom_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -d "$dirFrom" ]; then
     echo "Error: Backup directory not found at $dirFrom"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 mkdir -p "$dirTo"
@@ -161,17 +165,17 @@ rclone sync \
   "${OPTS[@]}"
 ```
 
-### Verify
 
+### Verify
 ```bash
 git config --global --add safe.directory "*"
 git -C "$HOME/GitHub/wiki" status
 ```
 
+
+
 # Thunderbird
-
 ### Before Format
-
 ```bash
 dirFrom_Linux="$HOME/.thunderbird"
 dirFrom_MacOS="$HOME/Library/Thunderbird"
@@ -199,12 +203,18 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     while tasklist 2>/dev/null | grep -i "thunderbird.exe" >/dev/null; do sleep 1; done
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
-if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
-    echo "Error: External disk not found"
-    exit 1
+if [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    checkDir="${dirTo%%/SYNC_COLD*}/"
+else
+    checkDir="${dirTo%/SYNC_COLD*}"
+fi
+
+if [ ! -d "$checkDir" ]; then
+    echo "Error: External disk not found at $checkDir"
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
@@ -223,14 +233,13 @@ rclone sync \
   --delete-excluded
 ```
 
-### After Format
 
+### After Format
 ```bash
 # Linux   : pacman -S thunderbird
 # MacOS   : brew install --cask thunderbird
 # Windows : winget install Mozilla.Thunderbird
 ```
-
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
@@ -255,12 +264,12 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     taskkill //IM thunderbird.exe 2>/dev/null || true
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -d "$dirFrom" ]; then
     echo "Error: Backup directory not found at $dirFrom"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 mkdir -p "$dirTo"
@@ -278,8 +287,8 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
 fi
 ```
 
-### Other Settings
 
+### Other Settings
 ```bash
 Thunderbird Start Page   : None
 System Integration       : Minimize Start | No Check
@@ -288,8 +297,8 @@ Date and Time Formatting : Regional settings locale: Turkish (Turkey)
 Start the week on        : Monday
 ```
 
-### Accounts Order
 
+### Accounts Order
 ```bash
 1. Close Thunderbird completely
 
@@ -302,14 +311,12 @@ Start the week on        : Monday
 > user_pref("mail.accountmanager.accounts", "account1,account2,account3")
 ```
 
+
 ### Startup Apps
-
 ##### Linux
-
 ```bash
 yay -S systray-x-common
 ```
-
 ```bash
 Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Minimize : Default minimize
@@ -317,7 +324,6 @@ Thunderbird → Add-ons & Themes → Extensions → SysTray-X
 > Icon     : Minimize to tray
 > Startup  : Start application in tray
 ```
-
 ```bash
 Preferences > LXQt Settings > Session Settings > Autostart
 > Name: Thunderbird
@@ -326,7 +332,6 @@ Preferences > LXQt Settings > Session Settings > Autostart
 ```
 
 ##### Windows
-
 ```bash
 powershell -Command '
   $targetExe = "C:\Program Files\Mozilla Thunderbird\thunderbird.exe"
