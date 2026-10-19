@@ -80,6 +80,7 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
 fi
 ```
 
+
 ### Verify
 ```bash
 ssh -T git@github.com   # type "yes"
