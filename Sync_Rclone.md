@@ -199,15 +199,11 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_EDUCATION.log"
 dirFrom="$HOME/SYNC_HOT"
 dirTo="GoogleDrive-Aiesec:SYNC_HOT"
 
-rclone bisync \
+rclone sync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log" \
-  --conflict-resolve=newer \
-  --conflict-loser=delete \
-  --resilient \
-  --recover
+  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log"
 ```
 ```bash
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log"
