@@ -81,10 +81,17 @@ git -C "$HOME/GitHub/wiki" status
 ##### Before Format
 ```bash
 pkill -f thunderbird 2>/dev/null
+while pgrep -f thunderbird >/dev/null; do
+    sleep 1
+done
+
 backupDir="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Thunderbird"
 rm -rf "$backupDir"
 mkdir -p "$backupDir"
-cp -r ~/.thunderbird/* "$backupDir/"
+
+cp -a "$HOME/.thunderbird/." "$backupDir/"
+find "$backupDir" -type f \( -name "lock" -o -name ".parentlock" -o -name "*.sqlite-wal" -o -name "*.sqlite-shm" \) -delete
+find "$backupDir" -type d \( -name "cache2" -o -name "startupCache" -o -name "shader-cache" \) -exec rm -rf {} +
 ```
 
 ##### After Format
