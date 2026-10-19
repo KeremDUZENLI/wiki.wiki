@@ -20,8 +20,15 @@ else
     exit 1
 fi
 
-if [ ! -d "${dirTo%/SYNC_COLD*}" ]; then
-    echo "Error: External disk not found"
+# Extract base check path safely with trailing slash for Windows drives
+if [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    checkDir="${dirTo%%/SYNC_COLD*}/"
+else
+    checkDir="${dirTo%/SYNC_COLD*}"
+fi
+
+if [ ! -d "$checkDir" ]; then
+    echo "Error: External disk not found at $checkDir"
     exit 1
 fi
 
