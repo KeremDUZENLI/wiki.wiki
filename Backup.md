@@ -240,11 +240,6 @@ rclone sync \
 
 ### After Format
 ```bash
-# Linux   : pacman -S rclone fuse3
-# MacOS   : brew install rclone && brew install --cask macfuse
-# Windows : winget install Rclone.Rclone && winget install WinFsp.WinFsp
-```
-```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD/BACKUP/Rclone"
 dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD/BACKUP/Rclone"
 dirFrom_Windows="D:/SYNC_COLD/BACKUP/Rclone"
