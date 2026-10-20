@@ -103,6 +103,9 @@ else
     return 1 2>/dev/null || exit 1
 fi
 
+# Clean up previous OPTS array from your profile so it doesn't duplicate
+sed -i.bak '/# Rclone Sync Options/,$d' "$TARGET_RC" 2>/dev/null || true
+
 cat << 'EOF' >> "$TARGET_RC"
 # ==============================================================================
 # Rclone Sync Options
@@ -115,12 +118,31 @@ OPTS=(
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
+  
+  # -- Unity & C# Exclusions --
   --exclude="Library/**"
   --exclude="Temp/**"
   --exclude="Logs/**"
   --exclude="Obj/**"
   --exclude="UserSettings/**"
   --exclude="MemoryCaptures/**"
+  --exclude="build/**"
+  --exclude="dist/**"
+  --exclude="*.csproj"
+  --exclude="*.sln"
+  --exclude="*.slnx"
+  
+  # -- Python & Node Exclusions --
+  --exclude="venv/**"
+  --exclude=".venv/**"
+  --exclude="__pycache__/**"
+  --exclude=".pytest_cache/**"
+  --exclude=".ipynb_checkpoints/**"
+  --exclude="node_modules/**"
+  
+  # -- System & IDE Metadata Exclusions --
+  --exclude=".vscode/**"
+  --exclude="Downloads/**"
   --exclude="desktop.ini"
   --exclude="Thumbs.db"
   --exclude='~$*'
@@ -138,8 +160,6 @@ OPTS=(
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 )
-
-
 EOF
 
 source "$TARGET_RC"
