@@ -151,8 +151,8 @@ rclone config reconnect <DriveName>:   # re-authenticate
 
 ---
 
-# SYNC
-### InternalHD <-> GoogleDrive
+# SYNC_HOT
+### GoogleDrive-Personal
 ```bash
 dirFrom="$HOME/SYNC_HOT/DOCUMENTS"
 dirTo="GoogleDrive-Personal:SYNC_HOT/DOCUMENTS"
@@ -161,18 +161,18 @@ rclone bisync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_DOCUMENTS.log" \
+  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive-Personal.log" \
   --conflict-resolve=newer \
   --conflict-loser=delete \
   --resilient \
   --recover
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_DOCUMENTS.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive-Personal.log"
 ```
 
 
-### InternalHD <-> OneDrive
+### OneDrive-Unideb
 ```bash
 dirFrom="$HOME/SYNC_HOT/EDUCATION"
 dirTo="OneDrive-Unideb:SYNC_HOT/EDUCATION"
@@ -181,20 +181,18 @@ rclone bisync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_EDUCATION.log" \
+  --log-file "$HOME/Desktop/SYNC_HOT_OneDrive-Unideb.log" \
   --conflict-resolve=newer \
   --conflict-loser=delete \
   --resilient \
   --recover
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_EDUCATION.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Unideb.log"
 ```
 
----
 
-# SYNC_HOT
-### InternalHD --> GoogleDrive
+### GoogleDrive-Aiesec
 ```bash
 dirFrom="$HOME/SYNC_HOT"
 dirTo="GoogleDrive-Aiesec:SYNC_HOT"
@@ -203,10 +201,26 @@ rclone sync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log"
+  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive-Aiesec.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_GoogleDrive.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive-Aiesec.log"
+```
+
+
+### OneDrive-Kunstuni
+```bash
+dirFrom="$HOME/SYNC_HOT"
+dirTo="OneDrive-Kunstuni:SYNC_HOT"
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni.log"
 ```
 
 
@@ -225,7 +239,9 @@ rclone sync \
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDrive.log"
 ```
 
+---
 
+# SYNC_HOT
 ### GoogleDrive --> ExternalHD
 ```bash
 dirFrom="GoogleDrive-Aiesec:SYNC_HOT"
