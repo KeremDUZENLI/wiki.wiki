@@ -313,7 +313,7 @@ elif [ "$os_name" = "Darwin" ]; then
 elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
     dirFrom="$dirFrom_Windows"
     dirTo="$dirTo_Windows"
-    taskkill //IM thunderbird.exe 2>/dev/null || true
+    taskkill //F //IM thunderbird.exe 2>/dev/null || true
     while tasklist 2>/dev/null | grep -i "thunderbird.exe" >/dev/null; do sleep 1; done
 else
     echo "Error: Unsupported operating system: $os_name"
