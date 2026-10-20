@@ -86,8 +86,7 @@ rclone about OneDrive-Kunstuni:
 ```
 
 
-### Configuration
-##### Options
+### Options
 ```bash
 os_name="$(uname -s)"
 if [ "$os_name" = "Darwin" ]; then
@@ -139,7 +138,7 @@ source "$TARGET_RC"
 ```
 
 
-##### Tips
+### Tips
 ```bash
 rclone config reconnect <DriveName>:   # re-authenticate
 --resync --resync-mode=newer           # cannot find prior listings
