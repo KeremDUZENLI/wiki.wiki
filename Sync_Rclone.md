@@ -118,28 +118,7 @@ OPTS=(
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
-  
-  # -- Unity & C# Exclusions --
-  --exclude="Library/**"
-  --exclude="Temp/**"
-  --exclude="Logs/**"
-  --exclude="Obj/**"
-  --exclude="UserSettings/**"
-  --exclude="MemoryCaptures/**"
-  --exclude="build/**"
-  --exclude="dist/**"
-  --exclude="*.csproj"
-  --exclude="*.sln"
-  --exclude="*.slnx"
-  
-  # -- Python & Node Exclusions --
-  --exclude="venv/**"
-  --exclude=".venv/**"
-  --exclude="__pycache__/**"
-  --exclude=".pytest_cache/**"
-  --exclude=".ipynb_checkpoints/**"
-  --exclude="node_modules/**"
-  
+
   # -- System & IDE Metadata Exclusions --
   --exclude=".vscode/**"
   --exclude="Downloads/**"
@@ -159,7 +138,30 @@ OPTS=(
   --exclude="lost+found/**"
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
+
+  # -- Python & Node Exclusions --
+  --exclude="venv/**"
+  --exclude=".venv/**"
+  --exclude="__pycache__/**"
+  --exclude=".pytest_cache/**"
+  --exclude=".ipynb_checkpoints/**"
+  --exclude="node_modules/**"
+
+  # -- Unity & C# Exclusions --
+  --exclude="Library/**"
+  --exclude="Temp/**"
+  --exclude="Logs/**"
+  --exclude="Obj/**"
+  --exclude="UserSettings/**"
+  --exclude="MemoryCaptures/**"
+  --exclude="build/**"
+  --exclude="dist/**"
+  --exclude="*.csproj"
+  --exclude="*.sln"
+  --exclude="*.slnx"
 )
+
+
 EOF
 
 source "$TARGET_RC"
