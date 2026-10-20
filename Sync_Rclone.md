@@ -115,6 +115,12 @@ OPTS=(
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
+  --exclude="Library/**"
+  --exclude="Temp/**"
+  --exclude="Logs/**"
+  --exclude="Obj/**"
+  --exclude="UserSettings/**"
+  --exclude="MemoryCaptures/**"
   --exclude="desktop.ini"
   --exclude="Thumbs.db"
   --exclude='~$*'
@@ -132,6 +138,8 @@ OPTS=(
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 )
+
+
 EOF
 
 source "$TARGET_RC"
