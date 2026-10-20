@@ -60,6 +60,13 @@ EOF
 source ~/.zshrc
 ```
 
+### Restore Point Disable
+```bash
+sudo tmutil disable
+tmutil destinationinfo
+tmutil listlocalsnapshots /
+```
+
 ### Network
 ```bash
 brew install --cask lulu
