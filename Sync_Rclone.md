@@ -103,10 +103,11 @@ else
     return 1 2>/dev/null || exit 1
 fi
 
-# Clean up previous OPTS array from your profile so it doesn't duplicate
-sed -i.bak '/# Rclone Sync Options/,$d' "$TARGET_RC" 2>/dev/null || true
+# Safely remove only the Rclone block without deleting subsequent profile settings
+sed -i.bak '/# >>> RCLONE OPTS >>>/,/# <<< RCLONE OPTS <<</d' "$TARGET_RC" 2>/dev/null || true
 
 cat << 'EOF' >> "$TARGET_RC"
+# >>> RCLONE OPTS >>>
 # ==============================================================================
 # Rclone Sync Options
 # ==============================================================================
@@ -118,16 +119,27 @@ OPTS=(
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
+  --skip-links
+  --drive-skip-gdocs
 
-  # -- System & IDE Metadata Exclusions --
+  # -- System & IDE Metadata Exclusions (Win11 / Sonoma / Arch) --
   --exclude=".vscode/**"
+  --exclude=".idea/**"
   --exclude="Downloads/**"
   --exclude="desktop.ini"
   --exclude="Thumbs.db"
+  --exclude="ehthumbs.db"
+  --exclude="*.stackdump"
   --exclude='~$*'
+  --exclude=".*.swp"
+  --exclude=".*.swo"
+  --exclude=".fuse_hidden*"
+  --exclude=".directory"
   --exclude="**/._*"
   --exclude=$'Icon\r'
   --exclude=".DS_Store"
+  --exclude=".AppleDouble/**"
+  --exclude=".DocumentRevisions-V100/**"
   --exclude=".Trash/**"
   --exclude=".Trash-*/**"
   --exclude=".Spotlight-V100/**"
@@ -139,29 +151,37 @@ OPTS=(
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 
-  # -- Python & Node Exclusions --
+  # -- Python, Node & LaTeX Exclusions --
   --exclude="venv/**"
   --exclude=".venv/**"
   --exclude="__pycache__/**"
   --exclude=".pytest_cache/**"
   --exclude=".ipynb_checkpoints/**"
   --exclude="node_modules/**"
+  --exclude="*.aux"
+  --exclude="*.fdb_latexmk"
+  --exclude="*.fls"
+  --exclude="*.synctex.gz"
 
   # -- Unity & C# Exclusions --
   --exclude="Library/**"
   --exclude="Temp/**"
   --exclude="Logs/**"
   --exclude="Obj/**"
+  --exclude="obj/**"
+  --exclude="bin/**"
+  --exclude="Build/**"
+  --exclude="Builds/**"
   --exclude="UserSettings/**"
   --exclude="MemoryCaptures/**"
+  --exclude="Recordings/**"
   --exclude="build/**"
   --exclude="dist/**"
   --exclude="*.csproj"
   --exclude="*.sln"
   --exclude="*.slnx"
 )
-
-
+# <<< RCLONE OPTS <<<
 EOF
 
 source "$TARGET_RC"
