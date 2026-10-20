@@ -244,7 +244,7 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     mountPoint="$mount_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone mount "$dirFrom" "$mountPoint" \
@@ -252,8 +252,17 @@ rclone mount "$dirFrom" "$mountPoint" \
   --buffer-size 64M
 ```
 ```bash
-du -sh "$LOCALAPPDATA/rclone/vfs" 2>/dev/null || echo "Cache empty"
-rm -rf "$LOCALAPPDATA/rclone/vfs"
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    vfsDir="$HOME/.cache/rclone/vfs"
+elif [ "$os_name" = "Darwin" ]; then
+    vfsDir="$HOME/Library/Caches/rclone/vfs"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    vfsDir="$LOCALAPPDATA/rclone/vfs"
+fi
+
+du -sh "$vfsDir" 2>/dev/null || echo "Cache empty"
+rm -rf "$vfsDir"
 ```
 
 
@@ -291,12 +300,18 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirTo="$dirTo_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
-if [ ! -d "$dirTo" ]; then
-    echo "Error: External disk not mounted at $dirTo"
-    exit 1
+if [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    checkDir="${dirTo%%/SYNC_HOT*}/"
+else
+    checkDir="${dirTo%/SYNC_HOT*}"
+fi
+
+if [ ! -d "$checkDir" ]; then
+    echo "Error: External disk not mounted at $checkDir"
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
@@ -326,12 +341,12 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirFrom="$dirFrom_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -d "$dirFrom" ]; then
     echo "Error: External disk not found at $dirFrom"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
@@ -361,12 +376,12 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     dirFrom="$dirFrom_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ ! -d "$dirFrom" ]; then
     echo "Error: External disk not found at $dirFrom"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 rclone sync \
