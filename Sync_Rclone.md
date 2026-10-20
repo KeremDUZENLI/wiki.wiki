@@ -223,60 +223,42 @@ rclone sync \
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni.log"
 ```
 
-
-### GoogleDrive --> OneDrive
-```bash
-dirFrom="GoogleDrive-Aiesec:SYNC_HOT"
-dirTo="OneDrive-Kunstuni:SYNC_HOT"
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDrive.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_OneDrive.log"
-```
-
 ---
 
-# SYNC_HOT
-### GoogleDrive --> ExternalHD
+# SYNC_COLD
+### Mount GoogleDrive
 ```bash
-dirFrom="GoogleDrive-Aiesec:SYNC_HOT"
-dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
-dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
-dirTo_Windows="D:/SYNC_HOT"
+dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
+mount_Linux="$HOME/SYNC_COLD"
+mount_MacOS="$HOME/SYNC_COLD"
+mount_Windows="X:"
 
 os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
-    dirTo="$dirTo_Linux"
+    mkdir -p "$mount_Linux"
+    mountPoint="$mount_Linux"
 elif [ "$os_name" = "Darwin" ]; then
-    dirTo="$dirTo_MacOS"
+    mkdir -p "$mount_MacOS"
+    mountPoint="$mount_MacOS"
 elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirTo="$dirTo_Windows"
+    mountPoint="$mount_Windows"
 else
     echo "Error: Unsupported operating system: $os_name"
     exit 1
 fi
 
-if [ ! -d "$dirTo" ]; then
-    echo "Error: External disk not found at $dirTo"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive_ExternalHD.log"
+rclone mount "$dirFrom" "$mountPoint" \
+  --vfs-cache-mode writes \
+  --buffer-size 64M
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive_ExternalHD.log"
+du -sh "$LOCALAPPDATA/rclone/vfs" 2>/dev/null || echo "Cache empty"
+rm -rf "$LOCALAPPDATA/rclone/vfs"
 ```
 
+---
 
+# SYNC_EXTERNAL
 ### ExternalHD --> GoogleDrive
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
@@ -312,125 +294,6 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_ExternalHD_Google
 ```
 
 
-### InternalHD --> ExternalHD
-```bash
-dirFrom="$HOME/SYNC_HOT"
-dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
-dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
-dirTo_Windows="D:/SYNC_HOT"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    dirTo="$dirTo_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    dirTo="$dirTo_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirTo="$dirTo_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$dirTo" ]; then
-    echo "Error: External disk not mounted at $dirTo"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
-```
-
----
-
-# SYNC_COLD
-### Mount GoogleDrive
-```bash
-dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
-mount_Linux="$HOME/SYNC_COLD"
-mount_MacOS="$HOME/SYNC_COLD"
-mount_Windows="X:"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    mkdir -p "$mount_Linux"
-    mountPoint="$mount_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    mkdir -p "$mount_MacOS"
-    mountPoint="$mount_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    mountPoint="$mount_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-rclone mount "$dirFrom" "$mountPoint" \
-  --vfs-cache-mode writes \
-  --buffer-size 64M
-```
-```bash
-du -sh "$LOCALAPPDATA/rclone/vfs" 2>/dev/null || echo "Cache empty"
-rm -rf "$LOCALAPPDATA/rclone/vfs"
-```
-
-
-### GoogleDrive --> OneDrive
-```bash
-dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
-dirTo="OneDrive-Kunstuni:SYNC_COLD"
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneDrive.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_OneDrive.log"
-```
-
-
-### GoogleDrive --> ExternalHD
-```bash
-dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
-dirTo_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
-dirTo_MacOS="/Volumes/SanDisk/SYNC_COLD"
-dirTo_Windows="D:/SYNC_COLD"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    dirTo="$dirTo_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    dirTo="$dirTo_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirTo="$dirTo_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$dirTo" ]; then
-    echo "Error: External disk not found at $dirTo"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_COLD_GoogleDrive_ExternalHD.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_GoogleDrive_ExternalHD.log"
-```
-
-
 ### ExternalHD --> GoogleDrive
 ```bash
 dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
@@ -463,4 +326,39 @@ rclone sync \
 ```
 ```bash
 grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_ExternalHD_GoogleDrive.log"
+```
+
+
+### InternalHD --> ExternalHD
+```bash
+dirFrom="$HOME/SYNC_HOT"
+dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
+dirTo_MacOS="/Volumes/SanDisk/SYNC_HOT"
+dirTo_Windows="D:/SYNC_HOT"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirTo="$dirTo_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirTo="$dirTo_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirTo="$dirTo_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirTo" ]; then
+    echo "Error: External disk not mounted at $dirTo"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
 ```
