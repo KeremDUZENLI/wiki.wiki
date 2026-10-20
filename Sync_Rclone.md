@@ -60,7 +60,6 @@ rclone about GoogleDrive-Personal:
 rclone about GoogleDrive-Aiesec:
 ```
 
-
 ##### OneDrive
 ```bash
 rclone config
@@ -146,6 +145,9 @@ rclone config reconnect <DriveName>:   # re-authenticate
 --resync --resync-mode=newer           # cannot find prior listings
 --dry-run                              # safe run
 ```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/XXX.log"
+```
 
 ---
 
@@ -165,9 +167,6 @@ rclone bisync \
   --resilient \
   --recover
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive-Personal.log"
-```
 
 
 ### OneDrive-Unideb
@@ -185,9 +184,6 @@ rclone bisync \
   --resilient \
   --recover
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Unideb.log"
-```
 
 
 ### GoogleDrive-Aiesec
@@ -201,9 +197,6 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_HOT_GoogleDrive-Aiesec.log"
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive-Aiesec.log"
-```
 
 
 ### OneDrive-Kunstuni
@@ -216,9 +209,6 @@ rclone sync \
   "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni.log"
 ```
 
 ---
@@ -275,9 +265,6 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_COLD_OneDrive-Kunstuni.log"
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_OneDrive-Kunstuni.log"
-```
 
 ---
 
@@ -318,9 +305,6 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_EXTERNAL_External-HD.log"
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_External-HD.log"
-```
 
 
 ### GoogleDrive-Aiesec
@@ -353,9 +337,6 @@ rclone sync \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_EXTERNAL_GoogleDrive-Aiesec.log"
 ```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_GoogleDrive-Aiesec.log"
-```
 
 
 ### OneDrive-Kunstuni
@@ -387,7 +368,4 @@ rclone sync \
   "$dirTo" \
   "${OPTS[@]}" \
   --log-file "$HOME/Desktop/SYNC_EXTERNAL_OneDrive-Kunstuni.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_OneDrive-Kunstuni.log"
 ```
