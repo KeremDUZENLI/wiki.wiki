@@ -1,4 +1,4 @@
-# Setup
+# SETUP
 ### Config
 ##### GoogleDrive
 ```bash
