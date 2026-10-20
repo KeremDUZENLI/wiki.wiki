@@ -226,7 +226,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_OneDrive-Kunstuni
 ---
 
 # SYNC_COLD
-### Mount GoogleDrive
+### Mount GoogleDrive-Aiesec
 ```bash
 dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
 mount_Linux="$HOME/SYNC_COLD"
@@ -256,80 +256,26 @@ du -sh "$LOCALAPPDATA/rclone/vfs" 2>/dev/null || echo "Cache empty"
 rm -rf "$LOCALAPPDATA/rclone/vfs"
 ```
 
+
+### Backup OneDrive-Kunstuni
+```bash
+dirFrom="GoogleDrive-Aiesec:SYNC_COLD"
+dirTo="OneDrive-Kunstuni:SYNC_COLD"
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_COLD_OneDrive-Kunstuni.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_OneDrive-Kunstuni.log"
+```
+
 ---
 
 # SYNC_EXTERNAL
-### ExternalHD --> GoogleDrive
-```bash
-dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
-dirFrom_MacOS="/Volumes/SanDisk/SYNC_HOT"
-dirFrom_Windows="D:/SYNC_HOT"
-dirTo="GoogleDrive-Aiesec:SYNC_HOT"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    dirFrom="$dirFrom_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    dirFrom="$dirFrom_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirFrom="$dirFrom_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$dirFrom" ]; then
-    echo "Error: External disk not found at $dirFrom"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_ExternalHD_GoogleDrive.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_ExternalHD_GoogleDrive.log"
-```
-
-
-### ExternalHD --> GoogleDrive
-```bash
-dirFrom_Linux="/run/media/$USER/SanDisk/SYNC_COLD"
-dirFrom_MacOS="/Volumes/SanDisk/SYNC_COLD"
-dirFrom_Windows="D:/SYNC_COLD"
-dirTo="GoogleDrive-Aiesec:SYNC_COLD"
-
-os_name="$(uname -s)"
-if [ "$os_name" = "Linux" ]; then
-    dirFrom="$dirFrom_Linux"
-elif [ "$os_name" = "Darwin" ]; then
-    dirFrom="$dirFrom_MacOS"
-elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
-    dirFrom="$dirFrom_Windows"
-else
-    echo "Error: Unsupported operating system: $os_name"
-    exit 1
-fi
-
-if [ ! -d "$dirFrom" ]; then
-    echo "Error: External disk not found at $dirFrom"
-    exit 1
-fi
-
-rclone sync \
-  "$dirFrom" \
-  "$dirTo" \
-  "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_COLD_ExternalHD_GoogleDrive.log"
-```
-```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_COLD_ExternalHD_GoogleDrive.log"
-```
-
-
-### InternalHD --> ExternalHD
+### External-HD
 ```bash
 dirFrom="$HOME/SYNC_HOT"
 dirTo_Linux="/run/media/$USER/SanDisk/SYNC_HOT"
@@ -357,8 +303,78 @@ rclone sync \
   "$dirFrom" \
   "$dirTo" \
   "${OPTS[@]}" \
-  --log-file "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+  --log-file "$HOME/Desktop/SYNC_EXTERNAL_External-HD.log"
 ```
 ```bash
-grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_InternalHD_ExternalHD.log"
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_External-HD.log"
+```
+
+
+### GoogleDrive-Aiesec
+```bash
+dirFrom_Linux="/run/media/$USER/SanDisk"
+dirFrom_MacOS="/Volumes/SanDisk"
+dirFrom_Windows="D:/"
+dirTo="GoogleDrive-Aiesec:"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: External disk not found at $dirFrom"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_EXTERNAL_GoogleDrive-Aiesec.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_GoogleDrive-Aiesec.log"
+```
+
+
+### OneDrive-Kunstuni
+```bash
+dirFrom_Linux="/run/media/$USER/SanDisk"
+dirFrom_MacOS="/Volumes/SanDisk"
+dirFrom_Windows="D:/"
+dirTo="OneDrive-Kunstuni:"
+
+os_name="$(uname -s)"
+if [ "$os_name" = "Linux" ]; then
+    dirFrom="$dirFrom_Linux"
+elif [ "$os_name" = "Darwin" ]; then
+    dirFrom="$dirFrom_MacOS"
+elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
+    dirFrom="$dirFrom_Windows"
+else
+    echo "Error: Unsupported operating system: $os_name"
+    exit 1
+fi
+
+if [ ! -d "$dirFrom" ]; then
+    echo "Error: External disk not found at $dirFrom"
+    exit 1
+fi
+
+rclone sync \
+  "$dirFrom" \
+  "$dirTo" \
+  "${OPTS[@]}" \
+  --log-file "$HOME/Desktop/SYNC_EXTERNAL_OneDrive-Kunstuni.log"
+```
+```bash
+grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_EXTERNAL_OneDrive-Kunstuni.log"
 ```
