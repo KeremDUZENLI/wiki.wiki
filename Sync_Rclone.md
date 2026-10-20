@@ -153,7 +153,7 @@ rclone config reconnect <DriveName>:   # re-authenticate
 ### GoogleDrive-Personal
 ```bash
 dirFrom="$HOME/SYNC_HOT/DOCUMENTS"
-dirTo="GoogleDrive-Personal:SYNC_HOT/DOCUMENTS"
+dirTo="GoogleDrive-Personal:DOCUMENTS"
 
 rclone bisync \
   "$dirFrom" \
@@ -173,7 +173,7 @@ grep -E "Copied|Deleted|Renamed|ERROR" "$HOME/Desktop/SYNC_HOT_GoogleDrive-Perso
 ### OneDrive-Unideb
 ```bash
 dirFrom="$HOME/SYNC_HOT/EDUCATION"
-dirTo="OneDrive-Unideb:SYNC_HOT/EDUCATION"
+dirTo="OneDrive-Unideb:EDUCATION"
 
 rclone bisync \
   "$dirFrom" \
