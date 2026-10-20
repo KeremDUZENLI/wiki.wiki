@@ -102,7 +102,7 @@ elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]];
     fi
 else
     echo "Error: Unsupported operating system: $os_name"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 cat << 'EOF' >> "$TARGET_RC"
@@ -134,8 +134,6 @@ OPTS=(
   --exclude='$RECYCLE.BIN/**'
   --exclude="System Volume Information/**"
 )
-
-
 EOF
 
 source "$TARGET_RC"
