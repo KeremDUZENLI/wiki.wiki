@@ -368,14 +368,17 @@ if [ "$os_name" = "Linux" ]; then
     dirFrom="$dirFrom_Linux"
     dirTo="$dirTo_Linux"
     pkill -f -i thunderbird 2>/dev/null || true
+    while pgrep -f -i thunderbird >/dev/null; do sleep 1; done
 elif [ "$os_name" = "Darwin" ]; then
     dirFrom="$dirFrom_MacOS"
     dirTo="$dirTo_MacOS"
     pkill -f -i thunderbird 2>/dev/null || true
+    while pgrep -f -i thunderbird >/dev/null; do sleep 1; done
 elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
     dirFrom="$dirFrom_Windows"
     dirTo="$dirTo_Windows"
-    taskkill //IM thunderbird.exe 2>/dev/null || true
+    taskkill //F //IM thunderbird.exe 2>/dev/null || true
+    while tasklist 2>/dev/null | grep -i "thunderbird.exe" >/dev/null; do sleep 1; done
 else
     echo "Error: Unsupported operating system: $os_name"
     return 1 2>/dev/null || exit 1
