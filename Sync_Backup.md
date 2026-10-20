@@ -37,6 +37,7 @@ OPTS=(
   --log-level=INFO
   --transfers=4
   --checkers=8
+  --no-perms
   --fast-list
   --modify-window=2s
   --onedrive-chunk-size=100M
