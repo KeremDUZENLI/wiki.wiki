@@ -109,7 +109,7 @@ cat << 'EOF' >> "$TARGET_RC"
 # ==============================================================================
 OPTS=(
   --progress
-  --log-level=NOTICE
+  --log-level=INFO
   --transfers=4
   --checkers=8
   --fast-list
