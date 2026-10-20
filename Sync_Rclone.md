@@ -236,7 +236,8 @@ fi
 
 rclone mount "$dirFrom" "$mountPoint" \
   --vfs-cache-mode writes \
-  --buffer-size 64M
+  --buffer-size 64M \
+  --links
 ```
 ```bash
 os_name="$(uname -s)"
