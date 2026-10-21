@@ -1,9 +1,27 @@
 # Rclone Setup
 ### Install
+##### Linux
 ```bash
-# Linux   : pacman -S rclone fuse3
-# MacOS   : brew install rclone && brew install --cask macfuse
-# Windows : winget install Rclone.Rclone && winget install WinFsp.WinFsp
+pacman -S rclone
+```
+```bash
+pacman -S fuse3
+````
+
+##### MacOS
+```bash
+brew install rclone
+```
+```bash
+brew install --cask macfuse
+```
+
+##### Windows
+```bash
+winget install Rclone.Rclone
+```
+```bash
+winget install WinFsp.WinFsp
 ```
 
 
