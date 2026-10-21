@@ -172,17 +172,20 @@ os_name="$(uname -s)"
 if [ "$os_name" = "Linux" ]; then
     mkdir -p "$mount_Linux"
     mountPoint="$mount_Linux"
+    mountCmd="mount"
 elif [ "$os_name" = "Darwin" ]; then
     mkdir -p "$mount_MacOS"
     mountPoint="$mount_MacOS"
+    mountCmd="nfsmount"
 elif [[ "$os_name" == MINGW* || "$os_name" == MSYS* || "$os_name" == CYGWIN* ]]; then
     mountPoint="$mount_Windows"
+    mountCmd="mount"
 else
     echo "Error: Unsupported operating system: $os_name"
     return 1 2>/dev/null || exit 1
 fi
 
-rclone mount "$dirFrom" "$mountPoint" \
+rclone $mountCmd "$dirFrom" "$mountPoint" \
   --vfs-cache-mode writes \
   --buffer-size 64M \
   --links
