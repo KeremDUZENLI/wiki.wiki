@@ -12,9 +12,6 @@ pacman -S fuse3
 ```bash
 brew install rclone
 ```
-```bash
-brew install --cask macfuse
-```
 
 ##### Windows
 ```bash
