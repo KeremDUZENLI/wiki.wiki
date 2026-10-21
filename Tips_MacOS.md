@@ -71,6 +71,11 @@ tmutil listlocalsnapshots /
 ```bash
 brew install --cask lulu
 ```
+```bash
+Settings > Mode > Passive Mode
+> New connections : Allowed
+> Rules for new   : No
+```
 
 ### Mouse
 ```bash
