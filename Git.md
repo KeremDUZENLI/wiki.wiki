@@ -22,7 +22,7 @@
 # (*) Use the native Windows Secure Channel library  (Selected)
 
 # SCREEN 5: Line Ending Conversions
-# (*) Checkout as-is, commit Unix-style line endings (Option 2: core.autocrlf = input)
+# (*) Checkout as-is, commit as-is                   (Option 3: core.autocrlf = false)
 
 # SCREEN 6: Terminal Emulator
 # (*) Use MinTTY (the default terminal of MSYS2)     (Selected)
@@ -40,7 +40,8 @@
 ```bash
 git config --global core.editor "nano"
 git config --global http.sslBackend "schannel"
-git config --global core.autocrlf "input"
+git config --global core.autocrlf "false"
+git config --global core.filemode false
 git config --global pull.rebase "false"
 git config --global credential.helper "manager"
 git config --global core.fscache true
@@ -69,7 +70,7 @@ brew install git
 ```
 ```bash
 git config --global core.editor "nano"
-git config --global core.autocrlf input
+git config --global core.autocrlf false
 git config --global pull.rebase false
 git config --global credential.helper osxkeychain
 git config --global core.filemode false
