@@ -66,7 +66,7 @@ EOF
 
 ### MacOS
 ```bash
-brew install git
+brew install git git-lfs
 ```
 ```bash
 git config --global core.editor "nano"
