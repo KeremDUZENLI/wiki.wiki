@@ -1,5 +1,6 @@
 # GIT INSTALL
 ### Windows
+##### GUI
 ```bash
 ### SCREEN 1: Select Components
 # [ ] Additional icons -> On the Desktop             (Unchecked)
@@ -37,6 +38,8 @@
 # [X] Enable file system caching                     (Checked: core.fscache = true)
 # [ ] Enable symbolic links                          (Unchecked: core.symlinks = false)
 ```
+
+##### GIT Config
 ```bash
 git config --global core.editor "nano"
 git config --global http.sslBackend "schannel"
@@ -64,10 +67,17 @@ Thumbs.db
 EOF
 ```
 
+
 ### MacOS
+##### Install
 ```bash
-brew install git git-lfs
+brew install git 
 ```
+```bash
+brew install git-lfs
+```
+
+##### GIT Config
 ```bash
 git config --global core.editor "nano"
 git config --global core.autocrlf false
@@ -91,6 +101,31 @@ __pycache__/
 .idea/
 Thumbs.db
 EOF
+```
+
+##### GIT LFS
+```bash
+# 1. Download the official pre-compiled ARM64 .zip payload
+curl -L -o ~/Downloads/git-lfs-darwin-arm64.zip https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-darwin-arm64-v3.5.1.zip
+
+# 2. Extract the archive into a temporary directory
+unzip ~/Downloads/git-lfs-darwin-arm64.zip -d ~/Downloads/git-lfs-mac
+
+# 3. Inject the binary into the global macOS Unix path
+sudo mv ~/Downloads/git-lfs-mac/git-lfs-3.5.1/git-lfs /usr/local/bin/
+
+# 4. Grant executable permissions
+sudo chmod +x /usr/local/bin/git-lfs
+
+# 5. Eradicate temporary payloads
+rm -rf ~/Downloads/git-lfs-darwin-arm64.zip ~/Downloads/git-lfs-mac
+
+# 6. Initialize global hooks
+git lfs install
+```
+```bash
+# Applying to Repositories
+git lfs update --force
 ```
 
 ---
