@@ -82,6 +82,15 @@ Settings > Mode > Passive Mode
 brew install --cask linearmouse
 ```
 
+### Folders List View
+```bash
+cd / > cmd + J > Use as defaults
+```
+```bash
+find ~ -name ".DS_Store" -type f -delete 2>/dev/null
+killall Finder
+```
+
 
 
 # Programs Fix
