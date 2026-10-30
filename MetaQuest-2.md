@@ -10,7 +10,7 @@ android_winusb.inf
 ```
 
 
-### SDK Platform-Tools for Windows
+### SDK Platform-Tools
 ##### Download
 ```bash
 developer.android.com/tools/releases/platform-tools
