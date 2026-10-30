@@ -33,6 +33,18 @@ C:\Program Files\Meta Horizon\Support\oculus-drivers\oculus-driver.exe
 
 
 ### Verify
-```cmd
+##### Link
+```bash
 adb devices
+```
+##### Details
+```bash
+echo "=== HARDWARE IDENTITY =="
+adb shell getprop | grep -E "ro.product.model|ro.product.device|ro.serialno"
+
+echo -e "\n=== OS & FIRMWARE BUILD =="
+adb shell getprop | grep -E "ro.build.version.release|ro.build.display.id|ro.build.version.incremental"
+
+echo -e "\n=== BATTERY & THERMAL STATUS =="
+adb shell dumpsys battery
 ```
