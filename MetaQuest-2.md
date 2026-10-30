@@ -43,11 +43,14 @@ adb devices
 
 ##### Details
 ```bash
-echo "=== HARDWARE IDENTITY =="
-adb shell getprop | grep -E "ro.product.model|ro.product.device|ro.serialno"
+echo "=== HARDWARE & SERIAL IDENTITY =="
+adb shell getprop | grep -E "ro.product.model|ro.product.device|ro.serialno|ro.boot.hardware"
 
-echo -e "\n=== OS & FIRMWARE BUILD =="
-adb shell getprop | grep -E "ro.build.version.release|ro.build.display.id|ro.build.version.incremental"
+echo -e "\n=== META FIRMWARE & OS BUILD (DEEP PROFILE) =="
+adb shell getprop | grep -E "ro.build.version.release|ro.build.display.id|ro.build.version.incremental|ro.build.id|ro.build.version.sdk"
+
+echo -e "\n=== META OS FLAVOR & PROVISIONING =="
+adb shell getprop | grep -E "ro.oculus|ro.quest|ro.build.type|ro.build.tags"
 
 echo -e "\n=== BATTERY & THERMAL STATUS =="
 adb shell dumpsys battery
