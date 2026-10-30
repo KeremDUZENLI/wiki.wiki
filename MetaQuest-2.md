@@ -55,3 +55,12 @@ adb shell getprop | grep -E "ro.oculus|ro.quest|ro.build.type|ro.build.tags"
 echo -e "\n=== BATTERY & THERMAL STATUS =="
 adb shell dumpsys battery
 ```
+
+
+
+# Softwares
+### Meta Quest Developer Hub
+##### Download
+```bash
+https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
+```
