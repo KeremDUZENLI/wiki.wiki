@@ -1,4 +1,4 @@
-# Drivers
+# DRIVERS
 ### Oculus ADB Drivers
 ##### Download
 ```bash
@@ -58,7 +58,7 @@ adb shell dumpsys battery
 
 
 
-# Softwares
+# SOFTWARES
 ### Meta Quest Developer Hub
 ##### Download
 ```bash
