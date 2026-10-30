@@ -4,6 +4,7 @@
 ```bash
 developer.oculus.com/downloads/package/oculus-adb-drivers/
 ```
+
 ##### Install
 ```bash
 android_winusb.inf
@@ -15,10 +16,12 @@ android_winusb.inf
 ```bash
 developer.android.com/tools/releases/platform-tools
 ```
+
 ##### Extract
 ```bash
 C:\platform-tools
 ```
+
 ##### Environment Variables
 ```bash
 Environment Variables > User variables > Path > New : C:\platform-tools
@@ -37,6 +40,7 @@ C:\Program Files\Meta Horizon\Support\oculus-drivers\oculus-driver.exe
 ```bash
 adb devices
 ```
+
 ##### Details
 ```bash
 echo "=== HARDWARE IDENTITY =="
