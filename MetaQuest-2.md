@@ -59,6 +59,18 @@ adb shell dumpsys battery
 
 
 # SOFTWARES
+### Meta Horizon Link
+##### Download
+```bash
+https://www.meta.com/quest/setup/
+```
+
+##### Settings
+```bash
+Settings > General > Unknown sources : On
+```
+
+
 ### Meta Quest Developer Hub
 ##### Download
 ```bash
