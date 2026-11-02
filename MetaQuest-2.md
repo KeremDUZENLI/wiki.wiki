@@ -117,3 +117,10 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
   }
 }
 ```
+
+
+
+# BUILD
+```bash
+adb install -r XXX.apk
+```
