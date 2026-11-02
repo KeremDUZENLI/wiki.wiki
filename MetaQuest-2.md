@@ -76,3 +76,44 @@ Settings > General > Unknown sources : On
 ```bash
 https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 ```
+
+
+
+# VSC Cline
+### Linux
+```bash
+{
+  "mcpServers": {
+    "unity-mcp": {
+      "command": "/home/<YourLinuxUsername>/.unity/relay/relay_linux",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+
+### MacOS
+```bash
+{
+  "mcpServers": {
+    "unity-mcp": {
+      "command": "/Users/<YourMacUsername>/.unity/relay/relay_mac_arm64.app/Contents/MacOS/relay_mac_arm64",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+
+### Windows
+```bash
+{
+  "mcpServers": {
+    "unity-mcp": {
+      "command": "C:\\Users\\krmdznl\\.unity\\relay\\relay_win.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
