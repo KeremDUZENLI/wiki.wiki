@@ -105,7 +105,7 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 adb devices
 ```
 ```bash
-ID="xxxxxxxxxxxxxx"
+ID="$(adb devices | grep "device$" | grep -v ":" | head -n 1 | cut -f1)"
 ```
 ```bash
 adb -s "$ID" shell
@@ -117,8 +117,6 @@ adb -s "$ID" tcpip 5555
 ```
 ```bash
 IP="$(adb -s "$ID" shell ip route | awk '{print $9}')"
-```
-```bash
 ID="${IP}:5555"
 ```
 ```bash
@@ -157,6 +155,7 @@ adb -s "$ID" install -r "$APK"
 # CONNECTION ERROR
 ### Background Process
 ```bash
+adb kill-server
 if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Running'}) {
     Stop-Service OVRService -Force
 }
@@ -168,22 +167,11 @@ Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -For
 ```bash
 $devs = Get-CimInstance Win32_PnPEntity -Filter "Name LIKE '%Reality Labs%'"
 if ($devs) {
-    foreach ($dev in $devs) {
-        Invoke-CimMethod -InputObject $dev -MethodName Disable
-    }
+    foreach ($dev in $devs) { Invoke-CimMethod -InputObject $dev -MethodName Disable }
     Start-Sleep -Seconds 2
-    foreach ($dev in $devs) {
-        Invoke-CimMethod -InputObject $dev -MethodName Enable
-    }
+    foreach ($dev in $devs) { Invoke-CimMethod -InputObject $dev -MethodName Enable }
     Write-Host "Reality Labs interfaces successfully restarted." -ForegroundColor Green
 } else {
-    Write-Host "Device not currently detected on USB bus. Plug it in first." -ForegroundColor Yellow
+    Write-Host "Device not detected. Plug in Headset 2 first." -ForegroundColor Yellow
 }
-```
-
-
-###
-```bash
-adb kill-server
-powershell.exe -Command "Stop-Service OVRService -Force -ErrorAction SilentlyContinue"
 ```
