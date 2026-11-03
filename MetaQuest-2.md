@@ -108,18 +108,18 @@ adb devices | grep "device$" | grep -v ":"
 ID="xxxxxxxxxxxxxx"
 ```
 ```bash
-adb connect "$ID"
+adb -s "$ID" shell
 ```
 
 ##### WIFI
 ```bash
-adb devices | grep "device$" | grep ":"
+adb -s "$ID" tcpip 5555
+```
+```bash
+adb -s "$ID" shell ip route
 ```
 ```bash
 ID="172.22.204.xxx:5555"
-```
-```bash
-adb -d tcpip 5555
 ```
 ```bash
 adb connect "$ID"
