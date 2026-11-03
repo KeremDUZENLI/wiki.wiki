@@ -123,8 +123,17 @@ ID="${IP}:5555"
 adb connect "$ID"
 ```
 
+##### WIFI Reconnect
+```bash
+adb connect 172.22.204.xxx:5555
+adb connect 172.22.204.yyy:5555
+```
+
 
 ### Details
+```bash
+ID="xxxxxxxxxxxxxx"
+```
 ```bash
 echo "=== TARGET: $ID ==="
 
@@ -144,6 +153,9 @@ adb -s "$ID" shell dumpsys battery
 
 ### Push APK
 ```bash
+ID="xxxxxxxxxxxxxx"
+```
+```bash
 APK="Zelemer-Panorama-HMD.apk"
 ```
 ```bash
@@ -151,9 +163,8 @@ adb -s "$ID" install -r "$APK"
 ```
 
 
-
-# CONNECTION ERROR
-### Background Process
+### Connection Error
+##### Background Process
 ```bash
 adb kill-server
 if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Running'}) {
@@ -162,8 +173,7 @@ if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Stat
 Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 ```
 
-
-### Reset Connection
+##### Reset Connection
 ```bash
 $devs = Get-CimInstance Win32_PnPEntity -Filter "Name LIKE '%Reality Labs%'"
 if ($devs) {
