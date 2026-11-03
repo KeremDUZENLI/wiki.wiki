@@ -100,28 +100,52 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 
 # ADB
 ### Verify
+##### USB
 ```bash
-adb devices
+adb devices | grep "device$" | grep -v ":"
+```
+
+##### WIFI
+```bash
+adb devices | grep "device$" | grep ":"
 ```
 
 
 ### Details
+##### USB
 ```bash
+ID="xxxxxxxxxxxxxx"
+```
+
+##### WIFI
+```bash
+ID="172.22.204.xxx:5555"
+```
+
+##### Execute
+```bash
+echo "=== TARGET: $ID ==="
+
 echo "=== HARDWARE & SERIAL IDENTITY =="
-adb shell getprop | grep -E "ro.product.model|ro.product.device|ro.serialno|ro.boot.hardware"
+adb -s "$ID" shell getprop | grep -E "ro.product.model|ro.product.device|ro.serialno|ro.boot.hardware"
 
 echo -e "\n=== META FIRMWARE & OS BUILD (DEEP PROFILE) =="
-adb shell getprop | grep -E "ro.build.version.release|ro.build.display.id|ro.build.version.incremental|ro.build.id|ro.build.version.sdk"
+adb -s "$ID" shell getprop | grep -E "ro.build.version.release|ro.build.display.id|ro.build.version.incremental|ro.build.id|ro.build.version.sdk"
 
 echo -e "\n=== META OS FLAVOR & PROVISIONING =="
-adb shell getprop | grep -E "ro.oculus|ro.quest|ro.build.type|ro.build.tags"
+adb -s "$ID" shell getprop | grep -E "ro.oculus|ro.quest|ro.build.type|ro.build.tags"
 
 echo -e "\n=== BATTERY & THERMAL STATUS =="
-adb shell dumpsys battery
+adb -s "$ID" shell dumpsys battery
 ```
 
 
 ### Push APK
+##### APK
 ```bash
-adb install -r XXX.apk
+APK="Zelemer-Panorama-HMD.apk"
+```
+
+##### Execute
+adb -s "$ID" install -r "$APK"
 ```
