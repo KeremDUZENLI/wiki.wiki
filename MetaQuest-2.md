@@ -107,6 +107,9 @@ adb devices | grep "device$" | grep -v ":"
 ```bash
 ID="xxxxxxxxxxxxxx"
 ```
+```bash
+adb connect "$ID"
+```
 
 ##### WIFI
 ```bash
@@ -114,6 +117,12 @@ adb devices | grep "device$" | grep ":"
 ```
 ```bash
 ID="172.22.204.xxx:5555"
+```
+```bash
+adb -d tcpip 5555
+```
+```bash
+adb connect "$ID"
 ```
 
 
