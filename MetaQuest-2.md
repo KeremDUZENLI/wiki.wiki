@@ -180,3 +180,10 @@ if ($devs) {
     Write-Host "Device not currently detected on USB bus. Plug it in first." -ForegroundColor Yellow
 }
 ```
+
+
+###
+```bash
+adb kill-server
+Stop-Service OVRService -ErrorAction SilentlyContinue
+```
