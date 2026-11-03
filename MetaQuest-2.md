@@ -166,9 +166,9 @@ adb -s "$ID" install -r "$APK"
 ##### Multiple
 ```bash
 APK="Zelemer-Panorama-HMD.apk"
-for target in $(adb devices | grep "5555" | cut -f1); do
-    echo "Deploying to $target"
-    adb -s "$target" install -r "$APK" &
+for ID in $(adb devices | grep "5555" | cut -f1); do
+    echo "Deploying to $ID"
+    adb -s "$ID" install -r "$APK" &
 done
 wait
 echo "All wireless deployments complete."
