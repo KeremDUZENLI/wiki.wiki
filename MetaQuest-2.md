@@ -154,7 +154,7 @@ adb -s "$ID" install -r "$APK"
 
 
 
-# Connection Error
+# CONNECTION ERROR
 ### Background Process
 ```bash
 if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Running'}) {
