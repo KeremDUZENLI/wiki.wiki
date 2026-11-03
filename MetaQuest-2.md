@@ -185,5 +185,5 @@ if ($devs) {
 ###
 ```bash
 adb kill-server
-Stop-Service OVRService -ErrorAction SilentlyContinue
+powershell.exe -Command "Stop-Service OVRService -Force -ErrorAction SilentlyContinue"
 ```
