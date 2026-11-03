@@ -102,7 +102,7 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 ### Connect
 ##### USB
 ```bash
-adb devices | grep "device$" | grep -v ":"
+adb devices
 ```
 ```bash
 ID="xxxxxxxxxxxxxx"
