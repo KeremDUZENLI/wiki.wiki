@@ -152,6 +152,7 @@ adb -s "$ID" shell dumpsys battery
 
 
 ### Push APK
+##### Single
 ```bash
 ID="xxxxxxxxxxxxxx"
 ```
@@ -160,6 +161,17 @@ APK="Zelemer-Panorama-HMD.apk"
 ```
 ```bash
 adb -s "$ID" install -r "$APK"
+```
+
+##### Multiple
+```bash
+APK="Zelemer-Panorama-HMD.apk"
+for target in $(adb devices | grep "5555" | cut -f1); do
+    echo "Deploying to $target"
+    adb -s "$target" install -r "$APK" &
+done
+wait
+echo "All wireless deployments complete."
 ```
 
 
