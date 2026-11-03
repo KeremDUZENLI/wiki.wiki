@@ -99,7 +99,7 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 
 
 # ADB
-### Check
+### Connect
 ##### USB
 ```bash
 adb devices | grep "device$" | grep -v ":"
@@ -116,10 +116,10 @@ adb -s "$ID" shell
 adb -s "$ID" tcpip 5555
 ```
 ```bash
-adb -s "$ID" shell ip route
+IP="$(adb -s "$ID" shell ip route | awk '{print $9}')"
 ```
 ```bash
-ID="172.22.204.xxx:5555"
+ID="${IP}:5555"
 ```
 ```bash
 adb connect "$ID"
