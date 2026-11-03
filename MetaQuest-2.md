@@ -99,30 +99,25 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 
 
 # ADB
-### Verify
+### Check
 ##### USB
 ```bash
 adb devices | grep "device$" | grep -v ":"
 ```
-
-##### WIFI
-```bash
-adb devices | grep "device$" | grep ":"
-```
-
-
-### Details
-##### USB
 ```bash
 ID="xxxxxxxxxxxxxx"
 ```
 
 ##### WIFI
 ```bash
+adb devices | grep "device$" | grep ":"
+```
+```bash
 ID="172.22.204.xxx:5555"
 ```
 
-##### Execute
+
+### Details
 ```bash
 echo "=== TARGET: $ID ==="
 
@@ -141,11 +136,9 @@ adb -s "$ID" shell dumpsys battery
 
 
 ### Push APK
-##### APK
 ```bash
 APK="Zelemer-Panorama-HMD.apk"
 ```
-
-##### Execute
+```bash
 adb -s "$ID" install -r "$APK"
 ```
