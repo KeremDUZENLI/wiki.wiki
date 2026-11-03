@@ -151,3 +151,32 @@ APK="Zelemer-Panorama-HMD.apk"
 ```bash
 adb -s "$ID" install -r "$APK"
 ```
+
+
+
+# Connection Error
+### Background Process
+```bash
+if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Running'}) {
+    Stop-Service OVRService -Force
+}
+Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+```
+
+
+### Reset Connection
+```bash
+$devs = Get-CimInstance Win32_PnPEntity -Filter "Name LIKE '%Reality Labs%'"
+if ($devs) {
+    foreach ($dev in $devs) {
+        Invoke-CimMethod -InputObject $dev -MethodName Disable
+    }
+    Start-Sleep -Seconds 2
+    foreach ($dev in $devs) {
+        Invoke-CimMethod -InputObject $dev -MethodName Enable
+    }
+    Write-Host "Reality Labs interfaces successfully restarted." -ForegroundColor Green
+} else {
+    Write-Host "Device not currently detected on USB bus. Plug it in first." -ForegroundColor Yellow
+}
+```
