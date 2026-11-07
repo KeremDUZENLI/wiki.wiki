@@ -179,7 +179,7 @@ Stop-Service OVRService -Force -ErrorAction SilentlyContinue
 Get-Process OVRServer_x64, OculusClient, Client, adb, "Meta Quest Developer Hub" -ErrorAction SilentlyContinue | Stop-Process -Force
 ```
 
-##### Cycle USB Hardware Endpoint
+##### Cycle USBs
 ```bash
 $devices = Get-PnpDevice | Where-Object { $_.FriendlyName -like "*Reality Labs*" }
 foreach ($dev in $devices) {
@@ -187,7 +187,7 @@ foreach ($dev in $devices) {
 }
 ```
 
-##### Relaunch ADB Daemon
+##### Relaunch ADB
 ```bash
 Start-Service OVRService
 adb start-server
