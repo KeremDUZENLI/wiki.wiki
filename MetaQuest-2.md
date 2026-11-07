@@ -197,3 +197,44 @@ if ($devs) {
     Write-Host "Device not detected. Plug in Headset 2 first." -ForegroundColor Yellow
 }
 ```
+
+
+##### 1. Terminate hung runtime processes
+```bash
+adb kill-server
+Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+```
+
+##### 2. Cycle the parent USB 3.0 Root Hubs (clears physical transceiver freeze)
+```bash
+$hubs = Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -like "*USB Root Hub (USB 3.0)*" }
+if ($hubs) {
+    foreach ($hub in $hubs) {
+        Invoke-CimMethod -InputObject $hub -MethodName Disable | Out-Null
+    }
+    Start-Sleep -Seconds 2
+    foreach ($hub in $hubs) {
+        Invoke-CimMethod -InputObject $hub -MethodName Enable | Out-Null
+    }
+    Write-Host "USB 3.0 Root Hubs successfully cycled." -ForegroundColor Green
+}
+```
+
+##### 3. Force Windows PnP manager to execute a hardware bus rescan
+```bash
+pnputil /scan-devices | Out-Null
+Start-Sleep -Seconds 2
+
+# 4. Relaunch Meta runtime daemon and ADB server
+if ((Get-Service OVRService -ErrorAction SilentlyContinue).Status -ne 'Running') {
+    Start-Service OVRService
+} else {
+    Restart-Service OVRService -Force
+}
+adb start-server
+```
+
+##### 5. Output active enumerated endpoints
+```bash
+adb devices
+```
