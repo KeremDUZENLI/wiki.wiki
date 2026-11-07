@@ -125,13 +125,9 @@ adb connect "$ID"
 
 ##### Reconnect WIFI
 ```bash
-adb devices
-```
-```bash
 adb connect 172.22.204.xxx:5555
 adb connect 172.22.204.yyy:5555
 ```
-
 
 ##### Show Details
 ```bash
