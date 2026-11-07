@@ -161,7 +161,8 @@ adb -s "$ID" install -r "$APK"
 
 ##### Multiple
 ```bash
-APK="Zelemer-Panorama-HMD.apk"
+APK="XXX.apk"
+
 for ID in $(adb devices | grep "5555" | cut -f1); do
     echo "Deploying to $ID"
     adb -s "$ID" install -r "$APK" &
