@@ -123,7 +123,10 @@ ID="${IP}:5555"
 adb connect "$ID"
 ```
 
-##### WIFI Reconnect
+##### Reconnect WIFI
+```bash
+adb devices
+```
 ```bash
 adb connect 172.22.204.xxx:5555
 adb connect 172.22.204.yyy:5555
@@ -176,65 +179,24 @@ echo "All wireless deployments complete."
 
 
 ### Connection Error
-##### Background Process
+##### Terminate Daemons
 ```bash
 adb kill-server
-if (Get-Service OVRService -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Running'}) {
-    Stop-Service OVRService -Force
-}
-Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Stop-Service OVRService -Force -ErrorAction SilentlyContinue
+Get-Process OVRServer_x64, OculusClient, Client, adb, "Meta Quest Developer Hub" -ErrorAction SilentlyContinue | Stop-Process -Force
 ```
 
-##### Reset Connection
+##### Cycle USB Hardware Endpoint
 ```bash
-$devs = Get-CimInstance Win32_PnPEntity -Filter "Name LIKE '%Reality Labs%'"
-if ($devs) {
-    foreach ($dev in $devs) { Invoke-CimMethod -InputObject $dev -MethodName Disable }
-    Start-Sleep -Seconds 2
-    foreach ($dev in $devs) { Invoke-CimMethod -InputObject $dev -MethodName Enable }
-    Write-Host "Reality Labs interfaces successfully restarted." -ForegroundColor Green
-} else {
-    Write-Host "Device not detected. Plug in Headset 2 first." -ForegroundColor Yellow
+$devices = Get-PnpDevice | Where-Object { $_.FriendlyName -like "*Reality Labs*" }
+foreach ($dev in $devices) {
+    pnputil /restart-device "$($dev.InstanceId)" | Out-Null
 }
 ```
 
-
-##### 1. Terminate hung runtime processes
+##### Relaunch ADB Daemon
 ```bash
-adb kill-server
-Get-Process OVRServer_x64, adb -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-```
-
-##### 2. Cycle the parent USB 3.0 Root Hubs (clears physical transceiver freeze)
-```bash
-$hubs = Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -like "*USB Root Hub (USB 3.0)*" }
-if ($hubs) {
-    foreach ($hub in $hubs) {
-        Invoke-CimMethod -InputObject $hub -MethodName Disable | Out-Null
-    }
-    Start-Sleep -Seconds 2
-    foreach ($hub in $hubs) {
-        Invoke-CimMethod -InputObject $hub -MethodName Enable | Out-Null
-    }
-    Write-Host "USB 3.0 Root Hubs successfully cycled." -ForegroundColor Green
-}
-```
-
-##### 3. Force Windows PnP manager to execute a hardware bus rescan
-```bash
-pnputil /scan-devices | Out-Null
-Start-Sleep -Seconds 2
-
-# 4. Relaunch Meta runtime daemon and ADB server
-if ((Get-Service OVRService -ErrorAction SilentlyContinue).Status -ne 'Running') {
-    Start-Service OVRService
-} else {
-    Restart-Service OVRService -Force
-}
+Start-Service OVRService
 adb start-server
-```
-
-##### 5. Output active enumerated endpoints
-```bash
 adb devices
 ```
