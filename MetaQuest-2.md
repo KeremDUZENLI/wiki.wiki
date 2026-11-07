@@ -133,10 +133,7 @@ adb connect 172.22.204.yyy:5555
 ```
 
 
-### Details
-```bash
-ID="xxxxxxxxxxxxxx"
-```
+##### Show Details
 ```bash
 echo "=== TARGET: $ID ==="
 
