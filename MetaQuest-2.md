@@ -153,7 +153,7 @@ adb -s "$ID" shell dumpsys battery
 ID="xxxxxxxxxxxxxx"
 ```
 ```bash
-APK="Zelemer-Panorama-HMD.apk"
+APK="XXX.apk"
 ```
 ```bash
 adb -s "$ID" install -r "$APK"
