@@ -161,19 +161,20 @@ adb -s "$ID" install -r "$APK"
 
 ##### Multiple
 ```bash
-APK="$(ls *.apk 2>/dev/null | head -n 1)"
-
-for ID in $(adb devices | grep "5555" | cut -f1); do
-    (
-        if adb -s "$ID" install -r -d "$APK" > /dev/null 2>&1; then
-            echo "$ID success"
-        else
-            echo "$ID failed"
-        fi
-    ) &
+for APK in *.apk; do
+    echo "--- Deploying $APK ---"
+    for ID in $(adb devices | grep "5555" | cut -f1); do
+        (
+            if adb -s "$ID" install -r -d "$APK" > /dev/null 2>&1; then
+                echo "$ID success"
+            else
+                echo "$ID failed"
+            fi
+        ) &
+    done
+    wait
 done
 
-wait
 echo "FINISHED"
 ```
 
