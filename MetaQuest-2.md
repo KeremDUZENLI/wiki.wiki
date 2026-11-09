@@ -153,7 +153,7 @@ adb -s "$ID" shell dumpsys battery
 ID="xxxxxxxxxxxxxx"
 ```
 ```bash
-APK="XXX.apk"
+APK="$(ls *.apk 2>/dev/null | head -n 1)"
 ```
 ```bash
 adb -s "$ID" install -r "$APK"
@@ -161,7 +161,7 @@ adb -s "$ID" install -r "$APK"
 
 ##### Multiple
 ```bash
-APK="XXX.apk"
+APK="$(ls *.apk 2>/dev/null | head -n 1)"
 ```
 ```bash
 echo "Starting parallel wireless deployments..."
