@@ -162,9 +162,6 @@ adb -s "$ID" install -r "$APK"
 ##### Multiple
 ```bash
 APK="$(ls *.apk 2>/dev/null | head -n 1)"
-```
-```bash
-echo "Starting parallel wireless deployments..."
 
 for ID in $(adb devices | grep "5555" | cut -f1); do
     (
@@ -177,8 +174,7 @@ for ID in $(adb devices | grep "5555" | cut -f1); do
 done
 
 wait
-
-echo "All deployments complete."
+echo "FINISHED"
 ```
 
 
