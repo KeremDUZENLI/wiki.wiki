@@ -165,7 +165,6 @@ APK="XXX.apk"
 
 echo "Starting parallel wireless deployments..."
 
-# Launch background jobs for each connected wireless headset
 for ID in $(adb devices | grep "5555" | cut -f1); do
     (
         if adb -s "$ID" install -r -d "$APK" > /dev/null 2>&1; then
@@ -176,7 +175,6 @@ for ID in $(adb devices | grep "5555" | cut -f1); do
     ) &
 done
 
-# Wait for all background concurrent jobs to finish
 wait
 
 echo "All deployments complete."
