@@ -205,11 +205,15 @@ adb devices
 
 
 # SCRCPY
-### Connect
+### IPs
 ```bash
 H1="192.168.137.10:5555"
 H2="192.168.137.20:5555"
+```
 
+
+### Connect
+```bash
 adb connect "$H1"
 adb connect "$H2"
 ```
