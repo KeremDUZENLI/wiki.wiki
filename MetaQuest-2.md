@@ -98,7 +98,7 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 
 
 
-# WebGL
+# WEBGL
 ### Local
 ```bash
 python -m http.server 8000
