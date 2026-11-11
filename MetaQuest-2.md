@@ -110,13 +110,15 @@ http://localhost:8000/
 
 ### GitHub
 ```bash
-touch .nojekyll
-git init
-git checkout -b Zelemer-Interactive-WEB
-git add .
-git commit -m "build: update webgl interactive walkthrough"
-git remote add origin git@github.com:KeremDUZENLI/unity-sketchup-vr-zelemer.git
-git push -u origin Zelemer-Interactive-WEB --force
+touch .nojekyll && \
+git init && \
+git checkout -b Zelemer-Interactive-WEB && \
+git config core.packedGitLimit 512m && \
+git config core.packedGitWindowSize 512m && \
+git add . && \
+git commit -m "build: Zelemer-Interactive-WEB" && \
+git remote add origin git@github.com:KeremDUZENLI/unity-sketchup-vr-zelemer.git && \
+git push -u origin Zelemer-Interactive-WEB --force && \
 rm -rf .git
 ```
 
