@@ -215,7 +215,7 @@ adb connect "$H2"
 ```
 
 
-### Disable Proximity Sensor
+### Proximity Sensor
 ```bash
 adb -s "$H1" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null 2>&1
 adb -s "$H2" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null 2>&1
