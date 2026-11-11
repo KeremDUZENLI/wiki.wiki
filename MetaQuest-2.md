@@ -149,6 +149,10 @@ adb connect "$ID"
 adb connect 172.22.204.xxx:5555
 adb connect 172.22.204.yyy:5555
 ```
+```bash
+adb connect 192.168.137.10:5555
+adb connect 192.168.137.20:5555
+```
 
 ##### Show Details
 ```bash
