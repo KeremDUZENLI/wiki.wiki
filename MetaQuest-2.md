@@ -250,25 +250,30 @@ adb -s "$H2" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/n
 ```
 
 
+### DPI
+```bash
+adb -s "$H1" shell wm density reset
+adb -s "$H2" shell wm density reset
+```
+
+
 ### Screen Mirroring
 ```bash
 scrcpy -s "$H1" \
   --port 27183:27186 \
   --window-title "MetaQuest2_1 ($H1)" \
-  --window-x 20 --window-y 20 \
-  --crop 1216:1344:0:0 \
-  --max-size 1440 \
-  --video-bit-rate 10M \
+  --crop 1600:900:2017:510 \
+  --max-size 1600 \
+  --video-bit-rate 25M \
   --max-fps 60 \
   --no-audio &
 
 scrcpy -s "$H2" \
   --port 27187:27190 \
   --window-title "MetaQuest2_2 ($H2)" \
-  --window-x 880 --window-y 20 \
-  --crop 1216:1344:0:0 \
-  --max-size 1440 \
-  --video-bit-rate 10M \
+  --crop 1600:900:2017:510 \
+  --max-size 1600 \
+  --video-bit-rate 25M \
   --max-fps 60 \
   --no-audio &
 
