@@ -131,9 +131,6 @@ adb devices
 ```bash
 ID="$(adb devices | grep "device$" | grep -v ":" | head -n 1 | cut -f1)"
 ```
-```bash
-adb -s "$ID" shell
-```
 
 ##### WIFI
 ```bash
@@ -170,6 +167,32 @@ echo -e "\n=== BATTERY & THERMAL STATUS =="
 adb -s "$ID" shell dumpsys battery
 ```
 
+##### Connection Error
+```powershell
+# 1. Kill ADB processes
+taskkill /F /IM adb.exe 2>$null
+Stop-Service OVRService -Force -ErrorAction SilentlyContinue
+Get-Process OVRServer_x64, OculusClient, Client, adb, "Meta Quest Developer Hub" -ErrorAction SilentlyContinue | Stop-Process -Force
+
+# 2. Remove dead descriptor nodes from registry cache
+Get-PnpDevice | Where-Object { $_.InstanceId -like "*VID_0000*" } | ForEach-Object {
+    pnputil /remove-device "$($_.InstanceId)" | Out-Null
+}
+
+# 3. Disable and re-enable the Intel USB 3.20 PCI controller
+$pciCtrl = "PCI\VEN_8086&DEV_43ED&SUBSYS_11471D05&REV_11\3&11583659&0&A0"
+pnputil /disable-device "$pciCtrl" | Out-Null
+Start-Sleep -Seconds 2
+pnputil /enable-device "$pciCtrl" | Out-Null
+
+# 4. Restart UCM-UCSI Type-C ACPI subsystem
+pnputil /restart-device "ACPI\USBC000\0" | Out-Null
+
+# 5. Scan hardware changes
+pnputil /scan-devices | Out-Null
+Write-Host "USB-C Subsystem refreshed" -ForegroundColor Green
+```
+
 
 ### Push APK
 ##### Single
@@ -200,33 +223,6 @@ for APK in *.apk; do
 done
 
 echo "FINISHED"
-```
-
-
-### Connection Error
-```powershell
-# 1. Kill ADB processes
-taskkill /F /IM adb.exe 2>$null
-Stop-Service OVRService -Force -ErrorAction SilentlyContinue
-Get-Process OVRServer_x64, OculusClient, Client, adb, "Meta Quest Developer Hub" -ErrorAction SilentlyContinue | Stop-Process -Force
-
-# 2. Remove dead descriptor nodes from registry cache
-Get-PnpDevice | Where-Object { $_.InstanceId -like "*VID_0000*" } | ForEach-Object {
-    pnputil /remove-device "$($_.InstanceId)" | Out-Null
-}
-
-# 3. Disable and re-enable the Intel USB 3.20 PCI controller
-$pciCtrl = "PCI\VEN_8086&DEV_43ED&SUBSYS_11471D05&REV_11\3&11583659&0&A0"
-pnputil /disable-device "$pciCtrl" | Out-Null
-Start-Sleep -Seconds 2
-pnputil /enable-device "$pciCtrl" | Out-Null
-
-# 4. Restart UCM-UCSI Type-C ACPI subsystem
-pnputil /restart-device "ACPI\USBC000\0" | Out-Null
-
-# 5. Scan hardware changes
-pnputil /scan-devices | Out-Null
-Write-Host "USB-C Subsystem refreshed" -ForegroundColor Green
 ```
 
 
