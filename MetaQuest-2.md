@@ -201,3 +201,48 @@ Start-Service OVRService
 adb start-server
 adb devices
 ```
+
+
+
+# SCRCPY
+### Connect
+```bash
+H1="192.168.137.10:5555"
+H2="192.168.137.20:5555"
+
+adb connect "$H1"
+adb connect "$H2"
+```
+
+
+### Disable Proximity Sensor
+```bash
+adb -s "$H1" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null 2>&1
+adb -s "$H2" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null 2>&1
+```
+
+
+### Screen Mirroring
+```bash
+scrcpy -s "$H1" \
+  --port 27183:27186 \
+  --window-title "MetaQuest2_1 ($H1)" \
+  --window-x 20 --window-y 20 \
+  --crop 1216:1344:0:0 \
+  --max-size 1440 \
+  --video-bit-rate 10M \
+  --max-fps 60 \
+  --no-audio &
+
+scrcpy -s "$H2" \
+  --port 27187:27190 \
+  --window-title "MetaQuest2_2 ($H2)" \
+  --window-x 880 --window-y 20 \
+  --crop 1216:1344:0:0 \
+  --max-size 1440 \
+  --video-bit-rate 10M \
+  --max-fps 60 \
+  --no-audio &
+
+wait
+```
