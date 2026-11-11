@@ -98,6 +98,30 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 
 
 
+# WebGL
+### Local
+```bash
+python -m http.server 8000
+```
+```bash
+http://localhost:8000/
+```
+
+
+### GitHub
+```bash
+touch .nojekyll
+git init
+git checkout -b Zelemer-Interactive-WEB
+git add .
+git commit -m "build: update webgl interactive walkthrough"
+git remote add origin git@github.com:KeremDUZENLI/unity-sketchup-vr-zelemer.git
+git push -u origin Zelemer-Interactive-WEB --force
+rm -rf .git
+```
+
+
+
 # ADB
 ### Connect
 ##### USB
