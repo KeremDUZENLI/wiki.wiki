@@ -206,7 +206,7 @@ Write-Host "USB-C Subsystem refreshed" -ForegroundColor Green
 ID="xxxxxxxxxxxxxx"
 ```
 ```bash
-APK="$(ls *.apk 2>/dev/null | head -n 1)"
+APK="XXX"
 ```
 ```bash
 adb -s "$ID" install -r "$APK"
