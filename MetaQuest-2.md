@@ -109,13 +109,13 @@ python -m http.server 8000
 ```bash
 touch .nojekyll && \
 git init && \
-git checkout -b Zelemer-Interactive-WEB && \
+git checkout -b WebGL && \
 git config core.packedGitLimit 512m && \
 git config core.packedGitWindowSize 512m && \
 git add . && \
-git commit -m "build: Zelemer-Interactive-WEB" && \
+git commit -m "build: Portal | Zelemer-Panorama-WEB | Zelemer-Interactive-WEB" && \
 git remote add origin git@github.com:KeremDUZENLI/unity-sketchup-vr-zelemer.git && \
-git push -u origin Zelemer-Interactive-WEB --force && \
+git push -u origin WebGL --force && \
 rm -rf .git
 ```
 
