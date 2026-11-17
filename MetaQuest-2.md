@@ -103,9 +103,6 @@ https://developers.meta.com/vr/downloads/package/oculus-developer-hub-win/
 ```bash
 python -m http.server 8000
 ```
-```bash
-http://localhost:8000/
-```
 
 
 ### GitHub
