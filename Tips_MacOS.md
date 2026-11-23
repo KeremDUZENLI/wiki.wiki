@@ -82,6 +82,11 @@ Settings > Mode > Passive Mode
 brew install --cask linearmouse
 ```
 
+### Sound
+```bash
+brew install --cask eqmac
+```
+
 ### Folders List View
 ```bash
 cd / > cmd + J > Use as defaults
