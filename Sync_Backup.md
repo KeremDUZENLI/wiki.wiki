@@ -57,6 +57,7 @@ OPTS=(
   --onedrive-chunk-size=100M
   --skip-links
   --drive-skip-gdocs
+  --local-unicode-normalization
 
   # -- System & IDE Metadata Exclusions (Win11 / Sonoma / Arch) --
   --exclude=".idea/**"
