@@ -1,3 +1,10 @@
+# LaTeX
+```bash
+bibexport -o references.bib Manuscript.aux
+```
+
+---
+
 # DOCKER
 ### DOCKER IMAGE
 ```bash
