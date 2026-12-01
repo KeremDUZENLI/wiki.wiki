@@ -1,6 +1,6 @@
 # LaTeX
 ```bash
-bibexport -o references.bib Manuscript.aux
+sh /c/texlive/2026/texmf-dist/scripts/bibexport/bibexport.sh -o references.bib Manuscript.aux
 ```
 
 ---
