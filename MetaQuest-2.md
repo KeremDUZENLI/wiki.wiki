@@ -260,6 +260,12 @@ adb -s "$H2" shell wm density reset
 ```
 
 
+### ScreenShots
+```bash
+MSYS_NO_PATHCONV=1 adb -s "$H1" pull /sdcard/Oculus/Screenshots/. "$(cygpath -w "$HOME/Desktop/ss")"
+```
+
+
 ### Screen Mirroring
 ```bash
 scrcpy -s "$H1" \
