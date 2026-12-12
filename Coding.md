@@ -1,3 +1,8 @@
+# Bash
+```bash
+tr -d '\r' < /dev/clipboard > setup.sh && bash setup.sh && rm setup.sh
+```
+
 # LaTeX
 ```bash
 sh /c/texlive/2026/texmf-dist/scripts/bibexport/bibexport.sh -o references.bib Manuscript.aux
