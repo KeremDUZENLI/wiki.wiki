@@ -246,6 +246,13 @@ adb connect "$H2"
 ```
 
 
+### Guardian Boundary
+```bash
+adb -s "$H1" shell setprop debug.oculus.guardian_pause 1
+adb -s "$H2" shell setprop debug.oculus.guardian_pause 1
+```
+
+
 ### Proximity Sensor
 ```bash
 adb -s "$H1" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/null 2>&1
