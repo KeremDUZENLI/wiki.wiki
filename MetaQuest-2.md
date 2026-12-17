@@ -198,7 +198,7 @@ Write-Host "USB-C Subsystem refreshed" -ForegroundColor Green
 ```
 
 
-### Push APK
+### APK Deploy
 ##### Single
 ```bash
 ID="xxxxxxxxxxxxxx"
