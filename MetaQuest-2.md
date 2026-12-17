@@ -246,6 +246,13 @@ adb connect "$H2"
 ```
 
 
+### DPI
+```bash
+adb -s "$H1" shell wm density reset
+adb -s "$H2" shell wm density reset
+```
+
+
 ### Guardian Boundary
 ```bash
 adb -s "$H1" shell setprop debug.oculus.guardian_pause 1
@@ -260,10 +267,10 @@ adb -s "$H2" shell am broadcast -a com.oculus.vrpowermanager.prox_close > /dev/n
 ```
 
 
-### DPI
+### Recenter
 ```bash
-adb -s "$H1" shell wm density reset
-adb -s "$H2" shell wm density reset
+adb -s "$H1" shell input keyevent KEYCODE_M
+adb -s "$H2" shell input keyevent KEYCODE_M
 ```
 
 
