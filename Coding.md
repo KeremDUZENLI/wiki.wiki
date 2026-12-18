@@ -2,6 +2,30 @@
 ```bash
 tr -d '\r' < /dev/clipboard > setup.sh && bash setup.sh && rm setup.sh
 ```
+```bash
+python -c "
+import os, zipfile, xml.etree.ElementTree as ET
+with open('combined_output.txt', 'w', encoding='utf-8') as out:
+    for root, _, files in os.walk('.'):
+        for f in sorted(files):
+            path = os.path.join(root, f)
+            if f.endswith('.tex'):
+                out.write(f'=== {path} ===\n')
+                with open(path, encoding='utf-8', errors='replace') as tf:
+                    out.write(tf.read() + '\n\n')
+            elif f.endswith('.docx') and not f.startswith('~$'):
+                out.write(f'=== {path} ===\n')
+                try:
+                    xml = zipfile.ZipFile(path).read('word/document.xml')
+                    text = '\n'.join(''.join(p.itertext()) for p in ET.fromstring(xml).iter() if p.tag.endswith('}p'))
+                    out.write(text + '\n\n')
+                except Exception as e:
+                    out.write(f'[Skipped: {e}]\n\n')
+print('DONE!')
+"
+```
+
+---
 
 # LaTeX
 ```bash
