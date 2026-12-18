@@ -133,7 +133,10 @@ rm -f /tmp/mactex.pkg
 
 ### Video Player
 ```bash
-brew install mpv
+brew install --cask iina
+
+IINA Settings -> Subtitle -> Lanugage: Turkish
+IINA Settings -> Subtitle -> Default Encoding: UTF-8
 ```
 
 ### Visual Studio Code
