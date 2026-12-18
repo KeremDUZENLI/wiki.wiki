@@ -4,7 +4,7 @@
 tr -d '\r' < /dev/clipboard > setup.sh && bash setup.sh && rm setup.sh
 ```
 
-### .tex&.docx --> .txt
+### .tex,.docx --> .txt
 ```bash
 python -c "
 import os, zipfile, xml.etree.ElementTree as ET
